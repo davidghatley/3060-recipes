@@ -193,6 +193,23 @@ SCRIPT = """<script>
 </script>"""
 
 
+def checklist(cfg):
+    items = cfg.get("checklist") or []
+    if not items:
+        return ""
+    lis = "".join(f"<li>{inline_md(x)}</li>" for x in items)
+    return f'<section class="recipe" id="checklist"><h2 class="sub">Posting checklist</h2><ol>{lis}</ol></section>'
+
+
+def extras(cfg):
+    out = []
+    for k, x in enumerate(cfg.get("extras") or [], 1):
+        note = f'<p class="attach">{inline_md(x["note"])}</p>' if x.get("note") else ""
+        out.append(f'<section class="recipe" id="extra-{k}"><h2 class="sub">{esc(x["title"])}</h2>{note}'
+                   f'{copy_block(x["text"], f"extra-{k}", "Copy")}</section>')
+    return "".join(out)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--head", required=True, help="inlined tool recipe (secret-sauce tools/inline.py output)")
@@ -215,7 +232,9 @@ def main():
 <header class="ss-runhead"><span><b>3060-recipes</b> · trending batch 1</span><span>{len(cfg["recipes"])} packages</span></header>
 <h1 class="ss-mast ss-mast--m"><span class="ss-mast__x">{esc(cfg["title"])}</span></h1>
 <p class="ss-lead">{esc(cfg.get("lead", ""))}</p>
+{checklist(cfg)}
 {"".join(secs)}
+{extras(cfg)}
 <footer class="ss-foot">{lockup}<span class="ss-label">Built by scripts/launch_kit.py from each recipe's promo/out/post.md</span></footer>
 </div></div>
 <dialog class="lb" id="lb"><form method="dialog"><span class="ss-label" id="lb-name"></span><button class="ss-button" type="submit">Close</button></form><img id="lb-img" alt=""></dialog>
