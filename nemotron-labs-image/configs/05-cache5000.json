@@ -1,0 +1,14 @@
+{
+ "id": "05-cache5000",
+ "from": "04-cache6000",
+ "change": "MoE cache 5000 MiB",
+ "serve": "NL_PLACEMENT=cpu NL_MOE_CACHE_MIB=5000 ./serve.sh",
+ "flags": "-ngl 99 --cpu-moe --fit off -fa on --moe-cache-mib 5000 -c 6144 -np 1 --moe-cache-cpu-share 0.95",
+ "build": "master-b671865c7",
+ "model": "AtomicChat Q4_K_M (f0d9baa3e)",
+ "env": {
+  "GPU_RUN_MEM": "44G",
+  "NL_PORT": "8107"
+ },
+ "runs": "b05"
+}

@@ -1,0 +1,14 @@
+{
+ "id": "09-tuned-np4",
+ "from": "09-tuned",
+ "change": "-np 4 -c 24576 (four images at once)",
+ "serve": "NL_NP=4 NL_CONTEXT=24576 ./serve.sh",
+ "flags": "-ngl 99 --cpu-moe --fit off -fa on --moe-cache-mib 7000 --moe-cache-cpu-share 0.95 --backend-sampling -c 24576 -np 4",
+ "build": "master-b671865c7",
+ "model": "AtomicChat Q4_K_M (f0d9baa3e)",
+ "env": {
+  "GPU_RUN_MEM": "44G",
+  "NL_PORT": "8107"
+ },
+ "runs": "b09"
+}

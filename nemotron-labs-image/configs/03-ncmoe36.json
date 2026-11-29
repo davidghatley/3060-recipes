@@ -1,0 +1,14 @@
+{
+ "id": "03-ncmoe36",
+ "from": "01-stock-fit",
+ "change": "experts of blocks 0-35 in RAM, the last 8 MoE layers (7,612 MiB) fixed on the GPU",
+ "serve": "NL_PLACEMENT=ncmoe NL_NCMOE=36 ./serve.sh",
+ "flags": "-ngl 99 --n-cpu-moe 36 --fit off -fa on -c 6144 -np 1",
+ "build": "master-b671865c7",
+ "model": "AtomicChat Q4_K_M (f0d9baa3e)",
+ "env": {
+  "GPU_RUN_MEM": "44G",
+  "NL_PORT": "8107"
+ },
+ "runs": "b03"
+}

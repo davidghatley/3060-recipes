@@ -1,0 +1,14 @@
+{
+ "id": "08-bs-cache7000",
+ "from": "07-bs",
+ "change": "cache 7000 (was 6000)",
+ "serve": "NL_PLACEMENT=cpu NL_MOE_CACHE_MIB=7000 NL_BS=1 ./serve.sh",
+ "flags": "-ngl 99 --cpu-moe --fit off -fa on --moe-cache-mib 7000 --moe-cache-cpu-share 0.95 --backend-sampling -c 6144 -np 1",
+ "build": "master-b671865c7",
+ "model": "AtomicChat Q4_K_M (f0d9baa3e)",
+ "env": {
+  "GPU_RUN_MEM": "44G",
+  "NL_PORT": "8107"
+ },
+ "runs": "b08"
+}

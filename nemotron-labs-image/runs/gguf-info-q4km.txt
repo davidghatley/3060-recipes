@@ -1,0 +1,493 @@
+GGUF.version = 3
+GGUF.tensor_count = 401
+GGUF.kv_count = 52
+general.architecture = 'nemotron_h_moe'
+general.type = 'model'
+general.name = 'Nemotron Labs Image 30B A3B'
+general.basename = 'Nemotron-Labs-Image'
+general.size_label = '30B-A3B'
+general.license = 'other'
+general.license.name = 'nvidia-license'
+general.license.link = 'LICENSE'
+general.tags = ['nvidia', 'nemotron', 'image-generation', 'nvidia-license', 'text-to-image']
+nemotron_h_moe.block_count = 52
+nemotron_h_moe.context_length = 262144
+nemotron_h_moe.embedding_length = 2688
+nemotron_h_moe.feed_forward_length = [0, 1856, 0, 1856, 0, 0, 1856, 0, 1856, 0, 1856, 0, 0, 1856, 0, 1856, 0, 1856, 0, 0, 1856, 0, 1856, 0, 1856, 0, 0, 1856, 0, 1856, 0, 1856, 0, 0, 1856, 0, 1856, 0, 1856, 0, 1856, 0, 0, 1856, 0, 1856, 0, 1856, 0, 1856, 0, 1856]
+nemotron_h_moe.attention.head_count = 32
+nemotron_h_moe.attention.head_count_kv = [0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+nemotron_h_moe.rope.freq_base = 10000.0
+nemotron_h_moe.attention.layer_norm_rms_epsilon = 9.999999747378752e-06
+nemotron_h_moe.attention.layer_norm_epsilon = 9.999999747378752e-06
+nemotron_h_moe.expert_count = 128
+nemotron_h_moe.expert_used_count = 6
+nemotron_h_moe.expert_group_count = 1
+nemotron_h_moe.expert_group_used_count = 1
+nemotron_h_moe.vocab_size = 327680
+nemotron_h_moe.rope.dimension_count = 84
+nemotron_h_moe.ssm.conv_kernel = 4
+nemotron_h_moe.ssm.state_size = 128
+nemotron_h_moe.ssm.group_count = 8
+nemotron_h_moe.ssm.inner_size = 4096
+nemotron_h_moe.ssm.time_step_rank = 64
+nemotron_h_moe.rope.scaling.finetuned = False
+nemotron_h_moe.attention.key_length = 128
+nemotron_h_moe.attention.value_length = 128
+nemotron_h_moe.expert_feed_forward_length = 1856
+nemotron_h_moe.expert_shared_feed_forward_length = 3712
+nemotron_h_moe.expert_shared_count = 1
+nemotron_h_moe.expert_weights_norm = True
+nemotron_h_moe.expert_weights_scale = 2.5
+tokenizer.ggml.model = 'gpt2'
+tokenizer.ggml.pre = 'pixtral'
+tokenizer.ggml.bos_token_id = 1
+tokenizer.ggml.eos_token_id = 11
+tokenizer.chat_template = <10504 chars>
+general.quantization_version = 2
+general.file_type = 15
+T output.weight Q8_0 [np.uint64(2688), np.uint64(327680)] 935854080
+T output_norm.weight F32 [np.uint64(2688)] 10752
+T token_embd.weight Q5_0 [np.uint64(2688), np.uint64(327680)] 605552640
+T blk.0.attn_norm.weight F32 [np.uint64(2688)] 10752
+T blk.0.ssm_a F32 [np.uint64(1), np.uint64(64)] 256
+T blk.0.ssm_conv1d.bias F32 [np.uint64(6144)] 24576
+T blk.0.ssm_conv1d.weight F32 [np.uint64(4), np.uint64(6144)] 98304
+T blk.0.ssm_d F32 [np.uint64(1), np.uint64(64)] 256
+T blk.0.ssm_dt.bias F32 [np.uint64(64)] 256
+T blk.0.ssm_in.weight Q5_0 [np.uint64(2688), np.uint64(10304)] 19041792
+T blk.0.ssm_norm.weight F32 [np.uint64(512), np.uint64(8)] 16384
+T blk.0.ssm_out.weight Q4_K [np.uint64(4096), np.uint64(2688)] 6193152
+T blk.1.attn_norm.weight F32 [np.uint64(2688)] 10752
+T blk.1.exp_probs_b.bias F32 [np.uint64(128)] 512
+T blk.1.ffn_down_exps.weight Q8_0 [np.uint64(1856), np.uint64(2688), np.uint64(128)] 678494208
+T blk.1.ffn_down_shexp.weight Q8_0 [np.uint64(3712), np.uint64(2688)] 10601472
+T blk.1.ffn_gate_inp.weight F32 [np.uint64(2688), np.uint64(128)] 1376256
+T blk.1.ffn_up_exps.weight Q5_0 [np.uint64(2688), np.uint64(1856), np.uint64(128)] 439025664
+T blk.1.ffn_up_shexp.weight Q5_0 [np.uint64(2688), np.uint64(3712)] 6859776
+T blk.2.attn_norm.weight F32 [np.uint64(2688)] 10752
+T blk.2.ssm_a F32 [np.uint64(1), np.uint64(64)] 256
+T blk.2.ssm_conv1d.bias F32 [np.uint64(6144)] 24576
+T blk.2.ssm_conv1d.weight F32 [np.uint64(4), np.uint64(6144)] 98304
+T blk.2.ssm_d F32 [np.uint64(1), np.uint64(64)] 256
+T blk.2.ssm_dt.bias F32 [np.uint64(64)] 256
+T blk.2.ssm_in.weight Q5_0 [np.uint64(2688), np.uint64(10304)] 19041792
+T blk.2.ssm_norm.weight F32 [np.uint64(512), np.uint64(8)] 16384
+T blk.2.ssm_out.weight Q4_K [np.uint64(4096), np.uint64(2688)] 6193152
+T blk.3.attn_norm.weight F32 [np.uint64(2688)] 10752
+T blk.3.exp_probs_b.bias F32 [np.uint64(128)] 512
+T blk.3.ffn_down_exps.weight Q8_0 [np.uint64(1856), np.uint64(2688), np.uint64(128)] 678494208
+T blk.3.ffn_down_shexp.weight Q8_0 [np.uint64(3712), np.uint64(2688)] 10601472
+T blk.3.ffn_gate_inp.weight F32 [np.uint64(2688), np.uint64(128)] 1376256
+T blk.3.ffn_up_exps.weight Q5_0 [np.uint64(2688), np.uint64(1856), np.uint64(128)] 439025664
+T blk.3.ffn_up_shexp.weight Q5_0 [np.uint64(2688), np.uint64(3712)] 6859776
+T blk.4.attn_norm.weight F32 [np.uint64(2688)] 10752
+T blk.4.ssm_a F32 [np.uint64(1), np.uint64(64)] 256
+T blk.4.ssm_conv1d.bias F32 [np.uint64(6144)] 24576
+T blk.4.ssm_conv1d.weight F32 [np.uint64(4), np.uint64(6144)] 98304
+T blk.4.ssm_d F32 [np.uint64(1), np.uint64(64)] 256
+T blk.4.ssm_dt.bias F32 [np.uint64(64)] 256
+T blk.4.ssm_in.weight Q5_0 [np.uint64(2688), np.uint64(10304)] 19041792
+T blk.4.ssm_norm.weight F32 [np.uint64(512), np.uint64(8)] 16384
+T blk.4.ssm_out.weight Q4_K [np.uint64(4096), np.uint64(2688)] 6193152
+T blk.5.attn_k.weight Q5_0 [np.uint64(2688), np.uint64(256)] 473088
+T blk.5.attn_norm.weight F32 [np.uint64(2688)] 10752
+T blk.5.attn_output.weight Q4_K [np.uint64(4096), np.uint64(2688)] 6193152
+T blk.5.attn_q.weight Q5_0 [np.uint64(2688), np.uint64(4096)] 7569408
+T blk.5.attn_v.weight Q5_0 [np.uint64(2688), np.uint64(256)] 473088
+T blk.6.attn_norm.weight F32 [np.uint64(2688)] 10752
+T blk.6.exp_probs_b.bias F32 [np.uint64(128)] 512
+T blk.6.ffn_down_exps.weight Q5_0 [np.uint64(1856), np.uint64(2688), np.uint64(128)] 439025664
+T blk.6.ffn_down_shexp.weight Q5_0 [np.uint64(3712), np.uint64(2688)] 6859776
+T blk.6.ffn_gate_inp.weight F32 [np.uint64(2688), np.uint64(128)] 1376256
+T blk.6.ffn_up_exps.weight Q5_0 [np.uint64(2688), np.uint64(1856), np.uint64(128)] 439025664
+T blk.6.ffn_up_shexp.weight Q5_0 [np.uint64(2688), np.uint64(3712)] 6859776
+T blk.7.attn_norm.weight F32 [np.uint64(2688)] 10752
+T blk.7.ssm_a F32 [np.uint64(1), np.uint64(64)] 256
+T blk.7.ssm_conv1d.bias F32 [np.uint64(6144)] 24576
+T blk.7.ssm_conv1d.weight F32 [np.uint64(4), np.uint64(6144)] 98304
+T blk.7.ssm_d F32 [np.uint64(1), np.uint64(64)] 256
+T blk.7.ssm_dt.bias F32 [np.uint64(64)] 256
+T blk.7.ssm_in.weight Q5_0 [np.uint64(2688), np.uint64(10304)] 19041792
+T blk.7.ssm_norm.weight F32 [np.uint64(512), np.uint64(8)] 16384
+T blk.7.ssm_out.weight Q4_K [np.uint64(4096), np.uint64(2688)] 6193152
+T blk.8.attn_norm.weight F32 [np.uint64(2688)] 10752
+T blk.8.exp_probs_b.bias F32 [np.uint64(128)] 512
+T blk.8.ffn_down_exps.weight Q8_0 [np.uint64(1856), np.uint64(2688), np.uint64(128)] 678494208
+T blk.8.ffn_down_shexp.weight Q8_0 [np.uint64(3712), np.uint64(2688)] 10601472
+T blk.8.ffn_gate_inp.weight F32 [np.uint64(2688), np.uint64(128)] 1376256
+T blk.8.ffn_up_exps.weight Q5_0 [np.uint64(2688), np.uint64(1856), np.uint64(128)] 439025664
+T blk.8.ffn_up_shexp.weight Q5_0 [np.uint64(2688), np.uint64(3712)] 6859776
+T blk.9.attn_norm.weight F32 [np.uint64(2688)] 10752
+T blk.9.ssm_a F32 [np.uint64(1), np.uint64(64)] 256
+T blk.9.ssm_conv1d.bias F32 [np.uint64(6144)] 24576
+T blk.9.ssm_conv1d.weight F32 [np.uint64(4), np.uint64(6144)] 98304
+T blk.9.ssm_d F32 [np.uint64(1), np.uint64(64)] 256
+T blk.9.ssm_dt.bias F32 [np.uint64(64)] 256
+T blk.9.ssm_in.weight Q5_0 [np.uint64(2688), np.uint64(10304)] 19041792
+T blk.9.ssm_norm.weight F32 [np.uint64(512), np.uint64(8)] 16384
+T blk.9.ssm_out.weight Q4_K [np.uint64(4096), np.uint64(2688)] 6193152
+T blk.10.attn_norm.weight F32 [np.uint64(2688)] 10752
+T blk.10.exp_probs_b.bias F32 [np.uint64(128)] 512
+T blk.10.ffn_down_exps.weight Q5_0 [np.uint64(1856), np.uint64(2688), np.uint64(128)] 439025664
+T blk.10.ffn_down_shexp.weight Q5_0 [np.uint64(3712), np.uint64(2688)] 6859776
+T blk.10.ffn_gate_inp.weight F32 [np.uint64(2688), np.uint64(128)] 1376256
+T blk.10.ffn_up_exps.weight Q5_0 [np.uint64(2688), np.uint64(1856), np.uint64(128)] 439025664
+T blk.10.ffn_up_shexp.weight Q5_0 [np.uint64(2688), np.uint64(3712)] 6859776
+T blk.11.attn_norm.weight F32 [np.uint64(2688)] 10752
+T blk.11.ssm_a F32 [np.uint64(1), np.uint64(64)] 256
+T blk.11.ssm_conv1d.bias F32 [np.uint64(6144)] 24576
+T blk.11.ssm_conv1d.weight F32 [np.uint64(4), np.uint64(6144)] 98304
+T blk.11.ssm_d F32 [np.uint64(1), np.uint64(64)] 256
+T blk.11.ssm_dt.bias F32 [np.uint64(64)] 256
+T blk.11.ssm_in.weight Q5_0 [np.uint64(2688), np.uint64(10304)] 19041792
+T blk.11.ssm_norm.weight F32 [np.uint64(512), np.uint64(8)] 16384
+T blk.11.ssm_out.weight Q4_K [np.uint64(4096), np.uint64(2688)] 6193152
+T blk.12.attn_k.weight Q5_0 [np.uint64(2688), np.uint64(256)] 473088
+T blk.12.attn_norm.weight F32 [np.uint64(2688)] 10752
+T blk.12.attn_output.weight Q4_K [np.uint64(4096), np.uint64(2688)] 6193152
+T blk.12.attn_q.weight Q5_0 [np.uint64(2688), np.uint64(4096)] 7569408
+T blk.12.attn_v.weight Q5_0 [np.uint64(2688), np.uint64(256)] 473088
+T blk.13.attn_norm.weight F32 [np.uint64(2688)] 10752
+T blk.13.exp_probs_b.bias F32 [np.uint64(128)] 512
+T blk.13.ffn_down_exps.weight Q5_0 [np.uint64(1856), np.uint64(2688), np.uint64(128)] 439025664
+T blk.13.ffn_down_shexp.weight Q5_0 [np.uint64(3712), np.uint64(2688)] 6859776
+T blk.13.ffn_gate_inp.weight F32 [np.uint64(2688), np.uint64(128)] 1376256
+T blk.13.ffn_up_exps.weight Q5_0 [np.uint64(2688), np.uint64(1856), np.uint64(128)] 439025664
+T blk.13.ffn_up_shexp.weight Q5_0 [np.uint64(2688), np.uint64(3712)] 6859776
+T blk.14.attn_norm.weight F32 [np.uint64(2688)] 10752
+T blk.14.ssm_a F32 [np.uint64(1), np.uint64(64)] 256
+T blk.14.ssm_conv1d.bias F32 [np.uint64(6144)] 24576
+T blk.14.ssm_conv1d.weight F32 [np.uint64(4), np.uint64(6144)] 98304
+T blk.14.ssm_d F32 [np.uint64(1), np.uint64(64)] 256
+T blk.14.ssm_dt.bias F32 [np.uint64(64)] 256
+T blk.14.ssm_in.weight Q5_0 [np.uint64(2688), np.uint64(10304)] 19041792
+T blk.14.ssm_norm.weight F32 [np.uint64(512), np.uint64(8)] 16384
+T blk.14.ssm_out.weight Q4_K [np.uint64(4096), np.uint64(2688)] 6193152
+T blk.15.attn_norm.weight F32 [np.uint64(2688)] 10752
+T blk.15.exp_probs_b.bias F32 [np.uint64(128)] 512
+T blk.15.ffn_down_exps.weight Q5_0 [np.uint64(1856), np.uint64(2688), np.uint64(128)] 439025664
+T blk.15.ffn_down_shexp.weight Q5_0 [np.uint64(3712), np.uint64(2688)] 6859776
+T blk.15.ffn_gate_inp.weight F32 [np.uint64(2688), np.uint64(128)] 1376256
+T blk.15.ffn_up_exps.weight Q5_0 [np.uint64(2688), np.uint64(1856), np.uint64(128)] 439025664
+T blk.15.ffn_up_shexp.weight Q5_0 [np.uint64(2688), np.uint64(3712)] 6859776
+T blk.16.attn_norm.weight F32 [np.uint64(2688)] 10752
+T blk.16.ssm_a F32 [np.uint64(1), np.uint64(64)] 256
+T blk.16.ssm_conv1d.bias F32 [np.uint64(6144)] 24576
+T blk.16.ssm_conv1d.weight F32 [np.uint64(4), np.uint64(6144)] 98304
+T blk.16.ssm_d F32 [np.uint64(1), np.uint64(64)] 256
+T blk.16.ssm_dt.bias F32 [np.uint64(64)] 256
+T blk.16.ssm_in.weight Q5_0 [np.uint64(2688), np.uint64(10304)] 19041792
+T blk.16.ssm_norm.weight F32 [np.uint64(512), np.uint64(8)] 16384
+T blk.16.ssm_out.weight Q4_K [np.uint64(4096), np.uint64(2688)] 6193152
+T blk.17.attn_norm.weight F32 [np.uint64(2688)] 10752
+T blk.17.exp_probs_b.bias F32 [np.uint64(128)] 512
+T blk.17.ffn_down_exps.weight Q8_0 [np.uint64(1856), np.uint64(2688), np.uint64(128)] 678494208
+T blk.17.ffn_down_shexp.weight Q8_0 [np.uint64(3712), np.uint64(2688)] 10601472
+T blk.17.ffn_gate_inp.weight F32 [np.uint64(2688), np.uint64(128)] 1376256
+T blk.17.ffn_up_exps.weight Q5_0 [np.uint64(2688), np.uint64(1856), np.uint64(128)] 439025664
+T blk.17.ffn_up_shexp.weight Q5_0 [np.uint64(2688), np.uint64(3712)] 6859776
+T blk.18.attn_norm.weight F32 [np.uint64(2688)] 10752
+T blk.18.ssm_a F32 [np.uint64(1), np.uint64(64)] 256
+T blk.18.ssm_conv1d.bias F32 [np.uint64(6144)] 24576
+T blk.18.ssm_conv1d.weight F32 [np.uint64(4), np.uint64(6144)] 98304
+T blk.18.ssm_d F32 [np.uint64(1), np.uint64(64)] 256
+T blk.18.ssm_dt.bias F32 [np.uint64(64)] 256
+T blk.18.ssm_in.weight Q5_0 [np.uint64(2688), np.uint64(10304)] 19041792
+T blk.18.ssm_norm.weight F32 [np.uint64(512), np.uint64(8)] 16384
+T blk.18.ssm_out.weight Q4_K [np.uint64(4096), np.uint64(2688)] 6193152
+T blk.19.attn_k.weight Q5_0 [np.uint64(2688), np.uint64(256)] 473088
+T blk.19.attn_norm.weight F32 [np.uint64(2688)] 10752
+T blk.19.attn_output.weight Q4_K [np.uint64(4096), np.uint64(2688)] 6193152
+T blk.19.attn_q.weight Q5_0 [np.uint64(2688), np.uint64(4096)] 7569408
+T blk.19.attn_v.weight Q8_0 [np.uint64(2688), np.uint64(256)] 731136
+T blk.20.attn_norm.weight F32 [np.uint64(2688)] 10752
+T blk.20.exp_probs_b.bias F32 [np.uint64(128)] 512
+T blk.20.ffn_down_exps.weight Q8_0 [np.uint64(1856), np.uint64(2688), np.uint64(128)] 678494208
+T blk.20.ffn_down_shexp.weight Q8_0 [np.uint64(3712), np.uint64(2688)] 10601472
+T blk.20.ffn_gate_inp.weight F32 [np.uint64(2688), np.uint64(128)] 1376256
+T blk.20.ffn_up_exps.weight Q5_0 [np.uint64(2688), np.uint64(1856), np.uint64(128)] 439025664
+T blk.20.ffn_up_shexp.weight Q5_0 [np.uint64(2688), np.uint64(3712)] 6859776
+T blk.21.attn_norm.weight F32 [np.uint64(2688)] 10752
+T blk.21.ssm_a F32 [np.uint64(1), np.uint64(64)] 256
+T blk.21.ssm_conv1d.bias F32 [np.uint64(6144)] 24576
+T blk.21.ssm_conv1d.weight F32 [np.uint64(4), np.uint64(6144)] 98304
+T blk.21.ssm_d F32 [np.uint64(1), np.uint64(64)] 256
+T blk.21.ssm_dt.bias F32 [np.uint64(64)] 256
+T blk.21.ssm_in.weight Q5_0 [np.uint64(2688), np.uint64(10304)] 19041792
+T blk.21.ssm_norm.weight F32 [np.uint64(512), np.uint64(8)] 16384
+T blk.21.ssm_out.weight Q4_K [np.uint64(4096), np.uint64(2688)] 6193152
+T blk.22.attn_norm.weight F32 [np.uint64(2688)] 10752
+T blk.22.exp_probs_b.bias F32 [np.uint64(128)] 512
+T blk.22.ffn_down_exps.weight Q5_0 [np.uint64(1856), np.uint64(2688), np.uint64(128)] 439025664
+T blk.22.ffn_down_shexp.weight Q5_0 [np.uint64(3712), np.uint64(2688)] 6859776
+T blk.22.ffn_gate_inp.weight F32 [np.uint64(2688), np.uint64(128)] 1376256
+T blk.22.ffn_up_exps.weight Q5_0 [np.uint64(2688), np.uint64(1856), np.uint64(128)] 439025664
+T blk.22.ffn_up_shexp.weight Q5_0 [np.uint64(2688), np.uint64(3712)] 6859776
+T blk.23.attn_norm.weight F32 [np.uint64(2688)] 10752
+T blk.23.ssm_a F32 [np.uint64(1), np.uint64(64)] 256
+T blk.23.ssm_conv1d.bias F32 [np.uint64(6144)] 24576
+T blk.23.ssm_conv1d.weight F32 [np.uint64(4), np.uint64(6144)] 98304
+T blk.23.ssm_d F32 [np.uint64(1), np.uint64(64)] 256
+T blk.23.ssm_dt.bias F32 [np.uint64(64)] 256
+T blk.23.ssm_in.weight Q5_0 [np.uint64(2688), np.uint64(10304)] 19041792
+T blk.23.ssm_norm.weight F32 [np.uint64(512), np.uint64(8)] 16384
+T blk.23.ssm_out.weight Q4_K [np.uint64(4096), np.uint64(2688)] 6193152
+T blk.24.attn_norm.weight F32 [np.uint64(2688)] 10752
+T blk.24.exp_probs_b.bias F32 [np.uint64(128)] 512
+T blk.24.ffn_down_exps.weight Q5_0 [np.uint64(1856), np.uint64(2688), np.uint64(128)] 439025664
+T blk.24.ffn_down_shexp.weight Q5_0 [np.uint64(3712), np.uint64(2688)] 6859776
+T blk.24.ffn_gate_inp.weight F32 [np.uint64(2688), np.uint64(128)] 1376256
+T blk.24.ffn_up_exps.weight Q5_0 [np.uint64(2688), np.uint64(1856), np.uint64(128)] 439025664
+T blk.24.ffn_up_shexp.weight Q5_0 [np.uint64(2688), np.uint64(3712)] 6859776
+T blk.25.attn_norm.weight F32 [np.uint64(2688)] 10752
+T blk.25.ssm_a F32 [np.uint64(1), np.uint64(64)] 256
+T blk.25.ssm_conv1d.bias F32 [np.uint64(6144)] 24576
+T blk.25.ssm_conv1d.weight F32 [np.uint64(4), np.uint64(6144)] 98304
+T blk.25.ssm_d F32 [np.uint64(1), np.uint64(64)] 256
+T blk.25.ssm_dt.bias F32 [np.uint64(64)] 256
+T blk.25.ssm_in.weight Q5_0 [np.uint64(2688), np.uint64(10304)] 19041792
+T blk.25.ssm_norm.weight F32 [np.uint64(512), np.uint64(8)] 16384
+T blk.25.ssm_out.weight Q4_K [np.uint64(4096), np.uint64(2688)] 6193152
+T blk.26.attn_k.weight Q5_0 [np.uint64(2688), np.uint64(256)] 473088
+T blk.26.attn_norm.weight F32 [np.uint64(2688)] 10752
+T blk.26.attn_output.weight Q4_K [np.uint64(4096), np.uint64(2688)] 6193152
+T blk.26.attn_q.weight Q5_0 [np.uint64(2688), np.uint64(4096)] 7569408
+T blk.26.attn_v.weight Q5_0 [np.uint64(2688), np.uint64(256)] 473088
+T blk.27.attn_norm.weight F32 [np.uint64(2688)] 10752
+T blk.27.exp_probs_b.bias F32 [np.uint64(128)] 512
+T blk.27.ffn_down_exps.weight Q5_0 [np.uint64(1856), np.uint64(2688), np.uint64(128)] 439025664
+T blk.27.ffn_down_shexp.weight Q5_0 [np.uint64(3712), np.uint64(2688)] 6859776
+T blk.27.ffn_gate_inp.weight F32 [np.uint64(2688), np.uint64(128)] 1376256
+T blk.27.ffn_up_exps.weight Q5_0 [np.uint64(2688), np.uint64(1856), np.uint64(128)] 439025664
+T blk.27.ffn_up_shexp.weight Q5_0 [np.uint64(2688), np.uint64(3712)] 6859776
+T blk.28.attn_norm.weight F32 [np.uint64(2688)] 10752
+T blk.28.ssm_a F32 [np.uint64(1), np.uint64(64)] 256
+T blk.28.ssm_conv1d.bias F32 [np.uint64(6144)] 24576
+T blk.28.ssm_conv1d.weight F32 [np.uint64(4), np.uint64(6144)] 98304
+T blk.28.ssm_d F32 [np.uint64(1), np.uint64(64)] 256
+T blk.28.ssm_dt.bias F32 [np.uint64(64)] 256
+T blk.28.ssm_in.weight Q5_0 [np.uint64(2688), np.uint64(10304)] 19041792
+T blk.28.ssm_norm.weight F32 [np.uint64(512), np.uint64(8)] 16384
+T blk.28.ssm_out.weight Q4_K [np.uint64(4096), np.uint64(2688)] 6193152
+T blk.29.attn_norm.weight F32 [np.uint64(2688)] 10752
+T blk.29.exp_probs_b.bias F32 [np.uint64(128)] 512
+T blk.29.ffn_down_exps.weight Q8_0 [np.uint64(1856), np.uint64(2688), np.uint64(128)] 678494208
+T blk.29.ffn_down_shexp.weight Q8_0 [np.uint64(3712), np.uint64(2688)] 10601472
+T blk.29.ffn_gate_inp.weight F32 [np.uint64(2688), np.uint64(128)] 1376256
+T blk.29.ffn_up_exps.weight Q5_0 [np.uint64(2688), np.uint64(1856), np.uint64(128)] 439025664
+T blk.29.ffn_up_shexp.weight Q5_0 [np.uint64(2688), np.uint64(3712)] 6859776
+T blk.30.attn_norm.weight F32 [np.uint64(2688)] 10752
+T blk.30.ssm_a F32 [np.uint64(1), np.uint64(64)] 256
+T blk.30.ssm_conv1d.bias F32 [np.uint64(6144)] 24576
+T blk.30.ssm_conv1d.weight F32 [np.uint64(4), np.uint64(6144)] 98304
+T blk.30.ssm_d F32 [np.uint64(1), np.uint64(64)] 256
+T blk.30.ssm_dt.bias F32 [np.uint64(64)] 256
+T blk.30.ssm_in.weight Q5_0 [np.uint64(2688), np.uint64(10304)] 19041792
+T blk.30.ssm_norm.weight F32 [np.uint64(512), np.uint64(8)] 16384
+T blk.30.ssm_out.weight Q4_K [np.uint64(4096), np.uint64(2688)] 6193152
+T blk.31.attn_norm.weight F32 [np.uint64(2688)] 10752
+T blk.31.exp_probs_b.bias F32 [np.uint64(128)] 512
+T blk.31.ffn_down_exps.weight Q5_0 [np.uint64(1856), np.uint64(2688), np.uint64(128)] 439025664
+T blk.31.ffn_down_shexp.weight Q5_0 [np.uint64(3712), np.uint64(2688)] 6859776
+T blk.31.ffn_gate_inp.weight F32 [np.uint64(2688), np.uint64(128)] 1376256
+T blk.31.ffn_up_exps.weight Q5_0 [np.uint64(2688), np.uint64(1856), np.uint64(128)] 439025664
+T blk.31.ffn_up_shexp.weight Q5_0 [np.uint64(2688), np.uint64(3712)] 6859776
+T blk.32.attn_norm.weight F32 [np.uint64(2688)] 10752
+T blk.32.ssm_a F32 [np.uint64(1), np.uint64(64)] 256
+T blk.32.ssm_conv1d.bias F32 [np.uint64(6144)] 24576
+T blk.32.ssm_conv1d.weight F32 [np.uint64(4), np.uint64(6144)] 98304
+T blk.32.ssm_d F32 [np.uint64(1), np.uint64(64)] 256
+T blk.32.ssm_dt.bias F32 [np.uint64(64)] 256
+T blk.32.ssm_in.weight Q5_0 [np.uint64(2688), np.uint64(10304)] 19041792
+T blk.32.ssm_norm.weight F32 [np.uint64(512), np.uint64(8)] 16384
+T blk.32.ssm_out.weight Q4_K [np.uint64(4096), np.uint64(2688)] 6193152
+T blk.33.attn_k.weight Q5_0 [np.uint64(2688), np.uint64(256)] 473088
+T blk.33.attn_norm.weight F32 [np.uint64(2688)] 10752
+T blk.33.attn_output.weight Q4_K [np.uint64(4096), np.uint64(2688)] 6193152
+T blk.33.attn_q.weight Q5_0 [np.uint64(2688), np.uint64(4096)] 7569408
+T blk.33.attn_v.weight Q5_0 [np.uint64(2688), np.uint64(256)] 473088
+T blk.34.attn_norm.weight F32 [np.uint64(2688)] 10752
+T blk.34.exp_probs_b.bias F32 [np.uint64(128)] 512
+T blk.34.ffn_down_exps.weight Q5_0 [np.uint64(1856), np.uint64(2688), np.uint64(128)] 439025664
+T blk.34.ffn_down_shexp.weight Q5_0 [np.uint64(3712), np.uint64(2688)] 6859776
+T blk.34.ffn_gate_inp.weight F32 [np.uint64(2688), np.uint64(128)] 1376256
+T blk.34.ffn_up_exps.weight Q5_0 [np.uint64(2688), np.uint64(1856), np.uint64(128)] 439025664
+T blk.34.ffn_up_shexp.weight Q5_0 [np.uint64(2688), np.uint64(3712)] 6859776
+T blk.35.attn_norm.weight F32 [np.uint64(2688)] 10752
+T blk.35.ssm_a F32 [np.uint64(1), np.uint64(64)] 256
+T blk.35.ssm_conv1d.bias F32 [np.uint64(6144)] 24576
+T blk.35.ssm_conv1d.weight F32 [np.uint64(4), np.uint64(6144)] 98304
+T blk.35.ssm_d F32 [np.uint64(1), np.uint64(64)] 256
+T blk.35.ssm_dt.bias F32 [np.uint64(64)] 256
+T blk.35.ssm_in.weight Q5_0 [np.uint64(2688), np.uint64(10304)] 19041792
+T blk.35.ssm_norm.weight F32 [np.uint64(512), np.uint64(8)] 16384
+T blk.35.ssm_out.weight Q4_K [np.uint64(4096), np.uint64(2688)] 6193152
+T blk.36.attn_norm.weight F32 [np.uint64(2688)] 10752
+T blk.36.exp_probs_b.bias F32 [np.uint64(128)] 512
+T blk.36.ffn_down_exps.weight Q5_0 [np.uint64(1856), np.uint64(2688), np.uint64(128)] 439025664
+T blk.36.ffn_down_shexp.weight Q5_0 [np.uint64(3712), np.uint64(2688)] 6859776
+T blk.36.ffn_gate_inp.weight F32 [np.uint64(2688), np.uint64(128)] 1376256
+T blk.36.ffn_up_exps.weight Q5_0 [np.uint64(2688), np.uint64(1856), np.uint64(128)] 439025664
+T blk.36.ffn_up_shexp.weight Q5_0 [np.uint64(2688), np.uint64(3712)] 6859776
+T blk.37.attn_norm.weight F32 [np.uint64(2688)] 10752
+T blk.37.ssm_a F32 [np.uint64(1), np.uint64(64)] 256
+T blk.37.ssm_conv1d.bias F32 [np.uint64(6144)] 24576
+T blk.37.ssm_conv1d.weight F32 [np.uint64(4), np.uint64(6144)] 98304
+T blk.37.ssm_d F32 [np.uint64(1), np.uint64(64)] 256
+T blk.37.ssm_dt.bias F32 [np.uint64(64)] 256
+T blk.37.ssm_in.weight Q5_0 [np.uint64(2688), np.uint64(10304)] 19041792
+T blk.37.ssm_norm.weight F32 [np.uint64(512), np.uint64(8)] 16384
+T blk.37.ssm_out.weight Q4_K [np.uint64(4096), np.uint64(2688)] 6193152
+T blk.38.attn_norm.weight F32 [np.uint64(2688)] 10752
+T blk.38.exp_probs_b.bias F32 [np.uint64(128)] 512
+T blk.38.ffn_down_exps.weight Q8_0 [np.uint64(1856), np.uint64(2688), np.uint64(128)] 678494208
+T blk.38.ffn_down_shexp.weight Q8_0 [np.uint64(3712), np.uint64(2688)] 10601472
+T blk.38.ffn_gate_inp.weight F32 [np.uint64(2688), np.uint64(128)] 1376256
+T blk.38.ffn_up_exps.weight Q5_0 [np.uint64(2688), np.uint64(1856), np.uint64(128)] 439025664
+T blk.38.ffn_up_shexp.weight Q5_0 [np.uint64(2688), np.uint64(3712)] 6859776
+T blk.39.attn_norm.weight F32 [np.uint64(2688)] 10752
+T blk.39.ssm_a F32 [np.uint64(1), np.uint64(64)] 256
+T blk.39.ssm_conv1d.bias F32 [np.uint64(6144)] 24576
+T blk.39.ssm_conv1d.weight F32 [np.uint64(4), np.uint64(6144)] 98304
+T blk.39.ssm_d F32 [np.uint64(1), np.uint64(64)] 256
+T blk.39.ssm_dt.bias F32 [np.uint64(64)] 256
+T blk.39.ssm_in.weight Q5_0 [np.uint64(2688), np.uint64(10304)] 19041792
+T blk.39.ssm_norm.weight F32 [np.uint64(512), np.uint64(8)] 16384
+T blk.39.ssm_out.weight Q4_K [np.uint64(4096), np.uint64(2688)] 6193152
+T blk.40.attn_norm.weight F32 [np.uint64(2688)] 10752
+T blk.40.exp_probs_b.bias F32 [np.uint64(128)] 512
+T blk.40.ffn_down_exps.weight Q5_0 [np.uint64(1856), np.uint64(2688), np.uint64(128)] 439025664
+T blk.40.ffn_down_shexp.weight Q5_0 [np.uint64(3712), np.uint64(2688)] 6859776
+T blk.40.ffn_gate_inp.weight F32 [np.uint64(2688), np.uint64(128)] 1376256
+T blk.40.ffn_up_exps.weight Q5_0 [np.uint64(2688), np.uint64(1856), np.uint64(128)] 439025664
+T blk.40.ffn_up_shexp.weight Q5_0 [np.uint64(2688), np.uint64(3712)] 6859776
+T blk.41.attn_norm.weight F32 [np.uint64(2688)] 10752
+T blk.41.ssm_a F32 [np.uint64(1), np.uint64(64)] 256
+T blk.41.ssm_conv1d.bias F32 [np.uint64(6144)] 24576
+T blk.41.ssm_conv1d.weight F32 [np.uint64(4), np.uint64(6144)] 98304
+T blk.41.ssm_d F32 [np.uint64(1), np.uint64(64)] 256
+T blk.41.ssm_dt.bias F32 [np.uint64(64)] 256
+T blk.41.ssm_in.weight Q5_0 [np.uint64(2688), np.uint64(10304)] 19041792
+T blk.41.ssm_norm.weight F32 [np.uint64(512), np.uint64(8)] 16384
+T blk.41.ssm_out.weight Q4_K [np.uint64(4096), np.uint64(2688)] 6193152
+T blk.42.attn_k.weight Q5_0 [np.uint64(2688), np.uint64(256)] 473088
+T blk.42.attn_norm.weight F32 [np.uint64(2688)] 10752
+T blk.42.attn_output.weight Q4_K [np.uint64(4096), np.uint64(2688)] 6193152
+T blk.42.attn_q.weight Q5_0 [np.uint64(2688), np.uint64(4096)] 7569408
+T blk.42.attn_v.weight Q8_0 [np.uint64(2688), np.uint64(256)] 731136
+T blk.43.attn_norm.weight F32 [np.uint64(2688)] 10752
+T blk.43.exp_probs_b.bias F32 [np.uint64(128)] 512
+T blk.43.ffn_down_exps.weight Q5_0 [np.uint64(1856), np.uint64(2688), np.uint64(128)] 439025664
+T blk.43.ffn_down_shexp.weight Q5_0 [np.uint64(3712), np.uint64(2688)] 6859776
+T blk.43.ffn_gate_inp.weight F32 [np.uint64(2688), np.uint64(128)] 1376256
+T blk.43.ffn_up_exps.weight Q5_0 [np.uint64(2688), np.uint64(1856), np.uint64(128)] 439025664
+T blk.43.ffn_up_shexp.weight Q5_0 [np.uint64(2688), np.uint64(3712)] 6859776
+T blk.44.attn_norm.weight F32 [np.uint64(2688)] 10752
+T blk.44.ssm_a F32 [np.uint64(1), np.uint64(64)] 256
+T blk.44.ssm_conv1d.bias F32 [np.uint64(6144)] 24576
+T blk.44.ssm_conv1d.weight F32 [np.uint64(4), np.uint64(6144)] 98304
+T blk.44.ssm_d F32 [np.uint64(1), np.uint64(64)] 256
+T blk.44.ssm_dt.bias F32 [np.uint64(64)] 256
+T blk.44.ssm_in.weight Q5_0 [np.uint64(2688), np.uint64(10304)] 19041792
+T blk.44.ssm_norm.weight F32 [np.uint64(512), np.uint64(8)] 16384
+T blk.44.ssm_out.weight Q4_K [np.uint64(4096), np.uint64(2688)] 6193152
+T blk.45.attn_norm.weight F32 [np.uint64(2688)] 10752
+T blk.45.exp_probs_b.bias F32 [np.uint64(128)] 512
+T blk.45.ffn_down_exps.weight Q8_0 [np.uint64(1856), np.uint64(2688), np.uint64(128)] 678494208
+T blk.45.ffn_down_shexp.weight Q8_0 [np.uint64(3712), np.uint64(2688)] 10601472
+T blk.45.ffn_gate_inp.weight F32 [np.uint64(2688), np.uint64(128)] 1376256
+T blk.45.ffn_up_exps.weight Q5_0 [np.uint64(2688), np.uint64(1856), np.uint64(128)] 439025664
+T blk.45.ffn_up_shexp.weight Q5_0 [np.uint64(2688), np.uint64(3712)] 6859776
+T blk.46.attn_norm.weight F32 [np.uint64(2688)] 10752
+T blk.46.ssm_a F32 [np.uint64(1), np.uint64(64)] 256
+T blk.46.ssm_conv1d.bias F32 [np.uint64(6144)] 24576
+T blk.46.ssm_conv1d.weight F32 [np.uint64(4), np.uint64(6144)] 98304
+T blk.46.ssm_d F32 [np.uint64(1), np.uint64(64)] 256
+T blk.46.ssm_dt.bias F32 [np.uint64(64)] 256
+T blk.46.ssm_in.weight Q5_0 [np.uint64(2688), np.uint64(10304)] 19041792
+T blk.46.ssm_norm.weight F32 [np.uint64(512), np.uint64(8)] 16384
+T blk.46.ssm_out.weight Q4_K [np.uint64(4096), np.uint64(2688)] 6193152
+T blk.47.attn_norm.weight F32 [np.uint64(2688)] 10752
+T blk.47.exp_probs_b.bias F32 [np.uint64(128)] 512
+T blk.47.ffn_down_exps.weight Q8_0 [np.uint64(1856), np.uint64(2688), np.uint64(128)] 678494208
+T blk.47.ffn_down_shexp.weight Q8_0 [np.uint64(3712), np.uint64(2688)] 10601472
+T blk.47.ffn_gate_inp.weight F32 [np.uint64(2688), np.uint64(128)] 1376256
+T blk.47.ffn_up_exps.weight Q5_0 [np.uint64(2688), np.uint64(1856), np.uint64(128)] 439025664
+T blk.47.ffn_up_shexp.weight Q5_0 [np.uint64(2688), np.uint64(3712)] 6859776
+T blk.48.attn_norm.weight F32 [np.uint64(2688)] 10752
+T blk.48.ssm_a F32 [np.uint64(1), np.uint64(64)] 256
+T blk.48.ssm_conv1d.bias F32 [np.uint64(6144)] 24576
+T blk.48.ssm_conv1d.weight F32 [np.uint64(4), np.uint64(6144)] 98304
+T blk.48.ssm_d F32 [np.uint64(1), np.uint64(64)] 256
+T blk.48.ssm_dt.bias F32 [np.uint64(64)] 256
+T blk.48.ssm_in.weight Q5_0 [np.uint64(2688), np.uint64(10304)] 19041792
+T blk.48.ssm_norm.weight F32 [np.uint64(512), np.uint64(8)] 16384
+T blk.48.ssm_out.weight Q4_K [np.uint64(4096), np.uint64(2688)] 6193152
+T blk.49.attn_norm.weight F32 [np.uint64(2688)] 10752
+T blk.49.exp_probs_b.bias F32 [np.uint64(128)] 512
+T blk.49.ffn_down_exps.weight Q8_0 [np.uint64(1856), np.uint64(2688), np.uint64(128)] 678494208
+T blk.49.ffn_down_shexp.weight Q8_0 [np.uint64(3712), np.uint64(2688)] 10601472
+T blk.49.ffn_gate_inp.weight F32 [np.uint64(2688), np.uint64(128)] 1376256
+T blk.49.ffn_up_exps.weight Q5_0 [np.uint64(2688), np.uint64(1856), np.uint64(128)] 439025664
+T blk.49.ffn_up_shexp.weight Q5_0 [np.uint64(2688), np.uint64(3712)] 6859776
+T blk.50.attn_norm.weight F32 [np.uint64(2688)] 10752
+T blk.50.ssm_a F32 [np.uint64(1), np.uint64(64)] 256
+T blk.50.ssm_conv1d.bias F32 [np.uint64(6144)] 24576
+T blk.50.ssm_conv1d.weight F32 [np.uint64(4), np.uint64(6144)] 98304
+T blk.50.ssm_d F32 [np.uint64(1), np.uint64(64)] 256
+T blk.50.ssm_dt.bias F32 [np.uint64(64)] 256
+T blk.50.ssm_in.weight Q5_0 [np.uint64(2688), np.uint64(10304)] 19041792
+T blk.50.ssm_norm.weight F32 [np.uint64(512), np.uint64(8)] 16384
+T blk.50.ssm_out.weight Q4_K [np.uint64(4096), np.uint64(2688)] 6193152
+T blk.51.attn_norm.weight F32 [np.uint64(2688)] 10752
+T blk.51.exp_probs_b.bias F32 [np.uint64(128)] 512
+T blk.51.ffn_down_exps.weight Q8_0 [np.uint64(1856), np.uint64(2688), np.uint64(128)] 678494208
+T blk.51.ffn_down_shexp.weight Q8_0 [np.uint64(3712), np.uint64(2688)] 10601472
+T blk.51.ffn_gate_inp.weight F32 [np.uint64(2688), np.uint64(128)] 1376256
+T blk.51.ffn_up_exps.weight Q5_0 [np.uint64(2688), np.uint64(1856), np.uint64(128)] 439025664
+T blk.51.ffn_up_shexp.weight Q5_0 [np.uint64(2688), np.uint64(3712)] 6859776
+== 401 tensors; bytes by type: Q5_0 15.55 GiB, Q8_0 7.93 GiB, Q4_K 0.17 GiB, F32 0.03 GiB
+L 1 experts  1065.8 MiB  down:Q8_0 up:Q5_0
+L 3 experts  1065.8 MiB  down:Q8_0 up:Q5_0
+L 6 experts   837.4 MiB  down:Q5_0 up:Q5_0
+L 8 experts  1065.8 MiB  down:Q8_0 up:Q5_0
+L10 experts   837.4 MiB  down:Q5_0 up:Q5_0
+L13 experts   837.4 MiB  down:Q5_0 up:Q5_0
+L15 experts   837.4 MiB  down:Q5_0 up:Q5_0
+L17 experts  1065.8 MiB  down:Q8_0 up:Q5_0
+L20 experts  1065.8 MiB  down:Q8_0 up:Q5_0
+L22 experts   837.4 MiB  down:Q5_0 up:Q5_0
+L24 experts   837.4 MiB  down:Q5_0 up:Q5_0
+L27 experts   837.4 MiB  down:Q5_0 up:Q5_0
+L29 experts  1065.8 MiB  down:Q8_0 up:Q5_0
+L31 experts   837.4 MiB  down:Q5_0 up:Q5_0
+L34 experts   837.4 MiB  down:Q5_0 up:Q5_0
+L36 experts   837.4 MiB  down:Q5_0 up:Q5_0
+L38 experts  1065.8 MiB  down:Q8_0 up:Q5_0
+L40 experts   837.4 MiB  down:Q5_0 up:Q5_0
+L43 experts   837.4 MiB  down:Q5_0 up:Q5_0
+L45 experts  1065.8 MiB  down:Q8_0 up:Q5_0
+L47 experts  1065.8 MiB  down:Q8_0 up:Q5_0
+L49 experts  1065.8 MiB  down:Q8_0 up:Q5_0
+L51 experts  1065.8 MiB  down:Q8_0 up:Q5_0
+all experts 21.261 GiB; non-expert 2.424 GiB
+   output.weight                               892.5 MiB
+   token_embd.weight                           577.5 MiB
+   blk.N.ssm_in.weight                         417.7 MiB
+   blk.N.ffn_down_shexp.weight                 189.7 MiB
+   blk.N.ffn_up_shexp.weight                   150.5 MiB
+   blk.N.ssm_out.weight                        135.8 MiB
+   blk.N.attn_q.weight                          43.3 MiB
+   blk.N.attn_output.weight                     35.4 MiB
+   blk.N.ffn_gate_inp.weight                    30.2 MiB
+   blk.N.attn_v.weight                           3.2 MiB
+   blk.N.attn_k.weight                           2.7 MiB
+   blk.N.ssm_conv1d.weight                       2.2 MiB
+   blk.N.ssm_conv1d.bias                         0.5 MiB
+   blk.N.attn_norm.weight                        0.5 MiB
+   blk.N.ssm_norm.weight                         0.4 MiB
+   blk.N.exp_probs_b.bias                        0.0 MiB
+   output_norm.weight                            0.0 MiB
+   blk.N.ssm_a                                   0.0 MiB
+   blk.N.ssm_d                                   0.0 MiB
+   blk.N.ssm_dt.bias                             0.0 MiB

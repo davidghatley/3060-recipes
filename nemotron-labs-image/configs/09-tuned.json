@@ -1,0 +1,14 @@
+{
+ "id": "09-tuned",
+ "from": "08-bs-cache7000",
+ "change": "none: the tuned default (cpu-moe + cache 7000 + -bs), serve.sh with no overrides",
+ "serve": "./serve.sh",
+ "flags": "-ngl 99 --cpu-moe --fit off -fa on --moe-cache-mib 7000 --moe-cache-cpu-share 0.95 --backend-sampling -c 6144 -np 1",
+ "build": "master-b671865c7",
+ "model": "AtomicChat Q4_K_M (f0d9baa3e)",
+ "env": {
+  "GPU_RUN_MEM": "44G",
+  "NL_PORT": "8107"
+ },
+ "runs": "b09 b10 b11"
+}

@@ -1,0 +1,13 @@
+{
+ "id": "01-stock-fit",
+ "from": "00-card-line",
+ "change": "nearest stock line that loads: drop -ngl, llama.cpp --fit (default on) picks the split",
+ "serve": "NL_PROFILE=stock NL_STOCK_NGL=none ./serve.sh",
+ "flags": "-c 6144 -np 1",
+ "build": "master-b671865c7",
+ "model": "AtomicChat Q4_K_M (f0d9baa3e)",
+ "env": {
+  "GPU_RUN_MEM": "44G",
+  "NL_PORT": "8107"
+ }
+}

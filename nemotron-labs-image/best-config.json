@@ -1,0 +1,76 @@
+{
+  "recipe": "nemotron-labs-image",
+  "launch": "./generate.sh \"prompt\"  (server only: ./serve.sh)",
+  "profile": "default",
+  "config": "configs/09-tuned.json",
+  "weights": {
+    "model": "/mnt/models/llm/nemotron-labs-image/atomicchat/Nemotron-Labs-Image-30B-A3B-Q4_K_M.gguf",
+    "source": "AtomicChat/Nemotron-Labs-Image-30B-A3B-GGUF@f0d9baa3ead2fcafce876c4f0204fc005ccc4ee7",
+    "sha256_prefix": "3ff36f96",
+    "decoder": "/mnt/models/llm/nemotron-labs-image/nvidia/model.safetensors + nvidia/hf/ (nvidia/Nemotron-Labs-Image-30B-A3B@d7c2ba6a59a384080f0bdd5b1e846da03804cdd1, sha256 prefix 1d94c3f7)"
+  },
+  "engine": "/mnt/scratch/llama.cpp/master-b671865c7 (stock llama.cpp b671865c7, branch nli-b671865 in src-r2)",
+  "decoder_env": "/mnt/scratch/envs/nemotron-image (torch 2.11.0+cu128, transformers 5.23.0)",
+  "flags": "-ngl 99 --cpu-moe --fit off -c 6144 -np 1 --moe-cache-mib 7000 --moe-cache-cpu-share 0.95 --backend-sampling -fa on",
+  "sampling": {
+    "temperature": 0.9,
+    "top_p": 1.0,
+    "top_k": 0,
+    "min_p": 0.0,
+    "n_predict": 4352
+  },
+  "env": {
+    "GPU_RUN_MEM": "44G",
+    "NL_PORT": "8107",
+    "gpu_run_need_mib": 10500
+  },
+  "measured": {
+    "decode_tps_1024_median_8_prompts": 68.69,
+    "wall_s_1024_median": 61.5,
+    "wall_s_1024_range": [
+      57.4,
+      64.1
+    ],
+    "decode_tps_1248x832": [
+      70.75,
+      73.64
+    ],
+    "wall_s_1248x832": [
+      59.3,
+      56.7
+    ],
+    "capped_sample_tps": [
+      75.39,
+      76.83
+    ],
+    "stock_fit_decode_tps": 38.7,
+    "stock_fit_wall_s": 108.6,
+    "speedup": 1.77,
+    "decoder_s_gpu_bf16": 0.228,
+    "decoder_load_s": 2.7,
+    "decoder_peak_vram_mib": 756,
+    "decoder_s_cpu_fp32": 8.1,
+    "ttft_s_warm": [
+      0.69,
+      0.73
+    ],
+    "ttft_s_first_request": 1.35,
+    "server_vram_mib": 10250,
+    "card_vram_mib_with_desktop": 11219,
+    "rss_gb": 25.1,
+    "cgroup_peak_gb_with_page_cache": 24.3,
+    "startup_s_warm": "2-3",
+    "startup_s_cold": "17-25",
+    "valid_images": "8/8 at 1024x1024, 2/2 at 1248x832, 2/2 via generate.sh",
+    "np4_aggregate_tps_capped": 126.97,
+    "np2_aggregate_tps_capped": 99.09
+  },
+  "evidence": [
+    "runs/batches/b09.log",
+    "runs/batches/b10.log",
+    "runs/batches/b08.log",
+    "runs/batches/d01.log",
+    "runs/generate-test.log",
+    "runs/ledger.jsonl (labels q09-tuned, q09-tuned-1248, q09-tuned-repeat, q10-stock, c08-*, c09-*, d01-*, q09-decode)"
+  ]
+}

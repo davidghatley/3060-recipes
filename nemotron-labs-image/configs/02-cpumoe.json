@@ -1,0 +1,14 @@
+{
+ "id": "02-cpumoe",
+ "from": "01-stock-fit",
+ "change": "every routed expert in RAM (--cpu-moe), no cache, -fa on",
+ "serve": "NL_PLACEMENT=cpu ./serve.sh",
+ "flags": "-ngl 99 --cpu-moe --fit off -fa on -c 6144 -np 1",
+ "build": "master-b671865c7",
+ "model": "AtomicChat Q4_K_M (f0d9baa3e)",
+ "env": {
+  "GPU_RUN_MEM": "44G",
+  "NL_PORT": "8107"
+ },
+ "runs": "b03"
+}
