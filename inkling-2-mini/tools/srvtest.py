@@ -35,6 +35,15 @@ TASKS = [
     "Write a SQL query that returns, for each customer, their most recent order id and total, from tables "
     "customers(id, name) and orders(id, customer_id, created_at, total). Explain it in two sentences.",
 ]
+# --chat: prose answers (no code), for speculative-decoding acceptance on chat text
+CHAT_TASKS = [
+    "Explain in three short paragraphs why the sky is blue and why sunsets are red.",
+    "Write a friendly email to a neighbour asking to borrow a ladder this weekend. Keep it under 150 words.",
+    "Give me five practical tips for getting better sleep, each with one sentence of explanation.",
+    "Summarise the plot of Romeo and Juliet in about 150 words for a twelve-year-old.",
+    "What are the pros and cons of working from home? Answer as two short bulleted lists.",
+    "Describe how a bill becomes a law in the United States, in plain language, in under 200 words.",
+]
 
 
 def corpus():
@@ -101,6 +110,7 @@ def main():
     ap.add_argument("--needles", default="")
     ap.add_argument("--max", type=int, default=512, help="max_tokens for decode cases")
     ap.add_argument("--effort", default="low")
+    ap.add_argument("--chat", default="", help="comma list of context depths for a prose chat decode case")
     ap.add_argument("--ledger", default=os.path.join(ROOT, "runs", "ledger.jsonl"))
     a = ap.parse_args()
     ledger = open(a.ledger, "a")
@@ -126,25 +136,29 @@ def main():
                 ttft_s=round(t["prompt_ms"] / 1000, 2))
         log(f"pp-{n // 1000}k-med", prefill_tps=round(statistics.median(pf), 1))
 
-    for depth in [int(x) for x in a.depths.split(",") if x != ""]:
+    cases = [("code", TASKS, int(x)) for x in a.depths.split(",") if x != ""]
+    cases += [("chat", CHAT_TASKS, int(x)) for x in a.chat.split(",") if x != ""]
+    for kind, tasks, depth in cases:
         ctx = ""
         if depth:
             ctx = ("Here is some reference code from the project:\n```python\n"
                    + sized(a.url, text[150000:], depth) + "\n```\n\n")
-        rates, loops = [], []
+        rates, loops, drafted, accepted = [], [], 0, 0
         for i in range(a.reps):
-            task = TASKS[i % len(TASKS)]
+            task = tasks[i % len(tasks)]
             # same context each rep (prefix cache hit) so the decode window is clean; unique tail
             d = chat(a.url, ctx + f"[run {rng.random():.6f}] " + task, a.max, effort=a.effort)
             t = d["timings"]; msg = d["choices"][0]["message"]
             out = (msg.get("reasoning_content") or "") + (msg.get("content") or "")
             rates.append(t["predicted_per_second"]); loops.append(looping(out))
-            log(f"code-{depth // 1000}k", gen_n=t["predicted_n"], prompt_n=t["prompt_n"] + t.get("cache_n", 0),
+            drafted += t.get("draft_n") or 0; accepted += t.get("draft_n_accepted") or 0
+            log(f"{kind}-{depth // 1000}k", gen_n=t["predicted_n"], prompt_n=t["prompt_n"] + t.get("cache_n", 0),
                 decode_tps=round(t["predicted_per_second"], 1), finish=d["choices"][0].get("finish_reason"),
                 content_chars=len(msg.get("content") or ""), loop=loops[-1],
                 **({"draft_n": t.get("draft_n"), "accepted": t.get("draft_n_accepted")} if "draft_n" in t else {}))
-        log(f"code-{depth // 1000}k-med", decode_tps=round(statistics.median(rates), 1),
-            min=round(min(rates), 1), max=round(max(rates), 1), max_loop=max(loops))
+        log(f"{kind}-{depth // 1000}k-med", decode_tps=round(statistics.median(rates), 1),
+            min=round(min(rates), 1), max=round(max(rates), 1), max_loop=max(loops), n=len(rates),
+            **({"accept_rate": round(accepted / drafted, 3), "draft_n": drafted, "accepted": accepted} if drafted else {}))
 
     for n in filter(None, a.needles.split(",")):
         n = int(n)

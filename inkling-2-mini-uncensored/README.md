@@ -28,6 +28,9 @@ Numbers and quality are in [RESULTS.md](RESULTS.md), the experiment log is [PLAN
   20/20, but its edit is three times heavier than AtomicChat's (KLD 0.042 / 0.031, wiki perplexity +6%).
 - AtomicChat's rank-1 LoRA on ggml-org's IQ4_NL works with experts in RAM (no NaN, KLD as low as the baked file),
   but its expert half runs as extra nodes in all 48 layer applications: 21.4 tok/s. Use the baked file instead.
+- **Opt-in drafter: `INK_SPEC=dflash2 ./serve.sh` runs the base recipe's DFlash2 drafter on AD-Q4_K at 48k: 42.4 tok/s
+  on a coding answer and 38.3 on prose, against 32.4 and 32.5 on the same build without it; needles 3/3 at 47k, codeeval
+  8/8. 64k does not fit with it. RESULTS.md, "DFlash2 drafter".**
 - Neither model card's launch line (`-ngl 99 -c 32768`) loads on a 12 GB card: both try to allocate 15–16 GB on the
   GPU. The usual MoE offload line on stock master (every expert in RAM, `--no-op-offload`) runs AD-Q4_K at 17.2 tok/s
   decode and 52 tok/s prefill; this recipe's layout is 1.72× and 2.64× that.
@@ -58,6 +61,7 @@ IQ4_NL's) and 16.5 GB more disk. Both edits answered every probe prompt.
 #      Inkling-2-Mini-Unbound-v2-LoRA-r64.gguf
 # 3. serve (through gpu_run, OpenAI-compatible on 127.0.0.1:8102, model name inkling-2-mini)
 ./serve.sh                                   # AtomicChat AD-Q4_K, 64k, ub 96
+INK_SPEC=dflash2 ./serve.sh                  # + DFlash2 drafter (base recipe's README), 48k, needs llama.cpp master f6d944f6d
 UNC_MMPROJ=1 ./serve.sh                      # with image input: base mmproj Q8_0, ub 64 (prefill 112 instead of 137)
 UNC_MMPROJ=1 INK_CONTEXT=32768 \
   INK_MMPROJ=/mnt/models/llm/inkling-2-mini-uncensored/atomicchat/mmproj-Inkling-2-Mini-Uncensored-F16.gguf ./serve.sh   # AtomicChat's F16 projector, tested at 32k (ub 64)
@@ -97,6 +101,7 @@ Speed numbers come from the base recipe's `tools/srvtest.py`, unchanged.
 - [Thinking Machines](https://huggingface.co/thinkingmachines/Inkling-2-Mini), for Inkling 2 Mini.
 - [nokeepai](https://nokeep.ai), for Inkling-2-Mini Unbound
   ([LoRA GGUF](https://huggingface.co/nokeepai/Inkling-2-Mini-Unbound-GGUF), [weights](https://huggingface.co/nokeepai/Inkling-2-Mini-Unbound)).
+- [inco.ai](https://huggingface.co/incoai/Inkling-2-Mini-DFlash2), for the Inkling-2-Mini DFlash2 drafter.
 - [AtomicChat](https://atomic.chat) ([GitHub](https://github.com/AtomicBot-ai/Atomic-Chat)), for
   [Inkling-2-Mini-Uncensored-GGUF](https://huggingface.co/AtomicChat/Inkling-2-Mini-Uncensored-GGUF) (the LoRA, the
   baked AD-Q4_K and the mmproj; built against their [Inkling-2-Mini-GGUF](https://huggingface.co/AtomicChat/Inkling-2-Mini-GGUF)).

@@ -1,0 +1,12 @@
+{
+ "id": "12-ad-q4k-dflash2-n2-48k",
+ "from": "11-ad-q4k-dflash2-n2-64k",
+ "change": "context 64k -> 48k (INK_CONTEXT=49152)",
+ "serve": "VARIANT=atomicchat INK_SPEC=dflash2 INK_CONTEXT=49152 ./serve.sh",
+ "build": "master-f6d944f6d",
+ "env": {
+  "GPU_RUN_MEM": "44G",
+  "INK_PORT": "8111"
+ },
+ "result": "d2u-ac-n2-48k: code 42.4, prose 38.3 tok/s; gate d2u-ac-n2-48k-gate vs d2u-ac-ctl-48k-gate in PLAN.md"
+}

@@ -160,3 +160,21 @@ the boundary."
   AD-Q4_K at 64k (cudaMalloc fails). The base recipe's Q8_0 projector at ub 64 does: image test passed and a 62k
   needle 3/3 (prefill 80.9, decode 19.9; 11.74 GB on the card). `UNC_MMPROJ=1 ./serve.sh` picks that combination.
   Image quality with the Q8_0 projector against the F16 one was not compared beyond the smoke test.
+
+## DFlash2 drafter (2026-11-29)
+
+The base recipe's opt-in drafter (`INK_SPEC=dflash2`: inco.ai's Inkling-2-Mini-DFlash2 as Q8_0, 2 draft tokens, `-bs`, draft ubatch 16, on llama.cpp master f6d944f6d; see `../inkling-2-mini/RESULTS.md`, "Round 3") on the default variant, AtomicChat's AD-Q4_K. The drafter was trained against the unedited model; these numbers show it still predicts the edited one. PLAN.md rows 18–20; ledger labels `d2u-*`; logs in `../inkling-2-mini/runs/dflash2/batch8-unc.log` and `batch9-unc-*.log`.
+
+| AD-Q4_K, master f6d944f6d | no drafter | **+ DFlash2, n = 2** |
+|---|---:|---:|
+| Context that runs | 64k | **48k** (64k loads at 11861 MiB, then runs out of VRAM on the first request) |
+| Decode, coding answer, empty context (median of 6) | 32.4 / 32.5 (controls before and after, 64k) | **42.4 tok/s** (accept 63%) |
+| Decode, prose answer (median of 6) | 32.5 / 32.5 | **38.3** (accept 52%) |
+| Decode, coding answer after 32k (median of 6, both at 48k) | 28.6 | **32.7** (accept 62%) |
+| Coding eval, temperature 0: passed / median decode (both at 48k) | 8/8, 32.5 tok/s | **8/8, 48.0 tok/s** |
+| Needles at 32k / 47k | | 3/3, 3/3 |
+| VRAM at load / after the gate | 10915 / 11009 MiB (48k) | 11581 / 11673 MiB |
+
+- On the shipped build the same variant decodes at 29.6, so the newer master alone is +10%.
+- `VARIANT=atomicchat INK_SPEC=dflash2 ./serve.sh` sets 48k by itself; `INK_CONTEXT` still overrides.
+- Not run: `nokeepai-merged` with the drafter (its file now sits on the slower scratch drive, and it has the base IQ4_NL's layout, so the base recipe's 64k fit should hold), the refusal probe and KLD with the drafter (verification keeps the target's tokens, so neither should move), image input with the drafter.

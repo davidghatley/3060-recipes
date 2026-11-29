@@ -1,0 +1,11 @@
+{
+ "id": "16-d2-sweep-n-64k",
+ "from": "14-d2-n3-q8-dub16-64k",
+ "change": "draft n in {2,3,4,5}, Q8_0, draft ubatch 16, -bs, 64k",
+ "build": "master-f6d944f6d",
+ "env": {
+  "INK_BIN": "/mnt/scratch/llama.cpp/master-f6d944f6d/bin"
+ },
+ "extra_args": "--spec-draft-model .../Inkling-2-Mini-DFlash2-Q8_0.gguf --spec-type draft-dflash2 --spec-draft-n-max N --spec-draft-ngl 99 -bs --spec-draft-n-ubatch 16",
+ "result": "code/chat medians of 6: n2 42.8/35.2, n3 40.3/31.5, n4 39.3/29.0, n5 37.4/26.5; controls 33.0/33.1 both sides (runs/dflash2/batch3.log)"
+}

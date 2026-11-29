@@ -3,7 +3,7 @@
   "title": "Inkling-2-Mini 26.4B looped MoE at 64k on llama.cpp",
   "summary": "A 17.6 GB looped MoE on a 12 GB card: the experts of the loop core (layers 6-17, read three times per token) on the GPU, the rest in RAM. 29.0 tok/s decode against 17.5 stock, 145 tok/s prefill at 8k.",
   "status": "measured",
-  "updated": "2026-11-22",
+  "updated": "2026-11-29",
   "use_cases": [
     "coding",
     "reasoning",
@@ -147,7 +147,7 @@
       "label": "option: 128k profile, empty / after 124k",
       "value": "26.4 / 14.6",
       "unit": "tok/s",
-      "source": "inkling-2-mini/README.md:41"
+      "source": "inkling-2-mini/README.md:42"
     },
     {
       "metric": "prefill",
@@ -155,6 +155,52 @@
       "value": "362.5 / 297.1",
       "unit": "tok/s",
       "source": "inkling-2-mini/RESULTS.md:63"
+    },
+    {
+      "metric": "decode",
+      "label": "option: DFlash2 drafter (INK_SPEC=dflash2, master f6d944f6d), coding answer; same build without it",
+      "value": 40.8,
+      "unit": "tok/s",
+      "baseline": 33.0,
+      "source": "inkling-2-mini/RESULTS.md:351"
+    },
+    {
+      "metric": "decode",
+      "label": "option: DFlash2 drafter, coding answer after 32k; same build without it",
+      "value": 33.4,
+      "unit": "tok/s",
+      "baseline": 29.0,
+      "source": "inkling-2-mini/RESULTS.md:352"
+    },
+    {
+      "metric": "decode",
+      "label": "option: DFlash2 drafter, prose answer; same build without it",
+      "value": 35.1,
+      "unit": "tok/s",
+      "baseline": 33.0,
+      "source": "inkling-2-mini/RESULTS.md:353"
+    },
+    {
+      "metric": "decode",
+      "label": "option: DFlash2 drafter, coding eval at temperature 0 (median, 8/8 passed); same build without it",
+      "value": 47.5,
+      "unit": "tok/s",
+      "baseline": 32.9,
+      "source": "inkling-2-mini/RESULTS.md:354"
+    },
+    {
+      "metric": "needles",
+      "label": "option: DFlash2 drafter, at 32k and at 62k",
+      "value": "3/3, 3/3",
+      "unit": "found",
+      "source": "inkling-2-mini/RESULTS.md:356"
+    },
+    {
+      "metric": "vram_peak",
+      "label": "option: DFlash2 drafter, after a 62k prompt",
+      "value": 11.8,
+      "unit": "GB",
+      "source": "inkling-2-mini/RESULTS.md:357"
     }
   ],
   "caveats": [
@@ -162,7 +208,8 @@
     "Stock master loads 64k with IQ4_NL and runs out of memory on the first request; use the two patches, or -c 32768.",
     "128k needs the 6-15 layout at ub 64 without op offload.",
     "A layout that loads within about 0.4 GB of the card's limit fails on its first request.",
-    "The 2-bit files pass needles and the coding eval; only KLD shows how far they are from the full model."
+    "The 2-bit files pass needles and the coding eval; only KLD shows how far they are from the full model.",
+    "The DFlash2 drafter option needs llama.cpp master from 55d482814 (#33073) on, takes 0.65 GB more VRAM and fits at 64k only with --spec-draft-n-ubatch 16."
   ],
   "credits": [
     "thinking-machines",
@@ -179,7 +226,9 @@
     "multimodalart",
     "0xsero",
     "huggingface",
-    "nvidia"
+    "nvidia",
+    "incoai",
+    "z-lab"
   ],
   "findings": [],
   "contributor": {

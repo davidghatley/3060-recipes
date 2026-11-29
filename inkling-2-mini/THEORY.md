@@ -73,3 +73,19 @@ The byte-count ceilings above overstate what the GPU part can reach. Measured wi
 - IQ4_NL with the core on the GPU takes 34.1 ms per token: the same ~23 ms plus ~11 ms for the 12 applications whose experts are read from RAM. THEORY's bandwidth figure for that RAM part was 9.8 ms, so the RAM part is close to its ceiling and the GPU part is not.
 - UD-IQ3_XXS with the same 12 layers in RAM decodes at 29.2 tok/s against 29.3 for IQ4_NL, although its RAM experts are about 40% smaller. Smaller RAM experts did not buy time.
 - So the practical ceiling for "everything on the GPU" on this engine and card is **~43 tok/s**, and for the IQ4_NL placement ~29 tok/s is already at it. What moves the number from here is fewer RAM applications (MoE cache, +10–12% at 32k), fewer target passes per token (DSpark, median +14–20%), or less per-layer overhead in the engine.
+
+## DFlash2 drafter (2026-11-29): what speculative decoding can buy with experts in RAM
+
+incoai/Inkling-2-Mini-DFlash2 drafts a block of 8 positions (up to 7 draft tokens) in one pass of a 5-layer, 2304-wide dense model that borrows the target's embeddings and LM head. The target then verifies the drafted tokens in one batch.
+
+- **Draft cost.** About 0.5 GB of Q8_0 weights read once per block (~1.6 ms at 342 GB/s) plus the target's LM head for the candidate top-k, plus kernel overhead for 5 layers: a few ms per block.
+- **Verify cost, GPU part.** The GPU part is bound by per-layer overhead (~0.48 ms per layer application, round 2), so a batch of a few tokens costs little more than one.
+- **Verify cost, RAM part.** This is what limits the gain. Each verified token picks 8 of 128 experts per layer, so a batch of B tokens touches about 128 × (1 − (120/128)^B) distinct experts per RAM layer, assuming independent routing (real routing overlaps more, so this is an upper bound):
+
+| Tokens verified (draft n + 1) | 2 | 3 | 4 | 5 | 6 | 8 |
+|---|---:|---:|---:|---:|---:|---:|
+| Distinct experts per RAM layer | 15.5 | 22.5 | 29.1 | 35.3 | 41.1 | 51.6 |
+| RAM expert bytes vs one token | 1.9× | 2.8× | 3.6× | 4.4× | 5.1× | 6.5× |
+
+- With the ~11 ms RAM part of a 34 ms token, verifying 8 tokens costs up to ~23 × ~1.3 + 11 × 6.5 ≈ 100 ms. At the card's mean accepted length of ~4–5 tokens per step (H200, SGLang), that gives ~40–50 tok/s at best; at 3 accepted tokens, ~30 tok/s, no gain. Short drafts (n = 2–4) cost much less per step and are likely the better trade on this layout. The sweep measures it.
+- The 2-bit quants that fit whole on the GPU have no RAM part, so they should gain more (DSpark: +20% there vs +14% on IQ4_NL).

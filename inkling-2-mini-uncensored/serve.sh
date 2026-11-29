@@ -7,7 +7,7 @@
 #   VARIANT=atomicchat-lora  base IQ4_NL + AtomicChat's rank-1 LoRA (attention output + routed experts + token embd)
 #   VARIANT=base             base IQ4_NL, no edit (the control)
 # Env overrides: UNC_LORA (adapter path), UNC_LORA_SCALE (default 1), UNC_MMPROJ=1 (load the variant's mmproj),
-# and everything the base serve.sh honours (INK_MODEL, INK_PORT, INK_BIN, INK_PLACEMENT, INK_OT, INK_UBATCH,
+# and everything the base serve.sh honours (INK_SPEC=dflash2 for the drafter, INK_MODEL, INK_PORT, INK_BIN, INK_PLACEMENT, INK_OT, INK_UBATCH,
 # INK_CONTEXT, INK_KV, INK_MMPROJ, INK_NO_GPU_RUN, ...). Extra args are passed to llama-server.
 set -euo pipefail
 HERE=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
@@ -23,7 +23,10 @@ case "$VARIANT" in
                    # image input at 64k: AtomicChat's F16 projector (610 MiB) does not fit (OOM at load); the base's Q8_0
                    # projector (330 MiB, same vision tower) at ub 64 does, and passes the image test and a 62k needle.
                    # At INK_CONTEXT=32768 (ub 64) the F16 one was tested too: INK_MMPROJ=$U/atomicchat/mmproj-Inkling-2-Mini-Uncensored-F16.gguf
-                   [ -n "${UNC_MMPROJ:-}" ] && d_ub=64 ;;
+                   [ -n "${UNC_MMPROJ:-}" ] && d_ub=64
+                   # INK_SPEC=dflash2 (the base recipe's drafter): 64k loads and then runs out of VRAM on the first
+                   # request, 48k passes (needles 3/3 at 47k; RESULTS.md, "DFlash2 drafter")
+                   [ "${INK_SPEC:-none}" = dflash2 ] && export INK_CONTEXT=${INK_CONTEXT:-49152} ;;
   atomicchat-lora) d_model=$B/Inkling-2-Mini-IQ4_NL.gguf; d_lora=$U/atomicchat/Inkling-2-Mini-Uncensored-LoRA.gguf ;;
   base)            d_model=$B/Inkling-2-Mini-IQ4_NL.gguf ;;
   *) echo "VARIANT must be nokeepai, nokeepai-merged, atomicchat, atomicchat-lora or base" >&2; exit 2 ;;

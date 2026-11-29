@@ -1,0 +1,12 @@
+{
+ "id": "11-ad-q4k-dflash2-n2-64k",
+ "from": "10-ad-q4k-master-64k",
+ "change": "+ base recipe's INK_SPEC=dflash2 (incoai DFlash2 Q8_0, n=2, -bs, draft ubatch 16)",
+ "serve": "VARIANT=atomicchat INK_SPEC=dflash2 ./serve.sh",
+ "build": "master-f6d944f6d",
+ "env": {
+  "GPU_RUN_MEM": "44G",
+  "INK_PORT": "8111"
+ },
+ "result": "d2u-ac-n2-64k: loads (11861 MiB), CUDA out of memory on the first request"
+}

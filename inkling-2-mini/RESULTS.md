@@ -329,3 +329,46 @@ Tuned flags (`serve.sh` defaults, IQ4_NL) on **unpatched master 29b52d398** (`IN
 | 64k server | loads, then **CUDA OOM on the first request** (`cudaGraphInstantiate`, `runs/server-stock-master-64k.log`), with ~0.95 GB held by the desktop | runs; needles 3/3 at 62k |
 
 So the speed comes from flags alone. The F16-mask patch (commits 4c836a8eb + 6aafbc7d2, `patches/0002`, `0003`) is only what makes 64k fit on this 12 GB card. The loop-scale patch (7c396f834, `patches/0001`) only matters for NVFP4 GGUFs; IQ4_NL does not need it.
+
+## Round 3 (2026-11-29): DFlash2 drafter
+
+Verdict:
+
+- **Opt-in: `INK_SPEC=dflash2`, 40.8 tok/s on a coding answer at 64k against 33.0 on the same build without it (+24%), 33.4 against 29.0 after 32k, 35.1 against 33.0 on prose.** At temperature 0 (the coding eval) it is a median 47.5 against 32.9 (+44%). Prefill, needles (3/3 at 32k and 62k) and the coding eval (8/8) are unchanged.
+- **The drafter needs a newer llama.cpp, master f6d944f6d, which is itself +14% on the shipped flags (33.0 against 29.0)** and needs no patches for 64k.
+- **Two draft tokens is the best length;** three or more are slower than no drafter on prose. It costs 0.65 GB of VRAM and fits at 64k only with the drafter's ubatch at 16.
+
+[incoai/Inkling-2-Mini-DFlash2](https://huggingface.co/incoai/Inkling-2-Mini-DFlash2) @ 4f9088ea: a 0.5B block-diffusion drafter (block 8, selector top-k 16) that reads the target's hidden states at layer visits 5, 23, 41 and 48 (the loop counts as 48 visits) and borrows its embeddings and LM head. PLAN.md rows 50–57; ledger labels `d2-*`; logs in `runs/dflash2/`.
+
+- **Engine: llama.cpp master f6d944f6d** (2026-11-29), stock. The shipped build has the generic DFlash2 code but its Inkling graph does not export the drafter's features; #32218 added them and #33073 added the converter path. The two F16-mask patches do not rebase onto this master and are not needed: #32740 (compact bias) is merged.
+- **Conversion:** `convert_hf_to_gguf.py` from that master with `--target-model-dir` set to the original Inkling checkpoint, run with `python -I`. Q8_0 (538 MB, used), BF16 (1001 MB), Q4_K_M (300 MB, `llama-quantize` from BF16).
+- **Flags:** `--spec-draft-model <Q8_0> --spec-type draft-dflash2 --spec-draft-n-max 2 --spec-draft-ngl 99 --spec-draft-n-ubatch 16 -bs`, on top of the shipped 64k flags (IQ4_NL, core experts on the GPU, q8_0 KV, ub 128).
+
+Gate, control and drafter on the same build, 64k, one session each (`d2-gateA-*`, `d2-gateB-*`):
+
+| 64k, IQ4_NL | master f6d944f6d | **+ DFlash2, n = 2** |
+|---|---:|---:|
+| Decode, coding answer, empty context (median of 6) | 33.0 tok/s | **40.8 tok/s** (accept 66%) |
+| Decode, coding answer after 32k (median of 6) | 29.0 | **33.4** (accept 67%) |
+| Decode, prose answer (median of 6) | 33.0 | **35.1** (accept 49%) |
+| Coding eval, temperature 0: passed / median decode / wall time for 8 | 8/8, 32.9 tok/s, 143.1 s | **8/8, 47.5 tok/s, 88.1 s** |
+| Prefill, 8k / 32k prompt | 150.6 / 146.0 tok/s | 150.7 / 145.9 tok/s |
+| Needles at 32k / 62k | 3/3, 3/3 | 3/3, 3/3 |
+| VRAM at load / after a 62k prompt (whole card, desktop included) | 11085 / 11207 MiB | 11741 / 11835 MiB |
+
+The shipped build (`r2inkfix-19c41d2ff`) gives 29.0 and 23.6 on the first two rows (round 2), so this master alone is +14% empty and +23% after 32k. Decode runs are capped answers at temperature 1.0, the card's sampler; acceptance is the share of drafted tokens the target kept.
+
+Draft length, all with Q8_0, draft ubatch 16 and `-bs`, controls on both sides (the four `d2-ctl-*` controls: 33.0 code, 33.1 prose, every one within 0.2):
+
+| Draft tokens | Coding answer | accept | Prose answer | accept |
+|---:|---:|---:|---:|---:|
+| none | 33.0 | | 33.1 | |
+| **2** | **42.8** (repeat 40.3) | 67% | **35.2** (repeat 34.4) | 51% |
+| 3 | 40.3 | 59% | 31.5 | 41% |
+| 4 | 39.3 | 52% | 29.0 | 34% |
+| 5 | 37.4 | 47% | 26.5 | 27% |
+| 7 (at 32k, 3 answers) | 45.0 | 54% | 27.1 | 27% |
+
+- Three or more draft tokens lose on prose. Each verified token makes the target read the experts of 12 RAM layers for one more position, and on prose at temperature 1.0 most of the block is rejected (THEORY.md, "DFlash2 drafter").
+- Rejection-sampled drafting (`--spec-draft-sampling probabilistic`) and dropping `-bs` both land inside n = 2's spread (42.5 / 35.4 and 42.2 / 34.3); probabilistic helps n = 3 (41.2 / 33.1) but not past n = 2.
+- At 64k the drafter's default compute buffer (203 MiB) does not fit: the server fails at load. `--spec-draft-n-ubatch 16` fixes that at no measured cost. The Q4_K_M drafter also fits (40 MiB less) and accepted less on prose (38% against 41% at n = 3).

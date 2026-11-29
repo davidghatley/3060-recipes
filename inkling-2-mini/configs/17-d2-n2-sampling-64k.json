@@ -1,0 +1,11 @@
+{
+ "id": "17-d2-n2-sampling-64k",
+ "from": "16-d2-sweep-n-64k",
+ "change": "n=2 / n=3 with --spec-draft-sampling probabilistic; n=2 without -bs; n=2 greedy -bs repeat",
+ "build": "master-f6d944f6d",
+ "env": {
+  "INK_BIN": "/mnt/scratch/llama.cpp/master-f6d944f6d/bin"
+ },
+ "extra_args": "--spec-draft-model .../Inkling-2-Mini-DFlash2-Q8_0.gguf --spec-type draft-dflash2 --spec-draft-n-max N --spec-draft-ngl 99 --spec-draft-n-ubatch 16 [-bs] [--spec-draft-sampling probabilistic]",
+ "result": "code/chat medians of 6: n2 prob 42.5/35.4, n3 prob 41.2/33.1, n2 no-bs 42.2/34.3, n2 bs repeat 40.3/34.4 (runs/dflash2/batch5.log)"
+}

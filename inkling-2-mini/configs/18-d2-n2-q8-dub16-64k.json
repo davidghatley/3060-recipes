@@ -1,0 +1,11 @@
+{
+ "id": "18-d2-n2-q8-dub16-64k",
+ "from": "11-d2-master-64k",
+ "change": "the drafter config that ships as INK_SPEC=dflash2: Q8_0, n=2, greedy, -bs, draft ubatch 16, 64k",
+ "build": "master-f6d944f6d",
+ "env": {
+  "INK_SPEC": "dflash2"
+ },
+ "extra_args": "--spec-draft-model /mnt/models/llm/inkling-2-mini-dflash2/local/Inkling-2-Mini-DFlash2-Q8_0.gguf --spec-type draft-dflash2 --spec-draft-n-max 2 --spec-draft-ngl 99 --spec-draft-n-ubatch 16 -bs",
+ "result": "d2-gateA-n2-64k vs d2-gateA-ctl-64k: pp 8k 150.7 vs 150.6, pp 32k 145.9 vs 146.0, code 0k 40.8 vs 33.0, code 32k 33.4 vs 29.0, chat 35.1 vs 33.0; gate B in PLAN #57"
+}

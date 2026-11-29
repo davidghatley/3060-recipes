@@ -3,7 +3,21 @@
 # Build: llama.cpp master 225a5345b + patches/0001 and 0002 (F16 relative-bias mask, what makes 64k fit), see README.md.
 # Every knob has an INK_* env override; extra args are passed to llama-server.
 set -euo pipefail
-BIN=${INK_BIN:-/mnt/scratch/llama.cpp/r2inkfix-19c41d2ff/bin}
+# INK_SPEC=dflash2: incoai's DFlash2 drafter (Inkling-2-Mini-DFlash2 @ 4f9088ea, converted to Q8_0 locally, README.md),
+# 2 draft tokens, backend sampling, draft ubatch 16 (what makes it fit beside the 64k layout). It needs llama.cpp master
+# from 55d482814 (#33073) on, so it switches the default build to stock master f6d944f6d (no patches needed there: #32740
+# is merged). INK_DRAFT, INK_DRAFT_N, INK_DRAFT_UB override. Measured in RESULTS.md, "Round 3".
+SPEC_ARGS=()
+case "${INK_SPEC:-none}" in
+  none) d_bin=/mnt/scratch/llama.cpp/r2inkfix-19c41d2ff/bin ;;
+  dflash2)
+    d_bin=/mnt/scratch/llama.cpp/master-f6d944f6d/bin
+    SPEC_ARGS=(--spec-draft-model "${INK_DRAFT:-/mnt/models/llm/inkling-2-mini-dflash2/local/Inkling-2-Mini-DFlash2-Q8_0.gguf}"
+               --spec-type draft-dflash2 --spec-draft-n-max "${INK_DRAFT_N:-2}" --spec-draft-ngl 99
+               --spec-draft-n-ubatch "${INK_DRAFT_UB:-16}" -bs) ;;
+  *) echo "INK_SPEC must be none or dflash2" >&2; exit 2 ;;
+esac
+BIN=${INK_BIN:-$d_bin}
 D=/mnt/models/llm/inkling-2-mini
 case "${INK_QUANT:-iq4nl}" in
   iq4nl) d_model=$D/Inkling-2-Mini-IQ4_NL.gguf ;;            # the default (ggml-org IQ4_NL)
@@ -51,7 +65,7 @@ RUN=("$HOME/anime-pipeline/tools/gpu_run" --need "${INK_NEED:-10000}" --wait "${
 [ -n "${INK_NO_GPU_RUN:-}" ] && RUN=()
 exec "${RUN[@]}" \
   "$BIN/llama-server" -m "$MODEL" --alias inkling-2-mini "${MMPROJ_ARGS[@]}" \
-  -ngl 99 "${OT_ARGS[@]}" "${CACHE_ARGS[@]}" --fit off \
+  -ngl 99 "${OT_ARGS[@]}" "${CACHE_ARGS[@]}" "${SPEC_ARGS[@]}" --fit off \
   -c "${INK_CONTEXT:-65536}" -np 1 -t "${INK_THREADS:-6}" \
   -b "${INK_BATCH:-2048}" -ub "$UB" ${INK_LOAD_MODE:+--load-mode "$INK_LOAD_MODE"} \
   -fa on -ctk "$KV" -ctv "$KV" --jinja --reasoning-format deepseek \

@@ -34,6 +34,7 @@ Pick by what you need. All rows are one user, measured on this card with the des
 | You want | Run | Decode, empty / after 62k | Prefill, 8k / 62k prompt | Needles | KLD |
 |---|---|---:|---:|---|---:|
 | **The default: 64k, best balance** | `./serve.sh` | **29.0** / 20.2 tok/s | **144** / 103 tok/s | 3/3 at 32k and 62k | 0.0085 |
+| **Faster decode, same output: DFlash2 drafter** | `INK_SPEC=dflash2 ./serve.sh` | **40.8** / 33.4 after 32k (chat 35.1) | 151 / 146 (32k prompt) | 3/3 at 32k and 62k | 0.0085 |
 | **Max speed** | `INK_QUANT=iq2xxs ./serve.sh` | **41.4** / 26.1 | **295** / 160 | 3/3 at 32k and 62k | 0.091 |
 | Speed, less quality lost | `INK_QUANT=iq3xxs ./serve.sh` | 31.0 / 21.6 | 205 / 129 | 3/3 at 32k and 62k | 0.028 |
 | 2-bit, a little closer than iq2xxs | `INK_QUANT=q2kxl ./serve.sh` | 39.9 / 25.6 | 255 / 147 | 3/3 at 32k and 62k | 0.072 |
@@ -42,7 +43,9 @@ Pick by what you need. All rows are one user, measured on this card with the des
 | A little more decode at 32k | `INK_CONTEXT=32768 INK_MOE_CACHE_MIB=768 ./serve.sh` | 31.9 / 25.8 after 30k | 153 / 132 (30k prompt) | 3/3 at 30k | 0.0085 |
 | Fast prefill, on an unmerged upstream PR | `INK_BIN=<master + #32740>/bin INK_UBATCH=512 ./serve.sh` | 29.6 / 24.2 | **361** / **297** | 3/3 at 32k and 62k | 0.0085 |
 
-All eight coding tasks pass on the six rows that were run through them: the first five and the #32740 row.
+All eight coding tasks pass on the seven rows that were run through them: the first six and the #32740 row.
+
+- **The drafter row runs on a newer llama.cpp (stock master f6d944f6d).** That build alone gives 33.0 tok/s on the same flags, so the drafter's own share is 33.0 → 40.8 on a coding answer (+24%), 29.0 → 33.4 after 32k (+15%) and 33.0 → 35.1 on prose (+6%). See "DFlash2 drafter" below.
 
 - **Core layers 6–17 on the GPU (the default) is the layout for speed, up to 64k.** Use the 6–15 layout (`INK_PROFILE=128k`) only when you need more than 64k: it gives up two core layers and op offload.
 - The two 2-bit files are the only ones that fit on the card whole. They are the fastest and clearly the furthest from the full model (KLD 0.091 and 0.072 against 0.0085). The needle and coding gates do not show that difference; KLD does.
@@ -111,10 +114,36 @@ Overrides:
 - `INK_MOE_CACHE_MIB=768` with `INK_CONTEXT=32768`: keeps the hottest RAM experts in VRAM, +10% decode. There is no room for it at 64k.
 - `INK_MMPROJ=/mnt/models/llm/inkling-2-mini/mmproj-Inkling-2-Mini-Q8_0.gguf`: image input (tested at `INK_CONTEXT=32768`).
 - `INK_CONTEXT`, `INK_KV`, `INK_UBATCH`, `INK_PLACEMENT=cpu` (the baseline; add `--no-op-offload`), `wide` (layers 3–19 on the GPU) or `gpu` (no experts in RAM), `INK_OT`, `INK_PORT`.
+- `INK_SPEC=dflash2`: speculative decoding with inco.ai's DFlash2 drafter (below). `INK_DRAFT_N` (default 2), `INK_DRAFT` (GGUF path) and `INK_DRAFT_UB` (default 16) override.
 - `INK_NO_GPU_RUN=1`: start llama-server directly, without the shared GPU queue.
 - `INK_PROFILE=128k`: 128k context. Core layers 16–17 move to RAM, with ub 64 and no op offload. Needles are 3/3 at 124k; decode is 26.4 tok/s empty and 14.6 at 124k (RESULTS.md, "The 128k boundary").
 
 Reasoning depth is a chat-template argument: `"chat_template_kwargs": {"reasoning_effort": "low"}`. The values are none, minimal, low, medium, high (the default), xhigh and max. Cap `max_tokens`: at high effort the model can reason for a long time.
+
+## DFlash2 drafter (opt-in)
+
+[incoai/Inkling-2-Mini-DFlash2](https://huggingface.co/incoai/Inkling-2-Mini-DFlash2) (@ 4f9088ea) is a 0.5B block-diffusion drafter: it reads four of the target's hidden states and proposes a block of tokens, which the target then verifies in one batch. Verification keeps the target's output; the drafter only changes the speed.
+
+- **It needs llama.cpp master from 55d482814 (#33073) on.** The shipped build has the DFlash2 code but its Inkling graph does not hand the drafter its features. `INK_SPEC=dflash2` switches `serve.sh` to stock master **f6d944f6d**, which needs no patches for 64k (the compact-bias PR #32740 is merged there).
+- **Two draft tokens, not seven.** Acceptance falls fast with draft length (prose: 51% at 2, 27% at 5), and every extra verified token makes the target read more of the experts that live in RAM. n = 3, 4 and 5 are slower than no drafter on prose.
+- **It costs 0.65 GB of VRAM** (11.8 GB on the card after a 62k prompt, desktop included), and only fits at 64k with the drafter's ubatch at 16 (`--spec-draft-n-ubatch 16`). The Q4_K_M drafter saves 40 MiB more and accepts a little less.
+- The uncensored AtomicChat file (`../inkling-2-mini-uncensored/`) takes the same drafter at 48k: 42.4 tok/s against 32.4.
+- Prefill is unchanged, needles are 3/3 at 32k and 62k, and the coding eval passes 8/8. At temperature 0 (the coding eval) the gain is larger: a median 47.5 tok/s against 32.9, all 8 tasks in 88 s instead of 143.
+
+Convert it yourself (the repo ships safetensors only); the converter needs the original Inkling checkpoint for the tokenizer and the shared embedding norm:
+
+```bash
+python -I llama.cpp/convert_hf_to_gguf.py Inkling-2-Mini-DFlash2/ \
+  --target-model-dir Inkling-2-Mini/ --outtype q8_0 \
+  --outfile Inkling-2-Mini-DFlash2-Q8_0.gguf
+```
+
+On top of the llama-server line above, the drafter adds:
+
+```bash
+  --spec-draft-model Inkling-2-Mini-DFlash2-Q8_0.gguf --spec-type draft-dflash2 \
+  --spec-draft-n-max 2 --spec-draft-ngl 99 --spec-draft-n-ubatch 16 -bs
+```
 
 ## Building the NVFP4 GGUF
 
@@ -150,5 +179,6 @@ It copies every tensor from the IQ4_NL GGUF. The NVFP4 experts of layers 0–19 
 - Unsloth, for the dynamic 2-bit and 3-bit GGUFs and the DSpark drafter GGUF.
 - The authors of llama.cpp PRs #32704, #32740, #32752 and #32777 and of the analysis in issue #32710, which round 2 builds on and measures.
 - Thinking Machines, for Inkling 2 Mini.
+- inco.ai, for the Inkling-2-Mini DFlash2 drafter; the DFlash authors (z-lab); and the authors of llama.cpp #32218 and #33073, which let llama.cpp run it on Inkling.
 - The tuning method comes from 0xSero's [inference-optimisation-skill](https://github.com/sybil-solutions/inference-optimisation-skill): ceilings first, one change at a time with controls, and output gated as well as speed.
 - The flint recipe in this repo, for the experts-in-RAM tooling.
