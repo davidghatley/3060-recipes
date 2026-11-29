@@ -91,7 +91,8 @@
       "used_for": "The 15 mtp.* tensors grafted back into the 3D coder came from Qwen3.5-4B; Kintsugi-27B is built on Qwen3.8-27B.",
       "recipes": [
         "qwen35-3d-coder",
-        "kintsugi-27b"
+        "kintsugi-27b",
+        "qwen38-27b-nariq"
       ],
       "links": [
         {
@@ -149,7 +150,8 @@
       "recipes": [
         "flint",
         "inkling-2-mini",
-        "qwen35-3d-coder"
+        "qwen35-3d-coder",
+        "qwen38-27b-nariq"
       ],
       "links": [
         {
@@ -241,7 +243,8 @@
         "flint",
         "qwen35-3d-coder",
         "inkling-2-mini",
-        "kintsugi-27b"
+        "kintsugi-27b",
+        "qwen38-27b-nariq"
       ],
       "links": [
         {
@@ -434,7 +437,8 @@
         "flint",
         "qwen35-3d-coder",
         "inkling-2-mini",
-        "kintsugi-27b"
+        "kintsugi-27b",
+        "qwen38-27b-nariq"
       ],
       "links": [
         {
@@ -458,7 +462,8 @@
         "flint",
         "qwen35-3d-coder",
         "inkling-2-mini",
-        "kintsugi-27b"
+        "kintsugi-27b",
+        "qwen38-27b-nariq"
       ],
       "links": [
         {
@@ -476,6 +481,42 @@
         {
           "label": "nvidia-smi",
           "url": "https://docs.nvidia.com/deploy/nvidia-smi/index.html"
+        }
+      ]
+    },
+    {
+      "id": "nari-labs",
+      "name": "Nari Labs",
+      "group": "models",
+      "made": "Qwen3.8-27B-NariQ: Qwen3.8-27B as trellis-coded weights at 3.0 and 2.5 bpw (TRL types, banded embedding and LM head), and the nari-llama.cpp fork with the trellis kernels (libtrellis) that run them.",
+      "used_for": "Both model files and the engine (branch nariq/b12431 at 2644f7de4) for the NariQ recipe.",
+      "recipes": [
+        "qwen38-27b-nariq"
+      ],
+      "links": [
+        {
+          "label": "nari-labs/Qwen3.8-27B-NariQ-GGUF",
+          "url": "https://huggingface.co/nari-labs/Qwen3.8-27B-NariQ-GGUF"
+        },
+        {
+          "label": "nari-labs/nari-llama.cpp",
+          "url": "https://github.com/nari-labs/nari-llama.cpp"
+        }
+      ]
+    },
+    {
+      "id": "turboderp",
+      "name": "turboderp (exllamav3)",
+      "group": "method",
+      "made": "exllamav3 and its EXL3 trellis format, a QTIP-style trellis quantization whose code layout and multipliers NariQ's kernels follow.",
+      "used_for": "Background for the NariQ recipe: the trellis tile layout the fork's libtrellis reads is exllamav3's.",
+      "recipes": [
+        "qwen38-27b-nariq"
+      ],
+      "links": [
+        {
+          "label": "turboderp-org/exllamav3",
+          "url": "https://github.com/turboderp-org/exllamav3"
         }
       ]
     }

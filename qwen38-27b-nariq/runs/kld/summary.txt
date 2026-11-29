@@ -1,0 +1,130 @@
+== base wiki (/mnt/models/llm/qwen38-27b-nariq/nari-labs/Qwen3.8-27B-NariQ-3.0bpw.gguf, /mnt/scratch/llama.cpp/nari-2644f7de4/bin)
+0.26.913.384 I Final estimate: PPL = 7.8573 +/- 0.30561
+== base code (/mnt/models/llm/qwen38-27b-nariq/nari-labs/Qwen3.8-27B-NariQ-3.0bpw.gguf, /mnt/scratch/llama.cpp/nari-2644f7de4/bin)
+0.26.617.718 I Final estimate: PPL = 1.7927 +/- 0.04126
+== floor-30-f16 wiki (/mnt/models/llm/qwen38-27b-nariq/nari-labs/Qwen3.8-27B-NariQ-3.0bpw.gguf /mnt/scratch/llama.cpp/nari-2644f7de4/bin )
+chunk             PPL               ln(PPL(Q)/PPL(base))          KL Divergence              Δp RMS            Same top p
+Mean PPL(Q)                   :   7.857273 ±   0.305612
+Mean PPL(base)                :   7.854962 ±   0.305304
+Mean PPL(Q)/PPL(base)         :   1.000294 ±   0.000257
+Mean PPL(Q)-PPL(base)         :   0.002312 ±   0.002033
+Mean    KLD:   0.000000 ±   0.000000
+99.0%   KLD:   0.000037
+Same top p: 100.000 ± 0.000 %
+== floor-30-f16 code (/mnt/models/llm/qwen38-27b-nariq/nari-labs/Qwen3.8-27B-NariQ-3.0bpw.gguf /mnt/scratch/llama.cpp/nari-2644f7de4/bin )
+chunk             PPL               ln(PPL(Q)/PPL(base))          KL Divergence              Δp RMS            Same top p
+Mean PPL(Q)                   :   1.792737 ±   0.041257
+Mean PPL(base)                :   1.792736 ±   0.041257
+Mean PPL(Q)/PPL(base)         :   1.000000 ±       -nan
+Mean PPL(Q)-PPL(base)         :   0.000001 ±       -nan
+Mean    KLD:   0.000000 ±   0.000000
+99.0%   KLD:   0.000034
+Same top p: 100.000 ± 0.000 %
+== 25-f16 wiki (/mnt/models/llm/qwen38-27b-nariq/nari-labs/Qwen3.8-27B-NariQ-2.5bpw.gguf /mnt/scratch/llama.cpp/nari-2644f7de4/bin )
+chunk             PPL               ln(PPL(Q)/PPL(base))          KL Divergence              Δp RMS            Same top p
+Mean PPL(Q)                   :   8.449620 ±   0.332650
+Mean PPL(base)                :   7.854962 ±   0.305304
+Mean PPL(Q)/PPL(base)         :   1.075705 ±   0.010946
+Mean PPL(Q)-PPL(base)         :   0.594658 ±   0.087200
+Mean    KLD:   0.165308 ±   0.006815
+99.0%   KLD:   2.304288
+Same top p: 84.167 ± 0.572 %
+== 25-f16 code (/mnt/models/llm/qwen38-27b-nariq/nari-labs/Qwen3.8-27B-NariQ-2.5bpw.gguf /mnt/scratch/llama.cpp/nari-2644f7de4/bin )
+chunk             PPL               ln(PPL(Q)/PPL(base))          KL Divergence              Δp RMS            Same top p
+Mean PPL(Q)                   :   2.082675 ±   0.054165
+Mean PPL(base)                :   1.792736 ±   0.041257
+Mean PPL(Q)/PPL(base)         :   1.161730 ±   0.018848
+Mean PPL(Q)-PPL(base)         :   0.289939 ±   0.033405
+Mean    KLD:   0.315863 ±   0.012596
+99.0%   KLD:   4.002495
+Same top p: 86.176 ± 0.540 %
+== 30-q8 wiki (/mnt/models/llm/qwen38-27b-nariq/nari-labs/Qwen3.8-27B-NariQ-3.0bpw.gguf /mnt/scratch/llama.cpp/nari-2644f7de4/bin -ctk q8_0 -ctv q8_0)
+chunk             PPL               ln(PPL(Q)/PPL(base))          KL Divergence              Δp RMS            Same top p
+Mean PPL(Q)                   :   7.857515 ±   0.305633
+Mean PPL(base)                :   7.854962 ±   0.305304
+Mean PPL(Q)/PPL(base)         :   1.000325 ±   0.000268
+Mean PPL(Q)-PPL(base)         :   0.002554 ±   0.002118
+Mean    KLD:   0.000008 ±   0.000000
+99.0%   KLD:   0.000079
+Same top p: 99.804 ± 0.069 %
+== 30-q8 code (/mnt/models/llm/qwen38-27b-nariq/nari-labs/Qwen3.8-27B-NariQ-3.0bpw.gguf /mnt/scratch/llama.cpp/nari-2644f7de4/bin -ctk q8_0 -ctv q8_0)
+chunk             PPL               ln(PPL(Q)/PPL(base))          KL Divergence              Δp RMS            Same top p
+Mean PPL(Q)                   :   1.792703 ±   0.041253
+Mean PPL(base)                :   1.792736 ±   0.041257
+Mean PPL(Q)/PPL(base)         :   0.999982 ±   0.000142
+Mean PPL(Q)-PPL(base)         :  -0.000033 ±   0.000255
+Mean    KLD:   0.000029 ±   0.000005
+99.0%   KLD:   0.000340
+Same top p: 99.902 ± 0.049 %
+== 30-q4 wiki (/mnt/models/llm/qwen38-27b-nariq/nari-labs/Qwen3.8-27B-NariQ-3.0bpw.gguf /mnt/scratch/llama.cpp/nari-2644f7de4/bin -ctk q4_0 -ctv q4_0)
+chunk             PPL               ln(PPL(Q)/PPL(base))          KL Divergence              Δp RMS            Same top p
+Mean PPL(Q)                   :   7.871342 ±   0.306065
+Mean PPL(base)                :   7.854962 ±   0.305304
+Mean PPL(Q)/PPL(base)         :   1.002085 ±   0.001088
+Mean PPL(Q)-PPL(base)         :   0.016380 ±   0.008571
+Mean    KLD:   0.001922 ±   0.000062
+99.0%   KLD:   0.017370
+Same top p: 98.113 ± 0.213 %
+== 30-q4 code (/mnt/models/llm/qwen38-27b-nariq/nari-labs/Qwen3.8-27B-NariQ-3.0bpw.gguf /mnt/scratch/llama.cpp/nari-2644f7de4/bin -ctk q4_0 -ctv q4_0)
+chunk             PPL               ln(PPL(Q)/PPL(base))          KL Divergence              Δp RMS            Same top p
+Mean PPL(Q)                   :   1.801606 ±   0.041717
+Mean PPL(base)                :   1.792736 ±   0.041257
+Mean PPL(Q)/PPL(base)         :   1.004948 ±   0.002111
+Mean PPL(Q)-PPL(base)         :   0.008870 ±   0.003795
+Mean    KLD:   0.004879 ±   0.000265
+99.0%   KLD:   0.063529
+Same top p: 98.480 ± 0.192 %
+== 30-bf16 wiki (/mnt/models/llm/qwen38-27b-nariq/nari-labs/Qwen3.8-27B-NariQ-3.0bpw.gguf /mnt/scratch/llama.cpp/nari-2644f7de4/bin -ctk bf16 -ctv bf16)
+chunk             PPL               ln(PPL(Q)/PPL(base))          KL Divergence              Δp RMS            Same top p
+Mean PPL(Q)                   :   7.857296 ±   0.305613
+Mean PPL(base)                :   7.854962 ±   0.305304
+Mean PPL(Q)/PPL(base)         :   1.000297 ±   0.000259
+Mean PPL(Q)-PPL(base)         :   0.002334 ±   0.002049
+Mean    KLD:   0.000002 ±   0.000000
+99.0%   KLD:   0.000040
+Same top p: 99.902 ± 0.049 %
+== 30-bf16 code (/mnt/models/llm/qwen38-27b-nariq/nari-labs/Qwen3.8-27B-NariQ-3.0bpw.gguf /mnt/scratch/llama.cpp/nari-2644f7de4/bin -ctk bf16 -ctv bf16)
+chunk             PPL               ln(PPL(Q)/PPL(base))          KL Divergence              Δp RMS            Same top p
+Mean PPL(Q)                   :   1.792868 ±   0.041258
+Mean PPL(base)                :   1.792736 ±   0.041257
+Mean PPL(Q)/PPL(base)         :   1.000074 ±   0.000064
+Mean PPL(Q)-PPL(base)         :   0.000132 ±   0.000115
+Mean    KLD:   0.000005 ±   0.000000
+99.0%   KLD:   0.000074
+Same top p: 99.975 ± 0.025 %
+== 25-q8 wiki (/mnt/models/llm/qwen38-27b-nariq/nari-labs/Qwen3.8-27B-NariQ-2.5bpw.gguf /mnt/scratch/llama.cpp/nari-2644f7de4/bin -ctk q8_0 -ctv q8_0)
+chunk             PPL               ln(PPL(Q)/PPL(base))          KL Divergence              Δp RMS            Same top p
+Mean PPL(Q)                   :   8.449229 ±   0.332621
+Mean PPL(base)                :   7.854962 ±   0.305304
+Mean PPL(Q)/PPL(base)         :   1.075655 ±   0.010944
+Mean PPL(Q)-PPL(base)         :   0.594267 ±   0.087175
+Mean    KLD:   0.165321 ±   0.006817
+99.0%   KLD:   2.303091
+Same top p: 84.240 ± 0.571 %
+== 25-q8 code (/mnt/models/llm/qwen38-27b-nariq/nari-labs/Qwen3.8-27B-NariQ-2.5bpw.gguf /mnt/scratch/llama.cpp/nari-2644f7de4/bin -ctk q8_0 -ctv q8_0)
+chunk             PPL               ln(PPL(Q)/PPL(base))          KL Divergence              Δp RMS            Same top p
+Mean PPL(Q)                   :   2.082377 ±   0.054140
+Mean PPL(base)                :   1.792736 ±   0.041257
+Mean PPL(Q)/PPL(base)         :   1.161564 ±   0.018839
+Mean PPL(Q)-PPL(base)         :   0.289641 ±   0.033386
+Mean    KLD:   0.315870 ±   0.012592
+99.0%   KLD:   4.021823
+Same top p: 86.127 ± 0.541 %
+== 25-q4 wiki (/mnt/models/llm/qwen38-27b-nariq/nari-labs/Qwen3.8-27B-NariQ-2.5bpw.gguf /mnt/scratch/llama.cpp/nari-2644f7de4/bin -ctk q4_0 -ctv q4_0)
+chunk             PPL               ln(PPL(Q)/PPL(base))          KL Divergence              Δp RMS            Same top p
+Mean PPL(Q)                   :   8.460470 ±   0.333425
+Mean PPL(base)                :   7.854962 ±   0.305304
+Mean PPL(Q)/PPL(base)         :   1.077086 ±   0.010974
+Mean PPL(Q)-PPL(base)         :   0.605508 ±   0.087579
+Mean    KLD:   0.166932 ±   0.006823
+99.0%   KLD:   2.235929
+Same top p: 83.652 ± 0.579 %
+== 25-q4 code (/mnt/models/llm/qwen38-27b-nariq/nari-labs/Qwen3.8-27B-NariQ-2.5bpw.gguf /mnt/scratch/llama.cpp/nari-2644f7de4/bin -ctk q4_0 -ctv q4_0)
+chunk             PPL               ln(PPL(Q)/PPL(base))          KL Divergence              Δp RMS            Same top p
+Mean PPL(Q)                   :   2.088334 ±   0.054387
+Mean PPL(base)                :   1.792736 ±   0.041257
+Mean PPL(Q)/PPL(base)         :   1.164886 ±   0.018949
+Mean PPL(Q)-PPL(base)         :   0.295598 ±   0.033595
+Mean    KLD:   0.315930 ±   0.012573
+99.0%   KLD:   4.086104
+Same top p: 86.152 ± 0.541 %

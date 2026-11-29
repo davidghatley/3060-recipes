@@ -1,0 +1,111 @@
+{
+ "recipe": "qwen38-27b-nariq",
+ "model": "nari-labs/Qwen3.8-27B-NariQ-GGUF @ f886dfa7581169661d218f22fc83a186b78e385a",
+ "files": {
+  "3.0": {
+   "path": "/mnt/models/llm/qwen38-27b-nariq/nari-labs/Qwen3.8-27B-NariQ-3.0bpw.gguf",
+   "sha256": "1eaad934aa05579b8eba47ed9b26450392f9875fc2354efe8cfa8b29be8f4419"
+  },
+  "2.5": {
+   "path": "/mnt/models/llm/qwen38-27b-nariq/nari-labs/Qwen3.8-27B-NariQ-2.5bpw.gguf",
+   "sha256": "2445372e6de20620b940fbfab53aa718af9ba741f202da30cd2f02b5df78d05c"
+  },
+  "mmproj": {
+   "path": "/mnt/models/llm/qwen38-27b-nariq/nari-labs/Qwen3.8-27B-NariQ-mmproj-BF16.gguf",
+   "sha256": "8832425f593068d3278e08eda4c1591072c7a2d8dc90f21e4f86394e4b2eb002"
+  },
+  "draft": {
+   "path": "/mnt/models/llm/qwen38-27b-nariq/local/Qwen3.5-0.8B-Q4_K_M-from-Q8_0-local.gguf",
+   "from": "ggml-org/Qwen3.5-0.8B-GGUF @ 004fd086 Q8_0, tools/make_draft.sh",
+   "sha256_prefix": "5ccfda0f"
+  }
+ },
+ "engine": "nari-labs/nari-llama.cpp nariq/b12431 @ 2644f7de4, CUDA sm_86, /mnt/scratch/llama.cpp/nari-2644f7de4/bin",
+ "gpu_run": "GPU_RUN_MEM=24G gpu_run --free --need 10400",
+ "default": {
+  "profile": "./serve.sh (VARIANT=2.5, NQ_PROFILE=default)",
+  "command": "/mnt/scratch/llama.cpp/nari-2644f7de4/bin/llama-server -m /mnt/models/llm/qwen38-27b-nariq/nari-labs/Qwen3.8-27B-NariQ-2.5bpw.gguf --alias qwen38-27b-nariq --no-mmproj -ngl 99 --fit off -c 65536 -np 1 -t 6 -b 2048 -ub 256 -fa on -ctk q4_0 -ctv q4_0 --spec-type ngram-mod\\,draft-simple -md /mnt/models/llm/qwen38-27b-nariq/local/Qwen3.5-0.8B-Q4_K_M-from-Q8_0-local.gguf -ngld 99 --spec-draft-n-max 8 --spec-draft-n-min 0 --spec-draft-p-min 0.75 -ctkd q4_0 -ctvd q4_0 --jinja --reasoning-format deepseek --reasoning on --temp 1.0 --top-p 0.95 --top-k 20 --min-p 0 --repeat-penalty 1.0 --presence-penalty 0 --host 127.0.0.1 --port 8109",
+  "measured": {
+   "run": "b12-25-default, b18-25-default, b19-25-mmcpu",
+   "decode_d0_think_off": 41.93,
+   "decode_d0_think_on": 25.65,
+   "decode_60k": 25.05,
+   "accept_d0": 0.848,
+   "prefill_8k": 359.5,
+   "prefill_32k": 329.8,
+   "prefill_60k": 298.6,
+   "ttft_61k_s": 207.8,
+   "needles": "3/3 at 32.8k, 3/3 at 61.8k",
+   "codeeval": "8/8",
+   "image": "3/3 (NQ_MMPROJ=cpu)",
+   "vram_card_mib": 11557,
+   "vmhwm_gb": 10.74,
+   "startup_s": 1.9
+  },
+  "lossy": "q4_0 K/V: KLD rise 0.0016 wiki / 0.0001 code over f16 on this file (b10); the 2.5 bpw file itself is KLD 0.165 / 0.316 from the 3.0 file"
+ },
+ "long": {
+  "profile": "VARIANT=2.5 NQ_PROFILE=long",
+  "command": "/mnt/scratch/llama.cpp/nari-2644f7de4/bin/llama-server -m /mnt/models/llm/qwen38-27b-nariq/nari-labs/Qwen3.8-27B-NariQ-2.5bpw.gguf --alias qwen38-27b-nariq --no-mmproj -ngl 99 --fit off -c 114688 -np 1 -t 6 -b 2048 -ub 256 -fa on -ctk q4_0 -ctv q4_0 --spec-type ngram-mod --jinja --reasoning-format deepseek --reasoning on --temp 1.0 --top-p 0.95 --top-k 20 --min-p 0 --repeat-penalty 1.0 --presence-penalty 0 --host 127.0.0.1 --port 8109",
+  "measured": {
+   "run": "b14-25-long, b15-25-long",
+   "decode_d0_think_off": 22.96,
+   "decode_d0_think_on": 23.79,
+   "decode_105k": 11.61,
+   "prefill_8k": 370.9,
+   "prefill_32k": 341.3,
+   "prefill_105k": 272.7,
+   "ttft_108k_s": 400.4,
+   "needles": "3/3 at 57.4k, 3/3 at 108.1k",
+   "vram_card_mib": 11703
+  }
+ },
+ "3.0-default": {
+  "profile": "VARIANT=3.0",
+  "command": "/mnt/scratch/llama.cpp/nari-2644f7de4/bin/llama-server -m /mnt/models/llm/qwen38-27b-nariq/nari-labs/Qwen3.8-27B-NariQ-3.0bpw.gguf --alias qwen38-27b-nariq --no-mmproj -ngl 99 --fit off -c 40960 -np 1 -t 6 -b 2048 -ub 256 -fa on -ctk q4_0 -ctv q4_0 --spec-type ngram-mod --jinja --reasoning-format deepseek --reasoning on --temp 1.0 --top-p 0.95 --top-k 20 --min-p 0 --repeat-penalty 1.0 --presence-penalty 0 --host 127.0.0.1 --port 8109",
+  "measured": {
+   "run": "b13-30-default, b17-30-default, b19-30-mmcpu",
+   "decode_d0_think_off": 21.9,
+   "decode_d0_think_on": 22.73,
+   "decode_37k": 16.38,
+   "prefill_8k": 371.7,
+   "prefill_32k": 341.3,
+   "prefill_37k": 334.8,
+   "needles": "3/3 at 20.4k, 3/3 at 38.2k",
+   "codeeval": "7/8",
+   "image": "3/3 (NQ_MMPROJ=cpu)",
+   "vram_card_mib": 11699
+  }
+ },
+ "3.0-fast": {
+  "profile": "VARIANT=3.0 NQ_PROFILE=fast",
+  "command": "/mnt/scratch/llama.cpp/nari-2644f7de4/bin/llama-server -m /mnt/models/llm/qwen38-27b-nariq/nari-labs/Qwen3.8-27B-NariQ-3.0bpw.gguf --alias qwen38-27b-nariq --no-mmproj -ngl 99 --fit off -c 8192 -np 1 -t 6 -b 2048 -ub 256 -fa on -ctk q4_0 -ctv q4_0 --spec-type ngram-mod\\,draft-simple -md /mnt/models/llm/qwen38-27b-nariq/local/Qwen3.5-0.8B-Q4_K_M-from-Q8_0-local.gguf -ngld 99 --spec-draft-n-max 8 --spec-draft-n-min 0 --spec-draft-p-min 0.75 -ctkd q4_0 -ctvd q4_0 --jinja --reasoning-format deepseek --reasoning on --temp 1.0 --top-p 0.95 --top-k 20 --min-p 0 --repeat-penalty 1.0 --presence-penalty 0 --host 127.0.0.1 --port 8109",
+  "measured": {
+   "run": "b13-30-fast",
+   "decode_d0_think_off": 38.98,
+   "decode_d0_think_on": 27.5,
+   "decode_7k": 34.5,
+   "prefill_8k": 359.3,
+   "needles": "3/3 at 4.0k, 3/3 at 7.1k",
+   "vram_card_mib": 11699
+  }
+ },
+ "stock": {
+  "run_sh": {
+   "command": "/mnt/scratch/llama.cpp/nari-2644f7de4/bin/llama-server -m /mnt/models/llm/qwen38-27b-nariq/nari-labs/Qwen3.8-27B-NariQ-3.0bpw.gguf --alias qwen38-27b-nariq --mmproj /mnt/models/llm/qwen38-27b-nariq/nari-labs/Qwen3.8-27B-NariQ-mmproj-BF16.gguf --fit-target 2560 --min-p 0 --host 127.0.0.1 --port 8109",
+   "fit_chose": {
+    "3.0": "-c 4096 -ngl 39",
+    "2.5": "-c 4096 -ngl 49"
+   },
+   "decode_d0_think_off": {
+    "3.0": 1.71,
+    "2.5": 2.77
+   },
+   "run": "b16b"
+  },
+  "card": {
+   "command": "/mnt/scratch/llama.cpp/nari-2644f7de4/bin/llama-server -m /mnt/models/llm/qwen38-27b-nariq/nari-labs/Qwen3.8-27B-NariQ-3.0bpw.gguf --alias qwen38-27b-nariq --mmproj /mnt/models/llm/qwen38-27b-nariq/nari-labs/Qwen3.8-27B-NariQ-mmproj-BF16.gguf -ngl 99 -c 131072 --jinja --temp 1.0 --top-p 0.95 --top-k 20 --min-p 0 --host 127.0.0.1 --port 8109",
+   "result": "does not start: 8,192 MiB f16 K/V buffer at -c 131072 (b16)"
+  }
+ }
+}

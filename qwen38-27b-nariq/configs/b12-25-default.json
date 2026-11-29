@@ -1,0 +1,62 @@
+{
+ "id": "b12-25-default",
+ "build": "nari-2644f7de4 (nari-labs fork)",
+ "serve_env": [
+  "VARIANT=2.5"
+ ],
+ "command": "/mnt/scratch/llama.cpp/nari-2644f7de4/bin/llama-server -m /mnt/models/llm/qwen38-27b-nariq/nari-labs/Qwen3.8-27B-NariQ-2.5bpw.gguf --alias qwen38-27b-nariq --no-mmproj -ngl 99 --fit off -c 65536 -np 1 -t 6 -b 2048 -ub 256 -fa on -ctk q4_0 -ctv q4_0 --spec-type ngram-mod\\,draft-simple -md /mnt/models/llm/qwen38-27b-nariq/local/Qwen3.5-0.8B-Q4_K_M-from-Q8_0-local.gguf -ngld 99 --spec-draft-n-max 8 --spec-draft-n-min 0 --spec-draft-p-min 0.75 -ctkd q4_0 -ctvd q4_0 --jinja --reasoning-format deepseek --reasoning on --temp 1.0 --top-p 0.95 --top-k 20 --min-p 0 --repeat-penalty 1.0 --presence-penalty 0 --host 127.0.0.1 --port 8109",
+ "results": [
+  {
+   "case": "pp-8k-med",
+   "vram_mib": 11511,
+   "prefill_tps": 359.5
+  },
+  {
+   "case": "pp-32k-med",
+   "vram_mib": 11511,
+   "prefill_tps": 329.8
+  },
+  {
+   "case": "pp-60k-med",
+   "vram_mib": 11513,
+   "prefill_tps": 298.6
+  },
+  {
+   "case": "code-0k-med",
+   "vram_mib": 11513,
+   "decode_tps": 41.93,
+   "min": 28.86,
+   "max": 51.44,
+   "accept": 0.848
+  },
+  {
+   "case": "code-60k-med",
+   "vram_mib": 11535,
+   "decode_tps": 25.05,
+   "min": 21.35,
+   "max": 28.7,
+   "accept": 0.669
+  },
+  {
+   "case": "needle-32k",
+   "vram_mib": 11535,
+   "prompt_n": 32844,
+   "found": "3/3",
+   "prefill_tps": 327.9,
+   "ttft_s": 100.2,
+   "decode_tps": 31.58,
+   "answer": "7TLSC6ZP | JSGVS47K | ORGERFIJ"
+  },
+  {
+   "case": "needle-61k",
+   "vram_mib": 11535,
+   "prompt_n": 61838,
+   "found": "3/3",
+   "prefill_tps": 297.6,
+   "ttft_s": 207.8,
+   "decode_tps": 23.14,
+   "answer": "LJPQ7CUH | HIAG5FWP | FFM10IZJ"
+  }
+ ],
+ "server_log": "runs/server-b12-25-default.log"
+}

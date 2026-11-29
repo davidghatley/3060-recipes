@@ -1,0 +1,27 @@
+{
+ "id": "b03-ctl-a",
+ "build": "nari-2644f7de4 (nari-labs fork)",
+ "serve_env": [
+  "VARIANT=2.5",
+  "NQ_CTX=16384",
+  "NQ_KV=f16"
+ ],
+ "command": "/mnt/scratch/llama.cpp/nari-2644f7de4/bin/llama-server -m /mnt/models/llm/qwen38-27b-nariq/nari-labs/Qwen3.8-27B-NariQ-2.5bpw.gguf --alias qwen38-27b-nariq --no-mmproj -ngl 99 --fit off -c 16384 -np 1 -t 6 -b 2048 -ub 512 -fa on -ctk f16 -ctv f16 --jinja --reasoning-format deepseek --reasoning on --temp 1.0 --top-p 0.95 --top-k 20 --min-p 0 --repeat-penalty 1.0 --presence-penalty 0 --host 127.0.0.1 --port 8109",
+ "results": [
+  {
+   "case": "code-0k-med",
+   "vram_mib": 10257,
+   "decode_tps": 23.12,
+   "min": 23.05,
+   "max": 23.27
+  },
+  {
+   "case": "edit-med",
+   "vram_mib": 10277,
+   "decode_tps": 22.86,
+   "min": 22.85,
+   "max": 22.88
+  }
+ ],
+ "server_log": "runs/server-b03-ctl-a.log"
+}

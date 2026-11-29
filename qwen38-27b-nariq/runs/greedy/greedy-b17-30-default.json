@@ -1,0 +1,69 @@
+{
+ "label": "b17-30-default",
+ "rows": [
+  {
+   "i": 0,
+   "text": "```python\ndef fibonacci(n: int) -> int:\n    \"\"\"Return the n-th Fibonacci number iteratively.\n    \n    The Fibonacci sequence is defined as:\n        F(0) = 0\n        F(1) = 1\n        F(n) = F(n-1) + F(n-2) for n >= 2\n    \n    Args:\n        n: A non-negative integer representing the position in the Fibonacci sequence.\n        \n    Returns:\n        The n-th Fibonacci number.\n        \n    Raises:\n        ValueError: If n is negative.\n    \"\"\"\n    if n < 0:\n        raise ValueError(\"n must be a non-negative integer\")\n    if n == 0:\n        return 0\n    if n == 1:\n        return 1\n    \n    prev, curr = 0, 1\n    for _ in range(2, n + 1):\n        prev, curr = curr, prev + curr\n    return curr\n```",
+   "n": 214,
+   "decode_tps": 21.9,
+   "draft_n": null,
+   "accepted": null
+  },
+  {
+   "i": 1,
+   "text": "Here are the three most likely causes for a `Permission denied` error when running `./build.sh`, along with their fixes:\n\n### 1. The script lacks execute permission\n**Cause:** The file `build.sh` does not have the execute bit set for the current user. This is the most common cause when a script is newly created, copied, or downloaded.\n\n**Fix:**\nAdd execute permission to the file:\n```bash\nchmod +x build.sh\n```\nThen run it again:\n```bash\n./build.sh\n```\n\n### 2. The script is not in the current directory (or path is incorrect)\n**Cause:** You are trying to run `./build.sh`, but the file is not in the current working directory. The `./` prefix explicitly tells the shell to look in the current directory. If the file is elsewhere (e.g., in a subdirectory or parent directory), the shell cannot find it, and some systems/shells may report `Permission denied` instead of `No such file or directory` due to how the kernel handles path resolution and access checks.\n\n**Fix:**\nVerify the file exists in the current directory:\n```bash\nls -l build.sh\n```\nIf it\u2019s not there, navigate to the correct directory or use the full/relative path:\n```bash\ncd /path/to/script\n./build.sh\n# or\n/path/to/script/build.sh\n```\n\n###",
+   "n": 300,
+   "decode_tps": 21.86,
+   "draft_n": null,
+   "accepted": null
+  },
+  {
+   "i": 2,
+   "text": "A Gated DeltaNet layer is a linear attention mechanism that enhances the standard DeltaNet architecture by incorporating a gating mechanism to control the flow of information. This gating allows the model to dynamically decide how much of the new input should update the internal memory state, effectively balancing the retention of past context with the integration of new data. By modulating the update process, the layer improves the model's ability to handle long-range dependencies and mitigate the issue of information decay over time. This design offers a more efficient and expressive alternative to traditional quadratic attention mechanisms in large language models.",
+   "n": 114,
+   "decode_tps": 21.87,
+   "draft_n": null,
+   "accepted": null
+  },
+  {
+   "i": 3,
+   "text": "I'll investigate the failing test and the parser code to understand the issue.\n\n<tool_call>\n<function=Read>\n<parameter=file_path>\ntests/test_parser.py\n</parameter>\n</function>\n</tool_call>\n<tool_call>\n<function=Glob>\n<parameter=pattern>\n**/parser*.py\n</parameter>\n</function>\n</tool_call>",
+   "n": 75,
+   "decode_tps": 21.86,
+   "draft_n": null,
+   "accepted": null
+  },
+  {
+   "i": 4,
+   "text": "```bash\ngit ls-files '*.py' | grep -v -E '(^|/)tests?/|_test\\.py$|test_.*\\.py$' | xargs wc -l | tail -1\n```",
+   "n": 49,
+   "decode_tps": 21.84,
+   "draft_n": null,
+   "accepted": null
+  },
+  {
+   "i": 5,
+   "text": "To solve the expression $17 \\times 23 + 144 / 12$, we must follow the order of operations, often remembered by the acronym **PEMDAS** (or **BODMAS**):\n\n1.  **P/B**: Parentheses/Brackets\n2.  **E/O**: Exponents/Orders\n3.  **MD/DM**: Multiplication and Division (from left to right)\n4.  **AS**: Addition and Subtraction (from left to right)\n\n### Step-by-Step Solution\n\n**Step 1: Perform Multiplication and Division**\nAccording to the order of operations, we must handle multiplication and division before addition. We can do these in any order since they are independent parts of the expression, but let's proceed from left to right.\n\n1.  **Multiplication**: $17 \\times 23$\n    $$17 \\times 23 = 391$$\n\n2.  **Division**: $144 / 12$\n    $$144 \\div 12 = 12$$\n\nNow, substitute these results back into the original expression:\n$$391 + 12$$\n\n**Step 2: Perform Addition**\nNow that the multiplication and division are complete, we perform the addition.\n\n$$391 + 12 = 403$$\n\n### Final Answer",
+   "n": 300,
+   "decode_tps": 21.88,
+   "draft_n": null,
+   "accepted": null
+  },
+  {
+   "i": 6,
+   "text": "```typescript\nfunction isStringArray(x: unknown): x is string[] {\n  return Array.isArray(x) && x.every((item) => typeof item === \"string\");\n}\n```",
+   "n": 41,
+   "decode_tps": 21.86,
+   "draft_n": null,
+   "accepted": null
+  },
+  {
+   "i": 7,
+   "text": "Here is a summary of the CAP theorem tailored for a junior engineer:\n\n*   **The Core Rule**: In any distributed system, you can only guarantee **two** of the following three properties simultaneously: **C**onsistency, **A**vailability, and **P**artition Tolerance.\n*   **Consistency (C)**: Every read receives the most recent write or an error. Think of it like a single, synchronized database where all nodes see the exact same data at the exact same time.\n*   **Availability (A)**: Every request to a non-failed node receives a (non-error) response, regardless of whether it\u2019s the latest data or not. The system stays up and running even if some parts are broken.\n*   **Partition Tolerance (P)**: The system continues to operate despite arbitrary message loss or failure of nodes in the network. In real-world distributed systems (like the internet), partitions (network splits) are inevitable, so **P is usually a given**.\n*   **The Practical Trade-off**: Since you must tolerate partitions (P), you are forced to choose between **Consistency** and **Availability** during a network failure. You can build a system that is always available but might serve stale data (AP, like DynamoDB), or one that guarantees fresh data but might go down if a node is unreachable (CP, like traditional SQL databases).",
+   "n": 290,
+   "decode_tps": 21.87,
+   "draft_n": null,
+   "accepted": null
+  }
+ ]
+}

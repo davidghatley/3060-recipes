@@ -1,0 +1,61 @@
+{
+ "id": "b13-30-default",
+ "build": "nari-2644f7de4 (nari-labs fork)",
+ "serve_env": [
+  "VARIANT=3.0"
+ ],
+ "command": "/mnt/scratch/llama.cpp/nari-2644f7de4/bin/llama-server -m /mnt/models/llm/qwen38-27b-nariq/nari-labs/Qwen3.8-27B-NariQ-3.0bpw.gguf --alias qwen38-27b-nariq --no-mmproj -ngl 99 --fit off -c 40960 -np 1 -t 6 -b 2048 -ub 256 -fa on -ctk q4_0 -ctv q4_0 --spec-type ngram-mod --jinja --reasoning-format deepseek --reasoning on --temp 1.0 --top-p 0.95 --top-k 20 --min-p 0 --repeat-penalty 1.0 --presence-penalty 0 --host 127.0.0.1 --port 8109",
+ "results": [
+  {
+   "case": "pp-8k-med",
+   "vram_mib": 11617,
+   "prefill_tps": 371.7
+  },
+  {
+   "case": "pp-32k-med",
+   "vram_mib": 11617,
+   "prefill_tps": 341.3
+  },
+  {
+   "case": "pp-37k-med",
+   "vram_mib": 11617,
+   "prefill_tps": 334.8
+  },
+  {
+   "case": "code-0k-med",
+   "vram_mib": 11621,
+   "decode_tps": 21.9,
+   "min": 21.88,
+   "max": 21.92
+  },
+  {
+   "case": "code-37k-med",
+   "vram_mib": 11685,
+   "decode_tps": 16.38,
+   "min": 16.31,
+   "max": 18.17,
+   "accept": 0.328
+  },
+  {
+   "case": "needle-20k",
+   "vram_mib": 11685,
+   "prompt_n": 20364,
+   "found": "3/3",
+   "prefill_tps": 354.6,
+   "ttft_s": 57.4,
+   "decode_tps": 18.45,
+   "answer": "SA3BUGBB | CKD73WLB | 70S0EHJW"
+  },
+  {
+   "case": "needle-38k",
+   "vram_mib": 11685,
+   "prompt_n": 38198,
+   "found": "3/3",
+   "prefill_tps": 334.9,
+   "ttft_s": 114.1,
+   "decode_tps": 16.29,
+   "answer": "6VX92VE3 | DAZIDZYE | KCQECIL8"
+  }
+ ],
+ "server_log": "runs/server-b13-30-default.log"
+}

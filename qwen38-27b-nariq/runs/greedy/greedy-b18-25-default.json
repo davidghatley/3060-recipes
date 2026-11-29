@@ -1,0 +1,69 @@
+{
+ "label": "b18-25-default",
+ "rows": [
+  {
+   "i": 0,
+   "text": "```python\ndef fibonacci(n: int) -> int:\n    \"\"\"\n    Return the n-th Fibonacci number iteratively.\n    \n    The Fibonacci sequence is defined as:\n        F(0) = 0\n        F(1) = 1\n        F(n) = F(n-1) + F(n-2) for n >= 2\n    \n    Args:\n        n: A non-negative integer representing the index in the Fibonacci sequence.\n        \n    Returns:\n        The n-th Fibonacci number.\n        \n    Raises:\n        ValueError: If n is negative.\n    \"\"\"\n    if n < 0:\n        raise ValueError(\"n must be a non-negative integer\")\n    if n == 0:\n        return 0\n    if n == 1:\n        return 1\n    \n    prev, curr = 0, 1\n    for _ in range(2, n + 1):\n        prev, curr = curr, prev + curr\n    return curr\n```",
+   "n": 216,
+   "decode_tps": 52.57,
+   "draft_n": 186,
+   "accepted": 172
+  },
+  {
+   "i": 1,
+   "text": "Here are the three most likely causes for a `Permission denied` error when running `./build.sh`, along with their fixes:\n\n### 1. The script lacks execute permissions\n**Cause:** The file `build.sh` does not have the execute bit set for the user running the command. This is the most common cause.\n**Fix:** Add execute permissions to the script:\n```bash\nchmod +x build.sh\n```\nOr, if you want to be more specific (e.g., only for the owner):\n```bash\nchmod u+x build.sh\n```\n\n### 2. The script is trying to write to a directory without write permissions\n**Cause:** The `build.sh` script internally attempts to create files, directories, or modify existing files in a location where the current user does not have write access (e.g., `/usr/local`, `/etc`, or a root-owned directory).\n**Fix:**\n- **Option A (Recommended):** Run the command with elevated privileges if the script legitimately needs system-level access:\n  ```bash\n  sudo ./build.sh\n  ```\n- **Option B (Better for development):** Change the working directory or output paths in the script to a user-writable location (e.g., `~/build_output`), or change ownership of the target directory:\n  ```bash\n  sudo chown -R $USER /path/to/build/output\n  ```\n\n### 3. The script is",
+   "n": 300,
+   "decode_tps": 29.38,
+   "draft_n": 148,
+   "accepted": 145
+  },
+  {
+   "i": 2,
+   "text": "A Gated DeltaNet layer is a hybrid attention mechanism that combines the linear complexity of linear attention with the expressive power of standard transformers. It introduces a gating mechanism to the delta rule, allowing the model to selectively update its internal state based on the relevance of new information. This design enables the layer to efficiently manage long-range dependencies while maintaining a constant memory footprint during inference. By balancing the trade-off between computational efficiency and representational capacity, Gated DeltaNet serves as a scalable alternative to traditional quadratic attention mechanisms.",
+   "n": 103,
+   "decode_tps": 23.0,
+   "draft_n": 36,
+   "accepted": 32
+  },
+  {
+   "i": 3,
+   "text": "I'll start by examining the test file and the parser code to understand the issue.\n\n<tool_call>\n<function=Read>\n<parameter=file_path>\ntests/test_parser.py\n</parameter>\n</function>\n</tool_call>",
+   "n": 47,
+   "decode_tps": 23.83,
+   "draft_n": 29,
+   "accepted": 18
+  },
+  {
+   "i": 4,
+   "text": "```bash\ngit ls-files '*.py' | grep -v -E '(test_|_test\\.py$|tests/)' | xargs wc -l | tail -1\n```\n\n**Explanation:**\n- `git ls-files '*.py'` \u2014 lists all tracked Python files in the repository.\n- `grep -v -E '(test_|_test\\.py$|tests/)'` \u2014 excludes files that:\n  - contain `test_` in the name (e.g., `test_foo.py`)\n  - end with `_test.py` (e.g., `foo_test.py`)\n  - are located in a `tests/` directory\n- `xargs wc -l` \u2014 counts lines in each remaining file.\n- `tail -1` \u2014 outputs only the total line count (the last line of `wc -l` output).\n\n**Note:** If you have no Python files or all are excluded, `xargs` may produce no output. You can add `|| echo 0` at the end to handle that edge case:\n\n```bash\ngit ls-files '*.py' | grep -v -E '(test_|_test\\.py$|tests/)' | xargs wc -l 2>/dev/null | tail -1 || echo 0\n```",
+   "n": 275,
+   "decode_tps": 30.39,
+   "draft_n": 214,
+   "accepted": 148
+  },
+  {
+   "i": 5,
+   "text": "To solve the expression $17 \\times 23 + 144 / 12$, we must follow the order of operations (PEMDAS/BODMAS). This means we perform multiplication and division before addition.\n\n**Step 1: Perform the multiplication**\n$$17 \\times 23 = 391$$\n\n**Step 2: Perform the division**\n$$144 / 12 = 12$$\n\n**Step 3: Perform the addition**\nNow, substitute the results from Step 1 and Step 2 back into the expression:\n$$391 + 12 = 403$$\n\n**Final Answer:**\n$$403$$",
+   "n": 152,
+   "decode_tps": 44.3,
+   "draft_n": 131,
+   "accepted": 112
+  },
+  {
+   "i": 6,
+   "text": "```typescript\nfunction isStringArray(x: unknown): x is string[] {\n  return Array.isArray(x) && x.every((item) => typeof item === \"string\");\n}\n```",
+   "n": 41,
+   "decode_tps": 35.24,
+   "draft_n": 29,
+   "accepted": 25
+  },
+  {
+   "i": 7,
+   "text": "Here is a summary of the CAP theorem for a junior engineer:\n\n*   **The Core Trade-off:** In any distributed system, you can only guarantee **two** of the following three properties at the same time: **Consistency**, **Availability**, and **Partition Tolerance**.\n*   **Consistency (C):** All nodes in the system see the same data at the same time. If a write happens, every subsequent read must return that new value (or an error), never an old value.\n*   **Availability (A):** Every request to a non-failing node gets a response in a reasonable amount of time, even if the system is experiencing a network partition.\n*   **Partition Tolerance (P):** The system continues to operate correctly even if the network between nodes fails or messages are lost (i.e., the system can handle \"partitions\").\n*   **The Practical Reality:** In real-world distributed systems, network failures (Partitions) are inevitable, so you must choose between **Consistency** (CP systems, like Cassandra or etcd) or **Availability** (AP systems, like DynamoDB or MongoDB). You cannot have all three simultaneously.",
+   "n": 242,
+   "decode_tps": 24.61,
+   "draft_n": 99,
+   "accepted": 88
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+{
+ "id": "b16b-25-stock",
+ "build": "nari-2644f7de4 (nari-labs fork)",
+ "serve_env": [
+  "VARIANT=2.5",
+  "NQ_PROFILE=stock"
+ ],
+ "command": "/mnt/scratch/llama.cpp/nari-2644f7de4/bin/llama-server -m /mnt/models/llm/qwen38-27b-nariq/nari-labs/Qwen3.8-27B-NariQ-2.5bpw.gguf --alias qwen38-27b-nariq --mmproj /mnt/models/llm/qwen38-27b-nariq/nari-labs/Qwen3.8-27B-NariQ-mmproj-BF16.gguf --fit-target 2560 --min-p 0 --host 127.0.0.1 --port 8109",
+ "results": [
+  {
+   "case": "pp-3k-med",
+   "vram_mib": 9495,
+   "prefill_tps": 330.3
+  }
+ ],
+ "server_log": "runs/server-b16b-25-stock.log"
+}

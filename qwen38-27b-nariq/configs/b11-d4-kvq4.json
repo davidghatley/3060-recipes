@@ -1,0 +1,34 @@
+{
+ "id": "b11-d4-kvq4",
+ "build": "nari-2644f7de4 (nari-labs fork)",
+ "serve_env": [
+  "VARIANT=2.5",
+  "NQ_CTX=32768",
+  "NQ_KV=q8_0",
+  "NQ_UBATCH=256",
+  "NQ_SPEC=both",
+  "NQ_DRAFT_N=8",
+  "NQ_DRAFT=/mnt/models/llm/qwen38-27b-nariq/local/Qwen3.5-0.8B-Q4_K_M-from-Q8_0-local.gguf",
+  "NQ_KV_DRAFT=q4_0"
+ ],
+ "command": "/mnt/scratch/llama.cpp/nari-2644f7de4/bin/llama-server -m /mnt/models/llm/qwen38-27b-nariq/nari-labs/Qwen3.8-27B-NariQ-2.5bpw.gguf --alias qwen38-27b-nariq --no-mmproj -ngl 99 --fit off -c 32768 -np 1 -t 6 -b 2048 -ub 256 -fa on -ctk q8_0 -ctv q8_0 --spec-type ngram-mod\\,draft-simple -md /mnt/models/llm/qwen38-27b-nariq/local/Qwen3.5-0.8B-Q4_K_M-from-Q8_0-local.gguf -ngld 99 --spec-draft-n-max 8 --spec-draft-n-min 0 --spec-draft-p-min 0.75 -ctkd q4_0 -ctvd q4_0 --jinja --reasoning-format deepseek --reasoning on --temp 1.0 --top-p 0.95 --top-k 20 --min-p 0 --repeat-penalty 1.0 --presence-penalty 0 --host 127.0.0.1 --port 8109",
+ "results": [
+  {
+   "case": "code-0k-med",
+   "vram_mib": 11179,
+   "decode_tps": 42.85,
+   "min": 31.71,
+   "max": 57.71,
+   "accept": 0.867
+  },
+  {
+   "case": "edit-med",
+   "vram_mib": 11201,
+   "decode_tps": 137.66,
+   "min": 122.45,
+   "max": 137.89,
+   "accept": 0.829
+  }
+ ],
+ "server_log": "runs/server-b11-d4-kvq4.log"
+}

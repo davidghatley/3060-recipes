@@ -1,0 +1,20 @@
+{
+ "id": "b19-30-mmcpu",
+ "build": "nari-2644f7de4 (nari-labs fork)",
+ "serve_env": [
+  "VARIANT=3.0",
+  "NQ_MMPROJ=cpu"
+ ],
+ "command": "/mnt/scratch/llama.cpp/nari-2644f7de4/bin/llama-server -m /mnt/models/llm/qwen38-27b-nariq/nari-labs/Qwen3.8-27B-NariQ-3.0bpw.gguf --alias qwen38-27b-nariq --mmproj /mnt/models/llm/qwen38-27b-nariq/nari-labs/Qwen3.8-27B-NariQ-mmproj-BF16.gguf --no-mmproj-offload -ngl 99 --fit off -c 40960 -np 1 -t 6 -b 2048 -ub 256 -fa on -ctk q4_0 -ctv q4_0 --spec-type ngram-mod --jinja --reasoning-format deepseek --reasoning on --temp 1.0 --top-p 0.95 --top-k 20 --min-p 0 --repeat-penalty 1.0 --presence-penalty 0 --host 127.0.0.1 --port 8109",
+ "results": [
+  {
+   "case": "code-0k-med",
+   "vram_mib": 11687,
+   "decode_tps": 21.98,
+   "min": 21.95,
+   "max": 23.48,
+   "accept": 0.321
+  }
+ ],
+ "server_log": "runs/server-b19-30-mmcpu.log"
+}

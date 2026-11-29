@@ -1,0 +1,30 @@
+{
+ "id": "b03-ngram-mod",
+ "build": "nari-2644f7de4 (nari-labs fork)",
+ "serve_env": [
+  "VARIANT=2.5",
+  "NQ_CTX=16384",
+  "NQ_KV=f16",
+  "NQ_EXTRA=--spec-type ngram-mod"
+ ],
+ "command": "/mnt/scratch/llama.cpp/nari-2644f7de4/bin/llama-server -m /mnt/models/llm/qwen38-27b-nariq/nari-labs/Qwen3.8-27B-NariQ-2.5bpw.gguf --alias qwen38-27b-nariq --no-mmproj -ngl 99 --fit off -c 16384 -np 1 -t 6 -b 2048 -ub 512 -fa on -ctk f16 -ctv f16 --jinja --reasoning-format deepseek --reasoning on --temp 1.0 --top-p 0.95 --top-k 20 --min-p 0 --repeat-penalty 1.0 --presence-penalty 0 --host 127.0.0.1 --port 8109 --spec-type ngram-mod",
+ "results": [
+  {
+   "case": "code-0k-med",
+   "vram_mib": 10377,
+   "decode_tps": 22.96,
+   "min": 22.95,
+   "max": 23.45,
+   "accept": 0.208
+  },
+  {
+   "case": "edit-med",
+   "vram_mib": 10407,
+   "decode_tps": 140.46,
+   "min": 82.47,
+   "max": 140.73,
+   "accept": 0.829
+  }
+ ],
+ "server_log": "runs/server-b03-ngram-mod.log"
+}
