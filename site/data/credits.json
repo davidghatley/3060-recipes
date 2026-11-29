@@ -224,7 +224,8 @@
       "made": "The Qwen3.5-4B-DFlash drafter.",
       "used_for": "Measured against MTP on the 3D coder: fastest while writing code (163 tok/s), not used because acceptance falls to 4-7% while reasoning.",
       "recipes": [
-        "qwen35-3d-coder"
+        "qwen35-3d-coder",
+        "raon-1-mini"
       ],
       "links": [
         {
@@ -244,7 +245,9 @@
         "qwen35-3d-coder",
         "inkling-2-mini",
         "kintsugi-27b",
-        "qwen38-27b-nariq"
+        "qwen38-27b-nariq",
+        "raon-1-mini",
+        "nemotron-labs-image"
       ],
       "links": [
         {
@@ -381,7 +384,8 @@
       "used_for": "The tuning method behind the Flint and Inkling recipes; its q8_0 KV gotcha is one we confirmed on Flint.",
       "recipes": [
         "flint",
-        "inkling-2-mini"
+        "inkling-2-mini",
+        "nemotron-labs-image"
       ],
       "links": [
         {
@@ -438,7 +442,8 @@
         "qwen35-3d-coder",
         "inkling-2-mini",
         "kintsugi-27b",
-        "qwen38-27b-nariq"
+        "qwen38-27b-nariq",
+        "nemotron-labs-image"
       ],
       "links": [
         {
@@ -463,7 +468,8 @@
         "qwen35-3d-coder",
         "inkling-2-mini",
         "kintsugi-27b",
-        "qwen38-27b-nariq"
+        "qwen38-27b-nariq",
+        "nemotron-labs-image"
       ],
       "links": [
         {
@@ -517,6 +523,102 @@
         {
           "label": "turboderp-org/exllamav3",
           "url": "https://github.com/turboderp-org/exllamav3"
+        }
+      ]
+    },
+    {
+      "id": "krafton",
+      "name": "KRAFTON AI",
+      "group": "models",
+      "made": "Raon-1-mini, a 30B-A4B MoE trained from scratch (Raon Delta Attention + gated MLA, Raon-mHC), its Q4_K_M GGUF and its DFlash2 drafter.",
+      "used_for": "The model, the GGUF file and the drafter the Raon-1-mini recipe serves.",
+      "recipes": [
+        "raon-1-mini"
+      ],
+      "links": [
+        {
+          "label": "KRAFTON on Hugging Face",
+          "url": "https://huggingface.co/KRAFTON"
+        },
+        {
+          "label": "KRAFTON/Raon-1-mini-gguf",
+          "url": "https://huggingface.co/KRAFTON/Raon-1-mini-gguf"
+        },
+        {
+          "label": "KRAFTON/Raon-1-mini-dflash2",
+          "url": "https://huggingface.co/KRAFTON/Raon-1-mini-dflash2"
+        },
+        {
+          "label": "@Krafton_AI on X",
+          "url": "https://x.com/Krafton_AI"
+        }
+      ]
+    },
+    {
+      "id": "krafton-llama-cpp",
+      "name": "krafton-ai/llama.cpp (raon-1-mini branch)",
+      "group": "engines",
+      "made": "KRAFTON's llama.cpp fork with Raon-1 support: the model graph, fused CUDA kernels for mHC, SiTU and the recurrent gates, DFlash2 target features and per-request reasoning-effort steering in llama-server.",
+      "used_for": "The engine of the Raon-1-mini recipe (upstream llama.cpp has the preview architecture but not the release file's steering vectors).",
+      "recipes": [
+        "raon-1-mini"
+      ],
+      "links": [
+        {
+          "label": "krafton-ai/llama.cpp",
+          "url": "https://github.com/krafton-ai/llama.cpp/tree/raon-1-mini"
+        }
+      ]
+    },
+    {
+      "id": "nvidia-nemotron-labs",
+      "name": "NVIDIA Nemotron Labs",
+      "group": "models",
+      "made": "Nemotron-Labs-Image-30B-A3B, an autoregressive text-to-image 30B-A3B hybrid Mamba-MoE, and the L24SQ visual tokenizer and decoder that turns its codes into pixels.",
+      "used_for": "The model behind the Nemotron-Labs-Image recipe; its tokenizer code builds the prompts and its decoder makes the PNGs (NVIDIA OneWay Noncommercial License).",
+      "recipes": [
+        "nemotron-labs-image"
+      ],
+      "links": [
+        {
+          "label": "nvidia/Nemotron-Labs-Image-30B-A3B",
+          "url": "https://huggingface.co/nvidia/Nemotron-Labs-Image-30B-A3B"
+        }
+      ]
+    },
+    {
+      "id": "atomicchat",
+      "name": "AtomicChat",
+      "group": "quantizers",
+      "made": "The Nemotron-Labs-Image-30B-A3B GGUF conversion (a converter patch that exports the visual codebook as vocabulary), its Q4_K_M file, and A100 reference runs.",
+      "used_for": "The Q4_K_M file the Nemotron-Labs-Image recipe serves, and the tested llama.cpp revision it runs on.",
+      "recipes": [
+        "nemotron-labs-image"
+      ],
+      "links": [
+        {
+          "label": "AtomicChat/Nemotron-Labs-Image-30B-A3B-GGUF",
+          "url": "https://huggingface.co/AtomicChat/Nemotron-Labs-Image-30B-A3B-GGUF"
+        }
+      ]
+    },
+    {
+      "id": "pedromarinhodev",
+      "name": "PedroMarinhoDev",
+      "group": "engines",
+      "made": "ComfyUI-Nemotron-Image: native ComfyUI nodes for Nemotron-Labs-Image with a W4A8 expert cache for 12 GB cards.",
+      "used_for": "The comparison point for the Nemotron-Labs-Image recipe (its 77.2 s per 1024x1024 image figure on an emulated 12 GB budget).",
+      "recipes": [
+        "nemotron-labs-image"
+      ],
+      "links": [
+        {
+          "label": "PedroMarinhoDev/ComfyUI-Nemotron-Image",
+          "url": "https://github.com/PedroMarinhoDev/ComfyUI-Nemotron-Image"
+        },
+        {
+          "label": "PedroMarinhoDev/Nemotron-Labs-Image-ComfyUI",
+          "url": "https://huggingface.co/PedroMarinhoDev/Nemotron-Labs-Image-ComfyUI"
         }
       ]
     }

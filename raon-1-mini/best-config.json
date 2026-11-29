@@ -1,0 +1,58 @@
+{
+  "recipe": "raon-1-mini",
+  "launch": "./serve.sh",
+  "profile": "default",
+  "config": "configs/08-q8-dflash-n3-cache4900.json",
+  "weights": {
+    "model": "/mnt/models/llm/raon-1-mini/krafton/raon-1-mini-Q4_K_M.gguf",
+    "draft": "/mnt/models/llm/raon-1-mini/krafton/dflash-raon-1-mini-Q8_0.gguf",
+    "source": "KRAFTON/Raon-1-mini-gguf@5369b6d7a035fb68a6122297cbf2fa56d9dd3a6d (gated)",
+    "sha256_model": "38e9910ce20dc2a48b88f017b2348d76a093775550f267ef60f12a8e56e704c8",
+    "sha256_draft": "7ddb422341cb3ae9abf312a8e26385e0c0ada4c104dd2c8a8556aa75e8c39cac"
+  },
+  "engine": "/mnt/scratch/llama.cpp/krafton-raon-b5547cce7 (krafton-ai/llama.cpp branch raon-1-mini @ b5547cce764d67a12a1abe4e2a15aeaf4778c346, merge-base with ggml-org master 412a363c6)",
+  "flags": "-ngl 99 --cpu-moe --fit off -c 262144 -np 1 --jinja --temp 1.0 --top-p 0.95 --top-k 20 --min-p 0.0 --presence-penalty 0 -fa on --moe-cache-mib 4900 --load-mode none -ctk q8_0 -ctv q8_0 -ub 1024 --spec-draft-model dflash-raon-1-mini-Q8_0.gguf --spec-type draft-dflash --spec-draft-n-max 3 --spec-draft-sampling probabilistic --spec-draft-ngl all --spec-draft-n-ubatch 128",
+  "env": {
+    "GPU_RUN_MEM": "44G",
+    "RA_PORT": "8110"
+  },
+  "measured": {
+    "decode_tps_empty": 62.7,
+    "decode_tps_empty_busy_host_range": [58.5, 61.2],
+    "decode_tps_128k": 34.6,
+    "decode_tps_245k": 24.5,
+    "decode_tps_thinking_low": 59.4,
+    "draft_acceptance": "0.66-0.77",
+    "prefill_tps_8k": 820.0,
+    "prefill_tps_32k": 655.3,
+    "prefill_tps_131k": 353.4,
+    "prefill_tps_247k": 227.8,
+    "ttft_s_8k": 9.8,
+    "ttft_s_32k": 49.0,
+    "ttft_s_131k": 369,
+    "ttft_s_247k": 1086,
+    "needles_131k": "3/3 exact",
+    "needles_247k": "3/3 exact",
+    "codeeval_thinking_off": "8/8",
+    "codeeval_thinking_low": "7/8",
+    "vram_mib": [11659, 11789],
+    "rss_mib": [19502, 20346],
+    "cgroup_peak_mib_with_page_cache": 37899,
+    "startup_s_warm_page_cache": "8-18"
+  },
+  "baseline": {
+    "launch": "RA_PROFILE=stock ./serve.sh",
+    "decode_tps_empty": 44.0,
+    "decode_tps_128k": 24.7,
+    "prefill_tps_8k": 497.0
+  },
+  "evidence": [
+    "runs/batches/b00-baseline.log",
+    "runs/batches/b08-spec-repeat.log",
+    "runs/batches/b11-qual-needles.log",
+    "runs/batches/b12-qual-deep.log",
+    "runs/batches/b13-qual-stock-code.log",
+    "runs/codeeval-q08-code-nothink.json",
+    "runs/codeeval-q08-code-think.json"
+  ]
+}

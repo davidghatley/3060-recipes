@@ -1,0 +1,1 @@
+{"id": "10-ub2048-cache4200", "from": "03-cpumoe-cache5000", "change": "-ub 2048 (prefill: half as many expert copies over PCIe per token), MoE cache 5000 -> 4200 for the larger compute buffer", "serve": "RA_UBATCH=2048 RA_MOE_CACHE_MIB=4200 ./serve.sh", "build": "krafton-raon-b5547cce7", "model": "raon-1-mini-Q4_K_M", "env": {"GPU_RUN_MEM": "44G", "RA_PORT": "8110"}}

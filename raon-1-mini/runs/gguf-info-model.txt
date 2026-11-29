@@ -1,0 +1,104 @@
+===== /mnt/models/llm/raon-1-mini/krafton/raon-1-mini-Q4_K_M.gguf 736
+GGUF.version 3
+GGUF.tensor_count 736
+GGUF.kv_count 60
+general.architecture raon1
+general.type model
+general.sampling.top_k 20
+general.sampling.top_p 0.949999988079071
+general.sampling.temp 1.0
+general.name Raon 1 Mini
+general.basename Raon-1
+general.size_label mini
+raon1.block_count 25
+raon1.context_length 262144
+raon1.embedding_length 2560
+raon1.feed_forward_length 12032
+raon1.attention.head_count 40
+raon1.attention.layer_norm_rms_epsilon 9.999999747378752e-06
+raon1.expert_count 128
+raon1.expert_used_count 6
+raon1.expert_gating_func 2
+raon1.attention.key_length 576
+raon1.attention.value_length 512
+raon1.vocab_size 259840
+raon1.attention.head_count_kv [0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 1]
+raon1.ssm.conv_kernel 4
+raon1.ssm.time_step_rank 128
+raon1.kda.head_dim 128
+raon1.kda.gate_lower_bound -5.0
+raon1.attention.q_lora_rank 576
+raon1.attention.kv_lora_rank 512
+raon1.rope.dimension_count 64
+raon1.attention.key_length_mla 192
+raon1.attention.value_length_mla 128
+raon1.attention.latent_norm_rms_epsilon 9.999999974752427e-07
+raon1.expert_feed_forward_length 1088
+raon1.expert_shared_count 1
+raon1.leading_dense_block_count 1
+raon1.expert_weights_scale 1.0
+raon1.expert_weights_norm True
+raon1.activation.situ_beta 4.0
+raon1.activation.situ_linear_beta 25.0
+raon1.hyper_connection.count 4
+raon1.hyper_connection.epsilon 9.999999747378752e-06
+raon1.hyper_connection.magnitude 2.0
+raon1.reasoning_effort.layers [12, 14, 16, 18, 20]
+tokenizer.ggml.model gpt2
+tokenizer.ggml.pre raon
+tokenizer.ggml.eos_token_id 259202
+tokenizer.chat_template len 6735
+general.quantization_version 2
+general.file_type 15
+raon1.reasoning_effort.names ['low', 'medium', 'high', 'xhigh', 'max']
+raon1.reasoning_effort.alpha [0.30000001192092896, 0.10000000149011612, 0.05000000074505806, 0.019999999552965164, 0.0]
+raon1.reasoning_effort.default high
+general.license apache-2.0
+general.tags ['raon', 'text-generation']
+  attn_gate.weight                         Q8_0     x7  93 MiB
+  attn_k.weight                            Q6_K     x18  185 MiB
+  attn_k_b.weight                          Q8_0     x7  19 MiB
+  attn_kv_a_mqa.weight                     Q6_K     x7  8 MiB
+  attn_kv_a_norm.weight                    F32      x7  0 MiB
+  attn_norm.weight                         F32      x25  0 MiB
+  attn_output.weight                       Q8_0     x25  332 MiB
+  attn_q.weight                            Q6_K     x18  185 MiB
+  attn_q_a.weight                          Q6_K     x7  8 MiB
+  attn_q_a_norm.weight                     F32      x7  0 MiB
+  attn_q_b.weight                          Q8_0     x7  31 MiB
+  attn_v.weight                            Q6_K     x18  185 MiB
+  attn_v_b.weight                          Q6_K     x7  14 MiB
+  exp_probs_b.bias                         F32      x24  0 MiB
+  ffn_down.weight                          Q6_K     x1  24 MiB
+  ffn_down_exps.weight                     Q5_0     x12  2805 MiB
+  ffn_down_exps.weight                     Q8_0     x12  4335 MiB
+  ffn_down_shexp.weight                    Q8_0     x24  68 MiB
+  ffn_effort_steer.weight                  F32      x5  0 MiB
+  ffn_gate.weight                          Q4_K     x1  17 MiB
+  ffn_gate_exps.weight                     Q4_K     x24  4590 MiB
+  ffn_gate_inp.weight                      F32      x24  30 MiB
+  ffn_gate_shexp.weight                    Q6_K     x24  52 MiB
+  ffn_norm.weight                          F32      x25  0 MiB
+  ffn_up.weight                            Q4_K     x1  17 MiB
+  ffn_up_exps.weight                       Q4_K     x24  4590 MiB
+  ffn_up_shexp.weight                      Q6_K     x24  52 MiB
+  hc_attn_base.weight                      F32      x25  0 MiB
+  hc_attn_fn.weight                        BF16     x25  8 MiB
+  hc_attn_scale.weight                     F32      x25  0 MiB
+  hc_ffn_base.weight                       F32      x25  0 MiB
+  hc_ffn_fn.weight                         BF16     x25  8 MiB
+  hc_ffn_scale.weight                      F32      x25  0 MiB
+  output.weight                            Q6_K     x1  520 MiB
+  output_norm.weight                       F32      x1  0 MiB
+  ssm_a                                    F32      x18  0 MiB
+  ssm_beta.weight                          BF16     x18  4 MiB
+  ssm_conv1d_k.weight                      F32      x18  1 MiB
+  ssm_conv1d_q.weight                      F32      x18  1 MiB
+  ssm_conv1d_v.weight                      F32      x18  1 MiB
+  ssm_dt.bias                              F32      x18  0 MiB
+  ssm_f_a.weight                           BF16     x18  11 MiB
+  ssm_f_b.weight                           BF16     x18  22 MiB
+  ssm_g.weight                             Q6_K     x18  185 MiB
+  ssm_norm.weight                          F32      x18  0 MiB
+  ssm_rda.weight                           BF16     x18  4 MiB
+  token_embd.weight                        Q4_K     x1  357 MiB
