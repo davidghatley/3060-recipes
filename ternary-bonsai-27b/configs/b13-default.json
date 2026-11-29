@@ -1,0 +1,60 @@
+{
+ "id": "b13-default",
+ "build": "prism-b12232-f70247610 (PrismML fork)",
+ "serve_env": [],
+ "command": "/mnt/scratch/llama.cpp/prism-b12232-f70247610/bin/llama-server -m /mnt/models/llm/ternary-bonsai-27b/prism-ml/Ternary-Bonsai-2.5-27B-PTQ1_0-mtp.gguf --alias ternary-bonsai-27b --no-mmproj -ngl 99 --fit off -c 98304 -np 1 -t 6 -b 2048 -ub 512 -fa on -ctk q8_0 -ctv q8_0 --spec-type draft-mtp --spec-draft-n-min 0 --spec-draft-n-max 3 --spec-draft-p-min 0 -ctkd q8_0 -ctvd q8_0 --jinja --reasoning-format deepseek --reasoning on --temp 1.0 --top-p 0.95 --top-k 20 --min-p 0 --repeat-penalty 1.0 --presence-penalty 0 --host 127.0.0.1 --port 8108",
+ "results": [
+  {
+   "case": "pp-8k-med",
+   "vram_mib": 11315,
+   "prefill_tps": 571.8
+  },
+  {
+   "case": "pp-32k-med",
+   "vram_mib": 11325,
+   "prefill_tps": 502.7
+  },
+  {
+   "case": "pp-90k-med",
+   "vram_mib": 11325,
+   "prefill_tps": 387.2
+  },
+  {
+   "case": "code-0k-med",
+   "vram_mib": 11327,
+   "decode_tps": 89.9,
+   "min": 80.78,
+   "max": 97.1,
+   "accept": 0.795
+  },
+  {
+   "case": "code-90k-med",
+   "vram_mib": 11345,
+   "decode_tps": 55.74,
+   "min": 48.99,
+   "max": 58.87,
+   "accept": 0.813
+  },
+  {
+   "case": "needle-49k",
+   "vram_mib": 11355,
+   "prompt_n": 48738,
+   "found": "3/3",
+   "prefill_tps": 462.3,
+   "ttft_s": 105.4,
+   "decode_tps": 71.41,
+   "answer": "B3MBM92V | GGC0MJF7 | 6N70QL77"
+  },
+  {
+   "case": "needle-92k",
+   "vram_mib": 11355,
+   "prompt_n": 92326,
+   "found": "3/3",
+   "prefill_tps": 383.6,
+   "ttft_s": 240.7,
+   "decode_tps": 58.14,
+   "answer": "1JBYE5HY | P75BDFX2 | 82BJ9Y7A"
+  }
+ ],
+ "server_log": "runs/server-b13-default.log"
+}

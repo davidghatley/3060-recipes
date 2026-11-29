@@ -1,0 +1,26 @@
+{
+ "id": "b02-q2-master",
+ "build": "master-225a5345b (stock llama.cpp)",
+ "serve_env": [
+  "VARIANT=q2",
+  "TB_CTX=32768",
+  "TB_KV=f16",
+  "TB_SPEC=none"
+ ],
+ "command": "/mnt/scratch/llama.cpp/master-225a5345b/bin/llama-server -m /mnt/models/llm/ternary-bonsai-27b/prism-ml/Ternary-Bonsai-2.5-27B-Q2_0-mtp.gguf --alias ternary-bonsai-27b --no-mmproj -ngl 99 --fit off -c 32768 -np 1 -t 6 -b 2048 -ub 512 -fa on -ctk f16 -ctv f16 --jinja --reasoning-format deepseek --reasoning on --temp 1.0 --top-p 0.95 --top-k 20 --min-p 0 --repeat-penalty 1.0 --presence-penalty 0 --host 127.0.0.1 --port 8108",
+ "results": [
+  {
+   "case": "pp-8k-med",
+   "vram_mib": 10550,
+   "prefill_tps": 590.4
+  },
+  {
+   "case": "code-0k-med",
+   "vram_mib": 10540,
+   "decode_tps": 33.02,
+   "min": 32.98,
+   "max": 33.04
+  }
+ ],
+ "server_log": "runs/server-b02-q2-master.log"
+}

@@ -1,0 +1,28 @@
+{
+ "id": "b02-q2-master-mtp3",
+ "build": "master-225a5345b (stock llama.cpp)",
+ "serve_env": [
+  "VARIANT=q2",
+  "TB_CTX=32768",
+  "TB_KV=f16",
+  "TB_SPEC=mtp",
+  "TB_DRAFT_N=3"
+ ],
+ "command": "/mnt/scratch/llama.cpp/master-225a5345b/bin/llama-server -m /mnt/models/llm/ternary-bonsai-27b/prism-ml/Ternary-Bonsai-2.5-27B-Q2_0-mtp.gguf --alias ternary-bonsai-27b --no-mmproj -ngl 99 --fit off -c 32768 -np 1 -t 6 -b 2048 -ub 512 -fa on -ctk f16 -ctv f16 --spec-type draft-mtp --spec-draft-n-min 0 --spec-draft-n-max 3 --spec-draft-p-min 0 --jinja --reasoning-format deepseek --reasoning on --temp 1.0 --top-p 0.95 --top-k 20 --min-p 0 --repeat-penalty 1.0 --presence-penalty 0 --host 127.0.0.1 --port 8108",
+ "results": [
+  {
+   "case": "pp-8k-med",
+   "vram_mib": 11534,
+   "prefill_tps": 574.2
+  },
+  {
+   "case": "code-0k-med",
+   "vram_mib": 11536,
+   "decode_tps": 50.73,
+   "min": 46.54,
+   "max": 56.53,
+   "accept": 0.753
+  }
+ ],
+ "server_log": "runs/server-b02-q2-master-mtp3.log"
+}

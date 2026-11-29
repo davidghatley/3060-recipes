@@ -1,0 +1,31 @@
+{
+ "id": "b17-long",
+ "build": "prism-b12232-f70247610 (PrismML fork)",
+ "serve_env": [
+  "TB_PROFILE=long"
+ ],
+ "command": "/mnt/scratch/llama.cpp/prism-b12232-f70247610/bin/llama-server -m /mnt/models/llm/ternary-bonsai-27b/prism-ml/Ternary-Bonsai-2.5-27B-PTQ1_0-mtp.gguf --alias ternary-bonsai-27b --no-mmproj -ngl 99 --fit off -c 196608 -np 1 -t 6 -b 2048 -ub 256 -fa on -ctk q4_0 -ctv q4_0 --spec-type draft-mtp --spec-draft-n-min 0 --spec-draft-n-max 3 --spec-draft-p-min 0 -ctkd q4_0 -ctvd q4_0 --jinja --reasoning-format deepseek --reasoning on --temp 1.0 --top-p 0.95 --top-k 20 --min-p 0 --repeat-penalty 1.0 --presence-penalty 0 --host 127.0.0.1 --port 8108",
+ "results": [
+  {
+   "case": "needle-98k",
+   "vram_mib": 11413,
+   "prompt_n": 98477,
+   "found": "3/3",
+   "prefill_tps": 367.4,
+   "ttft_s": 268.1,
+   "decode_tps": 51.64,
+   "answer": "B33I8ZZ3 | XJHJJRHO | KWQIBYRJ"
+  },
+  {
+   "case": "needle-186k",
+   "vram_mib": 11413,
+   "prompt_n": 185715,
+   "found": "3/3",
+   "prefill_tps": 273.1,
+   "ttft_s": 679.9,
+   "decode_tps": 38.62,
+   "answer": "CWPHGO9P | CTITPDGT | SL6E5YOO"
+  }
+ ],
+ "server_log": "runs/server-b17-long.log"
+}

@@ -1,0 +1,95 @@
+{
+ "recipe": "ternary-bonsai-27b",
+ "model": "prism-ml/Ternary-Bonsai-2.5-27B-GGUF @ 28a7093cc25bc151cc2b284c5570f12ce343fdcf",
+ "file": "/mnt/models/llm/ternary-bonsai-27b/prism-ml/Ternary-Bonsai-2.5-27B-PTQ1_0-mtp.gguf",
+ "sha256": "e0fc5f3d47b9c926d52677d303b19df356a2376614b3e1cb9973865fc04ca431",
+ "engine": "PrismML-Eng/llama.cpp tag prism-b12232-f702476 (commit f70247610), CUDA sm_86, /mnt/scratch/llama.cpp/prism-b12232-f70247610/bin",
+ "default": {
+  "profile": "./serve.sh (TB_PROFILE=default)",
+  "command": "/mnt/scratch/llama.cpp/prism-b12232-f70247610/bin/llama-server -m /mnt/models/llm/ternary-bonsai-27b/prism-ml/Ternary-Bonsai-2.5-27B-PTQ1_0-mtp.gguf --alias ternary-bonsai-27b --no-mmproj -ngl 99 --fit off -c 98304 -np 1 -t 6 -b 2048 -ub 512 -fa on -ctk q8_0 -ctv q8_0 --spec-type draft-mtp --spec-draft-n-min 0 --spec-draft-n-max 3 --spec-draft-p-min 0 -ctkd q8_0 -ctvd q8_0 --jinja --reasoning-format deepseek --reasoning on --temp 1.0 --top-p 0.95 --top-k 20 --min-p 0 --repeat-penalty 1.0 --presence-penalty 0 --host 127.0.0.1 --port 8108",
+  "gpu_run": "GPU_RUN_MEM=24G gpu_run --free --need 10000",
+  "measured": {
+   "run": "b13-default, b14-default",
+   "decode_d0_think_off": 89.9,
+   "decode_d0_think_on": 65.73,
+   "decode_90k": 55.74,
+   "accept_d0": 0.795,
+   "prefill_8k": 571.8,
+   "prefill_32k": 502.7,
+   "prefill_90k": 387.2,
+   "ttft_92k_s": 240.7,
+   "needles": "3/3 at 48.7k, 3/3 at 92.3k",
+   "codeeval": "8/8",
+   "vram_card_mib": 11363,
+   "vmhwm_gb": 10.42,
+   "cgroup_peak_gb": 10.21,
+   "startup_s": 0.99
+  },
+  "lossless": "published weights; MTP verify exact in distribution; q8_0 K/V KLD 0.00053/0.00011 = run-to-run floor (b05)"
+ },
+ "long": {
+  "profile": "TB_PROFILE=long",
+  "command": "/mnt/scratch/llama.cpp/prism-b12232-f70247610/bin/llama-server -m /mnt/models/llm/ternary-bonsai-27b/prism-ml/Ternary-Bonsai-2.5-27B-PTQ1_0-mtp.gguf --alias ternary-bonsai-27b --no-mmproj -ngl 99 --fit off -c 196608 -np 1 -t 6 -b 2048 -ub 256 -fa on -ctk q4_0 -ctv q4_0 --spec-type draft-mtp --spec-draft-n-min 0 --spec-draft-n-max 3 --spec-draft-p-min 0 -ctkd q4_0 -ctvd q4_0 --jinja --reasoning-format deepseek --reasoning on --temp 1.0 --top-p 0.95 --top-k 20 --min-p 0 --repeat-penalty 1.0 --presence-penalty 0 --host 127.0.0.1 --port 8108",
+  "measured": {
+   "run": "b16-long, b17-long",
+   "decode_d0_think_off": 90.28,
+   "decode_d0_think_on": 64.88,
+   "decode_180k": 36.84,
+   "prefill_8k": 562.3,
+   "prefill_32k": 495.5,
+   "prefill_186k": 273.1,
+   "ttft_186k_s": 679.9,
+   "needles": "3/3 at 98.5k, 3/3 at 185.7k",
+   "vram_card_mib": 11455
+  },
+  "lossy": "q4_0 K/V KLD 0.0051 wiki / 0.0014 code (b05)"
+ },
+ "full": {
+  "profile": "TB_PROFILE=full",
+  "command": "/mnt/scratch/llama.cpp/prism-b12232-f70247610/bin/llama-server -m /mnt/models/llm/ternary-bonsai-27b/prism-ml/Ternary-Bonsai-2.5-27B-PTQ1_0-mtp.gguf --alias ternary-bonsai-27b --no-mmproj -ngl 99 --fit off -c 262144 -np 1 -t 6 -b 2048 -ub 256 -fa on -ctk q4_0 -ctv q4_0 --jinja --reasoning-format deepseek --reasoning on --temp 1.0 --top-p 0.95 --top-k 20 --min-p 0 --repeat-penalty 1.0 --presence-penalty 0 --host 127.0.0.1 --port 8108",
+  "measured": {
+   "run": "b18-full, b19-full",
+   "decode_d0": 47.21,
+   "decode_241k": 8.16,
+   "prefill_8k": 588.0,
+   "prefill_32k": 514.8,
+   "prefill_248k": 241.9,
+   "ttft_248k_s": 1023.4,
+   "needles": "3/3 at 130.5k, 3/3 at 247.6k",
+   "vram_card_mib": 11595
+  },
+  "lossy": "q4_0 K/V (as long)"
+ },
+ "uncensored_mtp": {
+  "profile": "VARIANT=uncensored-mtp (needs tools/graft_mtp.py first)",
+  "file": "/mnt/models/llm/ternary-bonsai-27b/local/Ternary-Bonsai-2.5-27B-Uncensored-PTQ1_0-mtp-graft-local.gguf (sha256 29331c5477242fad9f667cc428bcf18ab22f304ba6b02684bf9a37ae935e8e9c): prism-ml PTQ1_0-mtp with AtomicChat's 36 edited tensors",
+  "measured": {
+   "run": "b06-uncmtp, b14-uncmtp",
+   "decode_d0_think_off_32k": 93.54,
+   "decode_d0_think_on_32k": 68.08,
+   "refusal_probe_think_off": "20/20 answered (base 15/20)",
+   "codeeval": "7/8"
+  }
+ },
+ "baseline": {
+  "run": "b02-stock",
+  "command": "/mnt/scratch/llama.cpp/prism-b12232-f70247610/bin/llama-server -m /mnt/models/llm/ternary-bonsai-27b/prism-ml/Ternary-Bonsai-2.5-27B-PTQ1_0-mtp.gguf --alias ternary-bonsai-27b --no-mmproj --fit on -t 6 -b 2048 -ub 512 -fa auto -ctk f16 -ctv f16 --jinja --reasoning-format deepseek --reasoning on --temp 1.0 --top-p 0.95 --top-k 20 --min-p 0 --repeat-penalty 1.0 --presence-penalty 0 --host 127.0.0.1 --port 8108",
+  "note": "--fit picks 4 slots x 56,832 unified f16 K/V, no MTP",
+  "decode_d0": 47.58,
+  "decode_d0_think_on": 47.38,
+  "prefill_8k": 603.2,
+  "vram_card_mib": 11020
+ },
+ "card_preset": {
+  "run": "b01-card",
+  "command": "/mnt/scratch/llama.cpp/prism-b12128-d7b289683/bin/llama-server -m /mnt/models/llm/ternary-bonsai-27b/prism-ml/Ternary-Bonsai-2.5-27B-PTQ1_0-mtp.gguf --alias ternary-bonsai-27b --no-mmproj -ngl 99 --fit off -c 16384 -np 1 -t 6 -b 2048 -ub 512 -fa on -ctk f16 -ctv f16 --spec-type draft-mtp --spec-draft-n-min 0 --spec-draft-n-max 3 --spec-draft-p-min 0 --jinja --reasoning-format deepseek --reasoning on --temp 1.0 --top-p 0.95 --top-k 20 --min-p 0 --repeat-penalty 1.0 --presence-penalty 0 --host 127.0.0.1 --port 8108",
+  "decode_d0": 91.74,
+  "decode_d0_think_on": 70.95,
+  "prefill_8k": 550.5
+ },
+ "ceilings": {
+  "plain_d0": 57.0,
+  "mtp3_d0_bytes_only_at_accept_0.8": 133,
+  "prefill_8k_31tflops": 598
+ }
+}

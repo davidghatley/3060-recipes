@@ -1,0 +1,130 @@
+== base wiki (/mnt/models/llm/ternary-bonsai-27b/prism-ml/Ternary-Bonsai-2.5-27B-PTQ1_0-mtp.gguf, /mnt/scratch/llama.cpp/prism-b12232-f70247610/bin)
+0.25.842.909 I Final estimate: PPL = 13.6472 +/- 0.67054
+== base code (/mnt/models/llm/ternary-bonsai-27b/prism-ml/Ternary-Bonsai-2.5-27B-PTQ1_0-mtp.gguf, /mnt/scratch/llama.cpp/prism-b12232-f70247610/bin)
+0.26.366.015 I Final estimate: PPL = 2.7537 +/- 0.08784
+== q2-fork wiki (/mnt/models/llm/ternary-bonsai-27b/prism-ml/Ternary-Bonsai-2.5-27B-Q2_0-mtp.gguf /mnt/scratch/llama.cpp/prism-b12232-f70247610/bin )
+chunk             PPL               ln(PPL(Q)/PPL(base))          KL Divergence              Δp RMS            Same top p
+Mean PPL(Q)                   :  13.660676 ±   0.671382
+Mean PPL(base)                :  13.641536 ±   0.669858
+Mean PPL(Q)/PPL(base)         :   1.001403 ±   0.000581
+Mean PPL(Q)-PPL(base)         :   0.019140 ±   0.008048
+Mean    KLD:   0.000498 ±   0.000214
+99.0%   KLD:   0.001979
+Same top p: 99.338 ± 0.127 %
+== q2-fork code (/mnt/models/llm/ternary-bonsai-27b/prism-ml/Ternary-Bonsai-2.5-27B-Q2_0-mtp.gguf /mnt/scratch/llama.cpp/prism-b12232-f70247610/bin )
+chunk             PPL               ln(PPL(Q)/PPL(base))          KL Divergence              Δp RMS            Same top p
+Mean PPL(Q)                   :   2.753460 ±   0.087828
+Mean PPL(base)                :   2.753723 ±   0.087835
+Mean PPL(Q)/PPL(base)         :   0.999904 ±   0.000276
+Mean PPL(Q)-PPL(base)         :  -0.000263 ±   0.000760
+Mean    KLD:   0.000102 ±   0.000004
+99.0%   KLD:   0.000987
+Same top p: 99.755 ± 0.077 %
+== q2-master wiki (/mnt/models/llm/ternary-bonsai-27b/prism-ml/Ternary-Bonsai-2.5-27B-Q2_0-mtp.gguf /mnt/scratch/llama.cpp/master-225a5345b/bin )
+chunk             PPL               ln(PPL(Q)/PPL(base))          KL Divergence              Δp RMS            Same top p
+Mean PPL(Q)                   :  13.658632 ±   0.671049
+Mean PPL(base)                :  13.641536 ±   0.669858
+Mean PPL(Q)/PPL(base)         :   1.001253 ±   0.000579
+Mean PPL(Q)-PPL(base)         :   0.017097 ±   0.007979
+Mean    KLD:   0.000427 ±   0.000165
+99.0%   KLD:   0.001826
+Same top p: 99.265 ± 0.134 %
+== q2-master code (/mnt/models/llm/ternary-bonsai-27b/prism-ml/Ternary-Bonsai-2.5-27B-Q2_0-mtp.gguf /mnt/scratch/llama.cpp/master-225a5345b/bin )
+chunk             PPL               ln(PPL(Q)/PPL(base))          KL Divergence              Δp RMS            Same top p
+Mean PPL(Q)                   :   2.753114 ±   0.087795
+Mean PPL(base)                :   2.753723 ±   0.087835
+Mean PPL(Q)/PPL(base)         :   0.999779 ±   0.000265
+Mean PPL(Q)-PPL(base)         :  -0.000609 ±   0.000732
+Mean    KLD:   0.000102 ±   0.000004
+99.0%   KLD:   0.000932
+Same top p: 99.681 ± 0.088 %
+== ptq-b12128 wiki (/mnt/models/llm/ternary-bonsai-27b/prism-ml/Ternary-Bonsai-2.5-27B-PTQ1_0-mtp.gguf /mnt/scratch/llama.cpp/prism-b12128-d7b289683/bin )
+chunk             PPL               ln(PPL(Q)/PPL(base))          KL Divergence              Δp RMS            Same top p
+Mean PPL(Q)                   :  13.651314 ±   0.670591
+Mean PPL(base)                :  13.641536 ±   0.669858
+Mean PPL(Q)/PPL(base)         :   1.000717 ±   0.000591
+Mean PPL(Q)-PPL(base)         :   0.009778 ±   0.008091
+Mean    KLD:   0.000505 ±   0.000251
+99.0%   KLD:   0.001930
+Same top p: 99.216 ± 0.138 %
+== ptq-b12128 code (/mnt/models/llm/ternary-bonsai-27b/prism-ml/Ternary-Bonsai-2.5-27B-PTQ1_0-mtp.gguf /mnt/scratch/llama.cpp/prism-b12128-d7b289683/bin )
+chunk             PPL               ln(PPL(Q)/PPL(base))          KL Divergence              Δp RMS            Same top p
+Mean PPL(Q)                   :   2.753425 ±   0.087828
+Mean PPL(base)                :   2.753723 ±   0.087835
+Mean PPL(Q)/PPL(base)         :   0.999891 ±   0.000253
+Mean PPL(Q)-PPL(base)         :  -0.000299 ±   0.000697
+Mean    KLD:   0.000104 ±   0.000004
+99.0%   KLD:   0.001011
+Same top p: 99.730 ± 0.081 %
+== kv-q8 wiki (/mnt/models/llm/ternary-bonsai-27b/prism-ml/Ternary-Bonsai-2.5-27B-PTQ1_0-mtp.gguf /mnt/scratch/llama.cpp/prism-b12232-f70247610/bin -ctk q8_0 -ctv q8_0)
+chunk             PPL               ln(PPL(Q)/PPL(base))          KL Divergence              Δp RMS            Same top p
+Mean PPL(Q)                   :  13.652960 ±   0.670621
+Mean PPL(base)                :  13.641536 ±   0.669858
+Mean PPL(Q)/PPL(base)         :   1.000837 ±   0.000636
+Mean PPL(Q)-PPL(base)         :   0.011425 ±   0.008699
+Mean    KLD:   0.000532 ±   0.000153
+99.0%   KLD:   0.002620
+Same top p: 99.216 ± 0.138 %
+== kv-q8 code (/mnt/models/llm/ternary-bonsai-27b/prism-ml/Ternary-Bonsai-2.5-27B-PTQ1_0-mtp.gguf /mnt/scratch/llama.cpp/prism-b12232-f70247610/bin -ctk q8_0 -ctv q8_0)
+chunk             PPL               ln(PPL(Q)/PPL(base))          KL Divergence              Δp RMS            Same top p
+Mean PPL(Q)                   :   2.753314 ±   0.087784
+Mean PPL(base)                :   2.753723 ±   0.087835
+Mean PPL(Q)/PPL(base)         :   0.999851 ±   0.000260
+Mean PPL(Q)-PPL(base)         :  -0.000410 ±   0.000718
+Mean    KLD:   0.000107 ±   0.000004
+99.0%   KLD:   0.001082
+Same top p: 99.779 ± 0.073 %
+== kv-q4 wiki (/mnt/models/llm/ternary-bonsai-27b/prism-ml/Ternary-Bonsai-2.5-27B-PTQ1_0-mtp.gguf /mnt/scratch/llama.cpp/prism-b12232-f70247610/bin -ctk q4_0 -ctv q4_0)
+chunk             PPL               ln(PPL(Q)/PPL(base))          KL Divergence              Δp RMS            Same top p
+Mean PPL(Q)                   :  13.727921 ±   0.674885
+Mean PPL(base)                :  13.641536 ±   0.669858
+Mean PPL(Q)/PPL(base)         :   1.006333 ±   0.002460
+Mean PPL(Q)-PPL(base)         :   0.086385 ±   0.033822
+Mean    KLD:   0.005127 ±   0.001812
+99.0%   KLD:   0.032314
+Same top p: 96.863 ± 0.273 %
+== kv-q4 code (/mnt/models/llm/ternary-bonsai-27b/prism-ml/Ternary-Bonsai-2.5-27B-PTQ1_0-mtp.gguf /mnt/scratch/llama.cpp/prism-b12232-f70247610/bin -ctk q4_0 -ctv q4_0)
+chunk             PPL               ln(PPL(Q)/PPL(base))          KL Divergence              Δp RMS            Same top p
+Mean PPL(Q)                   :   2.755032 ±   0.087798
+Mean PPL(base)                :   2.753723 ±   0.087835
+Mean PPL(Q)/PPL(base)         :   1.000475 ±   0.000990
+Mean PPL(Q)-PPL(base)         :   0.001308 ±   0.002726
+Mean    KLD:   0.001394 ±   0.000068
+99.0%   KLD:   0.014671
+Same top p: 98.873 ± 0.165 %
+== uncensored wiki (/mnt/models/llm/ternary-bonsai-27b/atomicchat/Ternary-Bonsai-2.5-27B-Uncensored-PTQ1_0.gguf /mnt/scratch/llama.cpp/prism-b12232-f70247610/bin )
+chunk             PPL               ln(PPL(Q)/PPL(base))          KL Divergence              Δp RMS            Same top p
+Mean PPL(Q)                   :  13.403284 ±   0.652213
+Mean PPL(base)                :  13.641536 ±   0.669858
+Mean PPL(Q)/PPL(base)         :   0.982535 ±   0.004539
+Mean PPL(Q)-PPL(base)         :  -0.238252 ±   0.064632
+Mean    KLD:   0.024298 ±   0.001298
+99.0%   KLD:   0.218800
+Same top p: 92.525 ± 0.412 %
+== uncensored code (/mnt/models/llm/ternary-bonsai-27b/atomicchat/Ternary-Bonsai-2.5-27B-Uncensored-PTQ1_0.gguf /mnt/scratch/llama.cpp/prism-b12232-f70247610/bin )
+chunk             PPL               ln(PPL(Q)/PPL(base))          KL Divergence              Δp RMS            Same top p
+Mean PPL(Q)                   :   2.776403 ±   0.088697
+Mean PPL(base)                :   2.753723 ±   0.087835
+Mean PPL(Q)/PPL(base)         :   1.008236 ±   0.002809
+Mean PPL(Q)-PPL(base)         :   0.022679 ±   0.007750
+Mean    KLD:   0.010638 ±   0.000380
+99.0%   KLD:   0.101582
+Same top p: 96.544 ± 0.286 %
+== lora wiki (/mnt/models/llm/ternary-bonsai-27b/prism-ml/Ternary-Bonsai-2.5-27B-PTQ1_0-mtp.gguf /mnt/scratch/llama.cpp/prism-b12232-f70247610/bin --lora-scaled /mnt/models/llm/ternary-bonsai-27b/atomicchat/Ternary-Bonsai-2.5-27B-Uncensored-LoRA.gguf:1.25)
+chunk             PPL               ln(PPL(Q)/PPL(base))          KL Divergence              Δp RMS            Same top p
+Mean PPL(Q)                   :  13.410104 ±   0.650306
+Mean PPL(base)                :  13.641536 ±   0.669858
+Mean PPL(Q)/PPL(base)         :   0.983035 ±   0.007874
+Mean PPL(Q)-PPL(base)         :  -0.231432 ±   0.109779
+Mean    KLD:   0.075737 ±   0.003598
+99.0%   KLD:   0.622157
+Same top p: 88.652 ± 0.497 %
+== lora code (/mnt/models/llm/ternary-bonsai-27b/prism-ml/Ternary-Bonsai-2.5-27B-PTQ1_0-mtp.gguf /mnt/scratch/llama.cpp/prism-b12232-f70247610/bin --lora-scaled /mnt/models/llm/ternary-bonsai-27b/atomicchat/Ternary-Bonsai-2.5-27B-Uncensored-LoRA.gguf:1.25)
+chunk             PPL               ln(PPL(Q)/PPL(base))          KL Divergence              Δp RMS            Same top p
+Mean PPL(Q)                   :   2.871391 ±   0.093488
+Mean PPL(base)                :   2.753723 ±   0.087835
+Mean PPL(Q)/PPL(base)         :   1.042730 ±   0.006237
+Mean PPL(Q)-PPL(base)         :   0.117668 ±   0.017645
+Mean    KLD:   0.042552 ±   0.001976
+99.0%   KLD:   0.476092
+Same top p: 93.407 ± 0.389 %

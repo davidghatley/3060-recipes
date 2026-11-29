@@ -1,0 +1,61 @@
+# header of Ternary-Bonsai-2.5-27B-Uncensored-PTQ1_0.gguf (first 25 MB, python3 -I tools/gguf_info.py --tensors); chat template omitted
+  general.architecture = qwen35
+  general.type = model
+  general.sampling.top_k = 20
+  general.sampling.top_p = 0.949999988079071
+  general.sampling.min_p = 0.05000000074505806
+  general.sampling.temp = 1.0
+  general.name = Ternary-Bonsai-2.5-27B
+  general.size_label = 27B
+  qwen35.block_count = 64
+  qwen35.context_length = 262144
+  qwen35.embedding_length = 5120
+  qwen35.feed_forward_length = 17408
+  qwen35.attention.head_count = 24
+  qwen35.attention.head_count_kv = 4
+  qwen35.rope.dimension_sections = [11, 11, 10, 0]
+  qwen35.rope.freq_base = 10000000.0
+  qwen35.attention.layer_norm_rms_epsilon = 9.999999974752427e-07
+  qwen35.attention.key_length = 256
+  qwen35.attention.value_length = 256
+  qwen35.ssm.conv_kernel = 4
+  qwen35.ssm.state_size = 128
+  qwen35.ssm.group_count = 16
+  qwen35.ssm.time_step_rank = 48
+  qwen35.ssm.inner_size = 6144
+  qwen35.full_attention_interval = 4
+  qwen35.rope.dimension_count = 64
+  prism.hadamard.version = 1
+  prism.hadamard.block_size = 1024
+  prism.hadamard.transform = normalized-sylvester-walsh-hadamard
+  prism.hadamard.axis = input-last-dimension
+  prism.hadamard.sign_mode = explicit
+  prism.hadamard.weight_names = [401 x type 8] first=['output.weight', 'blk.0.attn_qkv.weight', 'blk.0.attn_gate.weight', 'blk.0.ssm_out.weight']
+  prism.hadamard.sign_widths = [5120, 6144, 17408]
+  prism.hadamard.sign_values = [28672 x type 5] first=[-1, -1, -1, 1]
+  prism.hadamard.inverse_weight_names = ['token_embd.weight']
+  prism.hadamard.gdn_v_grouped = True
+  tokenizer.ggml.model = gpt2
+  tokenizer.ggml.pre = qwen35
+ 
+  general.quantization_version = 2
+  general.file_type = 143
+tensors 851, total 5.983 GB (5.572 GiB)
+  blk.*.ffn_down                         1.248 GB  ['t143']
+  blk.*.ffn_gate                         1.248 GB  ['t143']
+  blk.*.ffn_up                           1.248 GB  ['t143']
+  blk.*.attn_qkv                         0.551 GB  ['t143']
+  blk.*.attn_gate                        0.330 GB  ['t143']
+  blk.*.ssm_out                          0.330 GB  ['t143']
+  output.weight                          0.278 GB  ['t143']
+  token_embd.weight                      0.278 GB  ['t143']
+  blk.*.attn_q                           0.220 GB  ['t143']
+  blk.*.attn_output                      0.110 GB  ['t143']
+  blk.*.ssm_alpha                        0.047 GB  ['F32']
+  blk.*.ssm_beta                         0.047 GB  ['F32']
+  blk.*.attn_k                           0.018 GB  ['t143']
+  blk.*.attn_v                           0.018 GB  ['t143']
+  blk.*.ssm_conv1d                       0.008 GB  ['F32']
+  blk.*.attn_norm                        0.001 GB  ['F32']
+  blk.*.post_attention_norm              0.001 GB  ['F32']
+per layer (MB): {0: 86, 1: 86, 2: 86, 3: 81, 4: 86, 5: 86, 6: 86, 7: 81, 8: 86, 9: 86, 10: 86, 11: 81, 12: 86, 13: 86, 14: 86, 15: 81, 16: 86, 17: 86, 18: 86, 19: 81, 20: 86, 21: 86, 22: 86, 23: 81, 24: 86, 25: 86, 26: 86, 27: 81, 28: 86, 29: 86, 30: 86, 31: 81, 32: 86, 33: 86, 34: 86, 35: 81, 36: 86, 37: 86, 38: 86, 39: 81, 40: 86, 41: 86, 42: 86, 43: 81, 44: 86, 45: 86, 46: 86, 47: 81, 48: 86, 49: 86, 50: 86, 51: 81, 52: 86, 53: 86, 54: 86, 55: 81, 56: 86, 57: 86, 58: 86, 59: 81, 60: 86, 61: 86, 62: 86, 63: 81}

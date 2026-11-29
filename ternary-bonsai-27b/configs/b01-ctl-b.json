@@ -1,0 +1,21 @@
+{
+ "id": "b01-ctl-b",
+ "build": "prism-b12232-f70247610 (PrismML fork)",
+ "serve_env": [],
+ "command": "/mnt/scratch/llama.cpp/prism-b12232-f70247610/bin/llama-server -m /mnt/models/llm/ternary-bonsai-27b/prism-ml/Ternary-Bonsai-2.5-27B-PTQ1_0-mtp.gguf --alias ternary-bonsai-27b --no-mmproj -ngl 99 --fit off -c 32768 -np 1 -t 6 -b 2048 -ub 512 -fa on -ctk f16 -ctv f16 --jinja --reasoning-format deepseek --reasoning on --temp 1.0 --top-p 0.95 --top-k 20 --min-p 0 --repeat-penalty 1.0 --presence-penalty 0 --host 127.0.0.1 --port 8108",
+ "results": [
+  {
+   "case": "pp-8k-med",
+   "vram_mib": 9025,
+   "prefill_tps": 600.4
+  },
+  {
+   "case": "code-0k-med",
+   "vram_mib": 9018,
+   "decode_tps": 47.55,
+   "min": 47.43,
+   "max": 47.6
+  }
+ ],
+ "server_log": "runs/server-b01-ctl-b.log"
+}
