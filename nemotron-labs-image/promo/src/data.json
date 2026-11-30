@@ -1,0 +1,113 @@
+{
+ "status": "measured",
+ "problems": [],
+ "model": {
+  "name": "Nemotron-Labs-Image",
+  "full": "Nemotron-Labs-Image-30B-A3B",
+  "size": "30B-A3B",
+  "_source": "RESULTS.md: 'A 30B MoE (3B active; 52 blocks: 23 Mamba-2, 23 MoE with 128 routed experts top-6 plus a shared expert, 6 attention)'"
+ },
+ "engine": {
+  "name": "llama.cpp",
+  "short": "b671865c7"
+ },
+ "weights": {
+  "file": "Q4_K_M",
+  "gb": 25.4,
+  "by": "AtomicChat"
+ },
+ "image": {
+  "w": 1024,
+  "h": 1024,
+  "tokens": 4176,
+  "seed": 42
+ },
+ "stock": {
+  "decode": 38.7,
+  "wall": 108.6,
+  "n_prompts": 3
+ },
+ "tuned": {
+  "decode": 68.69,
+  "wall": 61.5,
+  "decoder_s": 0.228,
+  "n_prompts": 8,
+  "cache_mib": 7000,
+  "vram_gb": 10.25,
+  "rss_gb": 25.1
+ },
+ "levers": {
+  "cache_controls": [
+   38.38,
+   38.62
+  ],
+  "cache": 65.68,
+  "bs_controls": [
+   65.82,
+   65.78
+  ],
+  "bs": 74.37,
+  "c7000_controls": [
+   74.33,
+   74.37
+  ],
+  "c7000": 75.39,
+  "cpumoe_nocache": 32.31,
+  "cache_mib_tuning": 6000
+ },
+ "derived": {
+  "speedup_wall": 1.7658536585365854,
+  "speedup_tps": 1.7749354005167957,
+  "cache_gain_pct": 70.0673226307613,
+  "bs_gain_pct": 12.989972652689175,
+  "c7000_gain_pct": 1.371520774505841,
+  "saved_s": 47.099999999999994
+ },
+ "images": [
+  {
+   "key": "fox",
+   "defect": "none seen; frosty grey patch on the flank",
+   "file": "img/fox.png"
+  },
+  {
+   "key": "portrait",
+   "defect": "none seen",
+   "file": "img/portrait.png"
+  },
+  {
+   "key": "sign",
+   "defect": "text reads \"FRESH BREAD AD / DAILY\"",
+   "file": "img/sign.png"
+  },
+  {
+   "key": "stack",
+   "defect": "cube overlaps the cone; layout correct",
+   "file": "img/stack.png"
+  },
+  {
+   "key": "apples",
+   "defect": "side view, not the top view asked for",
+   "file": "img/apples.png"
+  },
+  {
+   "key": "headphones",
+   "defect": "a made-up logo glyph on the cup",
+   "file": "img/headphones.png"
+  },
+  {
+   "key": "kite",
+   "defect": "one child half turned, not fully \"from behind\"",
+   "file": "img/kite.png"
+  },
+  {
+   "key": "poster",
+   "defect": "an unasked beige band at the bottom",
+   "file": "img/poster.png"
+  }
+ ],
+ "card_line": {
+  "flags": "-ngl 99 -c 6144 -np 1",
+  "mib": 23676
+ },
+ "licence": "NVIDIA OneWay Noncommercial License"
+}

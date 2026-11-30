@@ -1,0 +1,160 @@
+{
+ "status": "measured",
+ "problems": [],
+ "model": {
+  "name": "Ternary Bonsai 2.5 27B",
+  "short": "Ternary Bonsai 27B",
+  "size": "27B",
+  "kind": "dense",
+  "base": "Qwen3.8-27B",
+  "_source": "README.md: 'Qwen3.8-27B (64 layers, 3 Gated DeltaNet : 1 full attention, 262k native window) re-trained to ternary weights'"
+ },
+ "engine": {
+  "name": "PrismML llama.cpp fork",
+  "tag": "prism-b12232",
+  "master": "225a5345b"
+ },
+ "weights": {
+  "file": "PTQ1_0-mtp",
+  "gb": 6.23,
+  "bpw": 1.75,
+  "trunk_gb": 5.4,
+  "q2_file": "Q2_0-mtp",
+  "q2_gb": 7.91,
+  "by": "prism-ml"
+ },
+ "stock": {
+  "decode": 47.58,
+  "decode_think": 47.38,
+  "prefill_8k": 603.2,
+  "ctx": 56832,
+  "slots": 4
+ },
+ "card": {
+  "decode": 91.74,
+  "decode_think": 70.95,
+  "ctx": 16384
+ },
+ "tuned": {
+  "decode": 89.9,
+  "decode_think": 65.73,
+  "decode_90k": 55.74,
+  "prefill_8k": 571.8,
+  "prefill_32k": 502.7,
+  "prefill_90k": 387.2,
+  "needles": [
+   [
+    "49k",
+    "3/3"
+   ],
+   [
+    "92k",
+    "3/3"
+   ]
+  ],
+  "codeeval": [
+   8,
+   8
+  ],
+  "ctx": 98304,
+  "vram_gb": 11.36,
+  "mtp_n": 3,
+  "ttft_92k": 240.7
+ },
+ "long": {
+  "decode": 90.28,
+  "decode_180k": 36.84,
+  "prefill_186k": 273.1,
+  "needles": [
+   [
+    "98k",
+    "3/3"
+   ],
+   [
+    "186k",
+    "3/3"
+   ]
+  ],
+  "ctx": 196608
+ },
+ "full": {
+  "decode": 47.21,
+  "decode_241k": 8.16,
+  "prefill_248k": 241.9,
+  "needles": [
+   [
+    "131k",
+    "3/3"
+   ],
+   [
+    "248k",
+    "3/3"
+   ]
+  ],
+  "ctx": 262144,
+  "ttft_248k": 1023.4
+ },
+ "mtp": {
+  "controls": 47.53,
+  "controls_think": 47.35666666666666,
+  "n3": 93.55,
+  "n3_think": 69.58
+ },
+ "q2": {
+  "plain": 33.02,
+  "mtp": 50.73,
+  "mtp_think": 40.62,
+  "kld": [
+   0.00043,
+   0.0001
+  ]
+ },
+ "uncensored": {
+  "base": 89.86,
+  "baked": 47.49,
+  "graft": 93.54,
+  "graft_think": 68.08,
+  "lora": 84.78,
+  "refusal": {
+   "base": [
+    15,
+    20
+   ],
+   "baked": [
+    20,
+    20
+   ],
+   "graft": [
+    20,
+    20
+   ],
+   "lora": [
+    20,
+    20
+   ]
+  },
+  "kld_baked": [
+   0.024,
+   0.011
+  ],
+  "kld_lora": [
+   0.076,
+   0.043
+  ],
+  "codeeval_graft": [
+   7,
+   8
+  ],
+  "tensors": 36
+ },
+ "derived": {
+  "speedup_decode": 1.8894493484657422,
+  "speedup_think": 1.3872942169691853,
+  "mtp_gain_pct": 96.82305912055543,
+  "mtp_gain_think_pct": 46.927570915745775,
+  "window_x": 6.0,
+  "graft_x": 1.9696778269109287,
+  "q2_mtp_x": 1.5363416111447605,
+  "pp_8k_pct": -5.205570291777207
+ }
+}

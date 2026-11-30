@@ -1,0 +1,194 @@
+{
+ "_about": "Headline numbers for the promo, copied from RESULTS.md / README.md / best-config.json. Speed values are [value, ledger label, field] and are checked against runs/ledger.jsonl: the median of the label's gen rows (warm-up rows excluded, as tools/summ.py does) for decode_tps or wall_s, or a tuning median for a capped-sample label; the decoder against the q09-decode decode rows; the card line's failed allocation against its server log; every image caption and statement in 'text' is matched word for word in RESULTS.md (keys starting readme_ in README.md); the licence clause word for word in NVIDIA's LICENSE file. promo/tools/prep.py refuses to mark the set measured if any differ. Derived numbers (speed-up, lever gains) are computed in prep and compared with the rounded figures RESULTS.md states.",
+ "model": {
+  "name": "Nemotron-Labs-Image",
+  "full": "Nemotron-Labs-Image-30B-A3B",
+  "size": "30B-A3B",
+  "_source": "RESULTS.md: 'A 30B MoE (3B active; 52 blocks: 23 Mamba-2, 23 MoE with 128 routed experts top-6 plus a shared expert, 6 attention)'"
+ },
+ "engine": {
+  "name": "llama.cpp",
+  "short": "b671865c7"
+ },
+ "weights": {
+  "file": "Q4_K_M",
+  "gb": 25.4,
+  "by": "AtomicChat"
+ },
+ "image": {
+  "w": 1024,
+  "h": 1024,
+  "tokens": 4176,
+  "seed": 42
+ },
+ "stock": {
+  "_what": "stock llama.cpp --fit (the card's line without -ngl), full 1024x1024 images, seed 42, 3 prompts (b10)",
+  "decode": [
+   38.7,
+   "q10-stock",
+   "decode_tps"
+  ],
+  "wall": [
+   108.6,
+   "q10-stock",
+   "wall_s"
+  ],
+  "n_prompts": 3
+ },
+ "tuned": {
+  "_what": "serve.sh default = configs/09-tuned.json, full 1024x1024 images, seed 42, the 8 fixed prompts (b09)",
+  "decode": [
+   68.69,
+   "q09-tuned",
+   "decode_tps"
+  ],
+  "wall": [
+   61.5,
+   "q09-tuned",
+   "wall_s"
+  ],
+  "n_prompts": 8,
+  "decoder_s": [
+   0.228,
+   "q09-decode",
+   "decode_s"
+  ],
+  "cache_mib": 7000,
+  "vram_gb": 10.25,
+  "rss_gb": 25.1
+ },
+ "levers": {
+  "_what": "capped tuning sample (apples, seeds 1-6, 1,200 tokens), median of 6, each candidate between two controls; the gain is taken against the faster control, as RESULTS.md does",
+  "cache_controls": [
+   [
+    38.38,
+    "c03-ctl-a",
+    "decode_tps"
+   ],
+   [
+    38.62,
+    "c03-ctl-b",
+    "decode_tps"
+   ]
+  ],
+  "cache": [
+   65.68,
+   "c03-cache6000",
+   "decode_tps"
+  ],
+  "bs_controls": [
+   [
+    65.82,
+    "c07-ctl-a",
+    "decode_tps"
+   ],
+   [
+    65.78,
+    "c07-ctl-b",
+    "decode_tps"
+   ]
+  ],
+  "bs": [
+   74.37,
+   "c07-bs",
+   "decode_tps"
+  ],
+  "cpumoe_nocache": [
+   32.31,
+   "c03-cpumoe",
+   "decode_tps"
+  ],
+  "cache_mib_tuning": 6000,
+  "c7000_controls": [
+   [
+    74.33,
+    "c08-ctl-a",
+    "decode_tps"
+   ],
+   [
+    74.37,
+    "c08-ctl-b",
+    "decode_tps"
+   ]
+  ],
+  "c7000": [
+   75.39,
+   "c08-cache7000",
+   "decode_tps"
+  ]
+ },
+ "card_line": {
+  "flags": "-ngl 99 -c 6144 -np 1",
+  "log": "runs/server-s00-card-line.log",
+  "mib": 23676
+ },
+ "images": {
+  "_what": "the 8 qualification images (runs/images/q09-tuned/<key>-1024x1024-s42.png), each with its defect note from RESULTS.md's quality table",
+  "dir": "runs/images/q09-tuned",
+  "list": [
+   [
+    "fox",
+    "none seen; frosty grey patch on the flank"
+   ],
+   [
+    "portrait",
+    "none seen"
+   ],
+   [
+    "sign",
+    "text reads \"FRESH BREAD AD / DAILY\""
+   ],
+   [
+    "stack",
+    "cube overlaps the cone; layout correct"
+   ],
+   [
+    "apples",
+    "side view, not the top view asked for"
+   ],
+   [
+    "headphones",
+    "a made-up logo glyph on the cup"
+   ],
+   [
+    "kite",
+    "one child half turned, not fully \"from behind\""
+   ],
+   [
+    "poster",
+    "an unasked beige band at the bottom"
+   ]
+  ]
+ },
+ "results_md": {
+  "_what": "figures RESULTS.md / README.md state as rounded; prep checks its own derivations against these",
+  "speedup": 1.77,
+  "cache_gain_pct": 70,
+  "bs_gain_pct": 13,
+  "decoder_s": 0.23,
+  "c7000_gain_pct": 1.4
+ },
+ "text": {
+  "_what": "statements the copy and plates make that are not in the ledger; each must appear word for word in RESULTS.md (or README.md where marked)",
+  "headline": "61.5 s per 1024×1024 image",
+  "cache": "The MoE cache is the main lever: +70 %",
+  "bs": "`--backend-sampling` adds +13 %",
+  "decoder": "Decoder: 0.228 s per 1024² image",
+  "card_line": "The model card's own line (`-ngl 99 -c 6144 -np 1`) does not load on 12 GB.",
+  "seed": "Tuned and stock give different images for the same seed.",
+  "drift": "Drift against the BF16 model is not measured.",
+  "valid": "8/8 prompts gave valid grids at 1024×1024",
+  "readme_lever": "keeps the experts that image tokens use most on the GPU",
+  "readme_bs": "draws each token from the 327,680-entry vocabulary on the GPU instead of the CPU",
+  "readme_no_pick": "Seed 42, the tuned default, no cherry-picking",
+  "c7000": "With `-bs`, 7000 MiB beat 6000 a second time (75.39 vs 74.33/74.37, b08), so 7000 ships.",
+  "stock_is_fit": "The baseline is the same line without `-ngl`, so `--fit` picks the split.",
+  "no_bf16": "No BF16 run fits here"
+ },
+ "licence": {
+  "name": "NVIDIA OneWay Noncommercial License",
+  "file": "/mnt/models/llm/nemotron-labs-image/nvidia/hf/LICENSE",
+  "clause_3_3": "3.3 Use Limitation. The Work and any derivative works thereof only may be used or intended for use non-commercially. Notwithstanding the foregoing, NVIDIA Corporation and its affiliates may use the Work and any derivative works commercially. As used herein, “non-commercially” means for research or evaluation purposes only.",
+  "clause_2_1": "2.1 Copyright Grant. Subject to the terms and conditions of this license, each Licensor grants to you a perpetual, worldwide, non-exclusive, royalty-free, copyright license to use, reproduce, prepare derivative works of, publicly display, publicly perform, sublicense and distribute its Work and any resulting derivative works in any form."
+ }
+}

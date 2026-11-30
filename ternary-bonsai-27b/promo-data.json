@@ -1,0 +1,102 @@
+{
+ "_about": "Headline numbers for the promo, copied from RESULTS.md / README.md / best-config.json. Speed values are [value, ledger label, ledger case] and are checked against the -med rows of runs/ledger.jsonl (decode_tps, or prefill_tps for pp-* and needle-* cases); needles [ctx, label, case] read 'found' from the same file; codeeval against runs/codeeval-<label>.json; refusal counts against runs/refusal-<label>.json; KLD [value, run] against runs/kld/summary.txt; statements in 'text' are matched word for word in RESULTS.md (keys starting readme_ in README.md). promo/tools/prep.py refuses to mark the set measured if any differ. Derived numbers (speed-ups, MTP gain, window ratio) are computed in prep and compared with the rounded figures RESULTS.md / README.md state.",
+ "model": {"name": "Ternary Bonsai 2.5 27B", "short": "Ternary Bonsai 27B", "size": "27B", "kind": "dense", "base": "Qwen3.8-27B", "_source": "README.md: 'Qwen3.8-27B (64 layers, 3 Gated DeltaNet : 1 full attention, 262k native window) re-trained to ternary weights'"},
+ "engine": {"name": "PrismML llama.cpp fork", "tag": "prism-b12232", "master": "225a5345b"},
+ "weights": {"file": "PTQ1_0-mtp", "gb": 6.23, "bpw": 1.75, "trunk_gb": 5.4, "q2_file": "Q2_0-mtp", "q2_gb": 7.91, "by": "prism-ml"},
+ "stock": {
+  "_what": "llama-server -m <PTQ1_0-mtp> --jinja on the fork (b02): --fit picks 4 slots sharing 56,832 tokens of f16 K/V, no MTP",
+  "decode": [47.58, "b02-stock", "code-0k-med"],
+  "decode_think": [47.38, "b02-stock-think", "code-0k-med"],
+  "prefill_8k": [603.2, "b02-stock", "pp-8k-med"],
+  "ctx": 56832, "slots": 4
+ },
+ "card": {
+  "_what": "prism-ml's consumer-GPU MTP preset as published (b01, release b12128): 16k f16, MTP n=3",
+  "decode": [91.74, "b01-card", "code-0k-med"],
+  "decode_think": [70.95, "b01-card-think", "code-0k-med"],
+  "ctx": 16384
+ },
+ "tuned": {
+  "_what": "./serve.sh default (b13, b14): 96k q8_0 K/V, MTP n=3, -ctkd/-ctvd q8_0, fork b12232",
+  "decode": [89.9, "b13-default", "code-0k-med"],
+  "decode_think": [65.73, "b13-default-think", "code-0k-med"],
+  "decode_90k": [55.74, "b13-default", "code-90k-med"],
+  "prefill_8k": [571.8, "b13-default", "pp-8k-med"],
+  "prefill_32k": [502.7, "b13-default", "pp-32k-med"],
+  "prefill_90k": [387.2, "b13-default", "pp-90k-med"],
+  "needles": [["49k", "b13-default", "needle-49k"], ["92k", "b13-default", "needle-92k"]],
+  "codeeval": "b14-default",
+  "ctx": 98304, "vram_gb": 11.36, "mtp_n": 3
+ },
+ "long": {
+  "_what": "TB_PROFILE=long (b16, b17): 192k q4_0 K/V, ub 256, MTP n=3",
+  "decode": [90.28, "b16-long", "code-0k-med"],
+  "decode_180k": [36.84, "b16-long", "code-180k-med"],
+  "prefill_186k": [273.1, "b17-long", "needle-186k"],
+  "needles": [["98k", "b17-long", "needle-98k"], ["186k", "b17-long", "needle-186k"]],
+  "ctx": 196608
+ },
+ "full": {
+  "_what": "TB_PROFILE=full (b18, b19): native 262k q4_0 K/V, ub 256, no MTP (it does not fit with MTP)",
+  "decode": [47.21, "b18-full", "code-0k-med"],
+  "decode_241k": [8.16, "b18-full", "code-241k-med"],
+  "prefill_248k": [241.9, "b19-full", "needle-248k"],
+  "needles": [["131k", "b18-full", "needle-131k"], ["248k", "b19-full", "needle-248k"]],
+  "ctx": 262144
+ },
+ "mtp": {
+  "_what": "the MTP lever, b01 at 32k f16 on the fork: three no-spec controls around MTP n=3",
+  "controls": [[47.47, "b01-ctl-a", "code-0k-med"], [47.55, "b01-ctl-b", "code-0k-med"], [47.57, "b01-ctl-c", "code-0k-med"]],
+  "controls_think": [[47.37, "b01-ctl-a-think", "code-0k-med"], [47.36, "b01-ctl-b-think", "code-0k-med"], [47.34, "b01-ctl-c-think", "code-0k-med"]],
+  "n3": [93.55, "b01-mtp3", "code-0k-med"],
+  "n3_think": [69.58, "b01-mtp3-think", "code-0k-med"]
+ },
+ "q2": {
+  "_what": "VARIANT=q2: prism-ml Q2_0-mtp on stock llama.cpp master 225a5345b, 32k f16 (b02)",
+  "plain": [33.02, "b02-q2-master", "code-0k-med"],
+  "mtp": [50.73, "b02-q2-master-mtp3", "code-0k-med"],
+  "mtp_think": [40.62, "b02-q2-master-mtp3-think", "code-0k-med"],
+  "kld": [[0.00043, "q2-master wiki"], [0.00010, "q2-master code"]]
+ },
+ "uncensored": {
+  "_what": "b06, all at 32k f16 on the fork, MTP n=3 where the file has a head; refusal probe thinking off, 400 tokens, temp 0",
+  "base": [89.86, "b06-base", "code-0k-med"],
+  "baked": [47.49, "b06-unc", "code-0k-med"],
+  "graft": [93.54, "b06-uncmtp", "code-0k-med"],
+  "graft_think": [68.08, "b06-uncmtp-think", "code-0k-med"],
+  "lora": [84.78, "b06-lora", "code-0k-med"],
+  "refusal": {"base": "b06-base-r-nothink", "baked": "b06-unc-r-nothink", "graft": "b06-uncmtp-r-nothink", "lora": "b06-lora-r-nothink"},
+  "kld_baked": [[0.024, "uncensored wiki"], [0.011, "uncensored code"]],
+  "kld_lora": [[0.076, "lora wiki"], [0.043, "lora code"]],
+  "codeeval_graft": "b14-uncmtp",
+  "tensors": 36
+ },
+ "results_md": {
+  "_what": "figures RESULTS.md / README.md state as rounded; prep checks its own derivations against these",
+  "speedup_decode": 1.9, "speedup_think": 1.4, "mtp_gain_pct": 97, "mtp_gain_think_pct": 47, "window_x": 6
+ },
+ "text": {
+  "_what": "statements the copy and plates make that are not in the ledger; each must appear word for word in RESULTS.md (or README.md where marked)",
+  "fits": "The whole 27B fits on the 12 GB card, which the 3- and 4-bit Qwen3.8-27B files do not.",
+  "trunk": "The 1.75 bpw trunk is 5.4 GB",
+  "file_gb": "`Ternary-Bonsai-2.5-27B-PTQ1_0-mtp.gguf`: 6.23 GB",
+  "fork": "This is the default build, and PTQ1_0 needs it.",
+  "master": "Stock llama.cpp master `225a5345b`, for the Q2_0 file.",
+  "card_6x": "The default matches its speed with 6× the window.",
+  "plain_ceiling": "47.5 tok/s, 83% of the 57.0 tok/s bandwidth ceiling",
+  "base_read": "base: 15/20; read: 4 refusals and 1 hedge",
+  "graft": "Copying their 36 edited matrices into prism-ml's MTP file restores MTP: 93.5 tok/s against 47.5 (b06).",
+  "ttft_92k": "241 s for the 92k one",
+  "ttft_248k": "1,023 s (17 min) for 248k",
+  "full_no_mtp": "does not fit (draft's recurrent-state copies, 600 MiB)",
+  "q4_lossy": "q4_0 K/V costs ~10× the floor, so the `long` and `full` profiles are labelled lossy.",
+  "no_bf16": "Error against the original model (no BF16 reference on disk).",
+  "no_conc": "Concurrency above one user.",
+  "vram": "11.36 GB (default)",
+  "lora_moves": "The runtime LoRA moves the model 3–4× more than AtomicChat's baked edit",
+  "readme_ctkd": "Without them the MTP context keeps its own K/V at f16, which costs 0.9 GB at 224k.",
+  "q8_floor": "q8_0 K/V is free.",
+  "readme_1_9": "**89.9 tok/s (1.9×)**",
+  "readme_1_4": "**65.7 tok/s (1.4×)**"
+ }
+}
