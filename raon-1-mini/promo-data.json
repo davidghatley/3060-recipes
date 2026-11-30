@@ -1,0 +1,75 @@
+{
+ "_about": "Headline numbers for the promo, copied from RESULTS.md / README.md. Speed values are [value, ledger label, ledger case] and are checked against the -med rows of runs/ledger.jsonl (decode_tps, or prefill_tps for pp-* and needle-* cases); needles [ctx, label, case] read 'found' from the same file; codeeval against runs/codeeval-<label>.json; statements in 'text' are matched word for word in RESULTS.md (keys starting readme_ in README.md). promo/tools/prep.py refuses to mark the set measured if any differ. Derived numbers (speed-ups, gains, TTFT at 247k) are computed in prep and compared with the rounded figures RESULTS.md states.",
+ "model": {"name": "Raon-1-mini", "by": "KRAFTON", "size": "30B-A4B", "kind": "MoE", "_source": "RESULTS.md: 'KRAFTON/Raon-1-mini (30B-A4B MoE; 25 layers ... 262k window)'"},
+ "engine": {"name": "KRAFTON llama.cpp fork", "branch": "raon-1-mini", "commit": "b5547cce7"},
+ "weights": {"file": "Q4_K_M", "gb": 19.7, "draft": "DFlash2 Q8_0", "draft_gb": 0.73},
+ "card": {
+  "_what": "the GGUF card's llama-server line, verbatim (b00): --fit split, presence 1.5, --reasoning on",
+  "decode": [41.6, "m00-card-line", "code-0k-med"],
+  "prefill_8k": [492.8, "m00-card-line", "pp-8k-med"]
+ },
+ "stock": {
+  "_what": "stock flags on the same fork (b00): --fit split, f16 KV, ub 512, mmap, 262k, presence 0",
+  "decode": [44.0, "m01-stock-fit", "code-0k-med"],
+  "prefill_8k": [497.0, "m01-stock-fit", "pp-8k-med"],
+  "decode_128k": [24.7, "d01-stock-128k", "code-128k-med"]
+ },
+ "tuned": {
+  "_what": "./serve.sh default: every routed expert in RAM, 4900 MiB MoE cache, q8_0 KV, DFlash2 n 3, ub 1024, --load-mode none, 262k. Empty-context decode and 8k prefill from b08 (m08-r2, the best run), 128k from b08, the rest from qualification b11-b12",
+  "decode": [62.7, "m08-r2", "code-0k-med"],
+  "prefill_8k": [820.0, "m08-r2", "pp-8k-med"],
+  "decode_128k": [34.6, "d08-q8-dflash-128k", "code-128k-med"],
+  "decode_245k": [24.5, "q08-deep245k", "code-245k-med"],
+  "prefill_32k": [655.3, "q08-pp32k", "pp-32k-med"],
+  "prefill_131k": [353.4, "q08-needles", "needle-131k"],
+  "prefill_247k": [227.8, "q08-needles", "needle-249k"],
+  "needles": [["130.6k", "q08-needles", "needle-131k"], ["247.4k", "q08-needles", "needle-249k"]],
+  "busy": [[60.5, "m08-ctl-a", "code-0k-med"], [58.9, "m08-ctl-b", "code-0k-med"], [61.2, "m08-ctl-c", "code-0k-med"], [58.5, "m08-ctl-d", "code-0k-med"], [59.8, "m08-ctl-e", "code-0k-med"], [58.5, "q08-pp32k", "code-0k-med"]],
+  "codeeval_off": "q08-code-nothink",
+  "codeeval_low": "q08-code-think",
+  "ctx": 262144, "cache_mib": 4900, "draft_n": 3
+ },
+ "cache": {
+  "_what": "PLAN rows 2b and 3 (b02-b03): every routed expert in RAM (--cpu-moe) plus a MoE cache, f16 KV, ub 1024, load-mode none, no drafter; against stock 44.0",
+  "c3000": [41.2, "m02-cpumoe-cache3000", "code-0k-med"],
+  "c5000": [51.1, "m03-cpumoe-cache5000", "code-0k-med"],
+  "c5000_pp": [917.0, "m03-cpumoe-cache5000", "pp-8k-med"]
+ },
+ "kv": {
+  "_what": "PLAN row 4: q8_0 KV frees cache room (5900 MiB), against the two cache-5000 controls either side",
+  "q8": [54.8, "m04-q8kv-cache5900", "code-0k-med"],
+  "controls": [[51.4, "m03-ctl-a", "code-0k-med"], [50.8, "m03-ctl-b", "code-0k-med"]]
+ },
+ "draft": {
+  "_what": "DFlash2 drafter length. n 7 (the card's setting, f16, cache 3000, PLAN 5b) against the cache-5000 controls either side; n 3 (the default, m08-r2) against fresh q8_0 controls either side; at 128k n 3 against the same KV without the drafter (d04)",
+  "n7": [31.8, "m05b-dflash-n7-c3000", "code-0k-med"],
+  "n7_controls": [[50.7, "m03-ctl-e", "code-0k-med"], [51.5, "m03-ctl-f", "code-0k-med"]],
+  "n3_controls": [[54.7, "m04-ctl-c", "code-0k-med"], [55.2, "m04-ctl-d", "code-0k-med"]],
+  "nodraft_128k": [24.4, "d04-q8-128k", "code-128k-med"]
+ },
+ "results_md": {
+  "_what": "figures RESULTS.md / README.md state as rounded; prep checks its own derivations against these",
+  "speedup_decode": 1.43, "speedup_128k": 1.40, "speedup_pp": 1.65,
+  "cache_gain_pct": 16, "cache3000_pct": -6, "cache_pp_pct": 85, "kv_gain_pct": 7,
+  "n7_pct": -38, "n3_gain_pct": 14, "deep_gain_pct": 42, "ttft_247k_s": 1086,
+  "busy_lo": 58.5, "busy_hi": 61.2
+ },
+ "text": {
+  "_what": "statements the copy and plates make that are not in the ledger; each must appear word for word in RESULTS.md (or README.md where the key starts readme_)",
+  "ships": "Every routed expert in RAM, a 4900 MiB MoE cache of hot experts on the card, q8_0 KV, KRAFTON's DFlash2 drafter with 3 draft tokens",
+  "card_line": "The card's `llama-server` line loads on 12 GB",
+  "n7": "each 8-token verify batch reads the union of every token's experts from RAM",
+  "n3_deep": "where a 4-token verify batch shares one pass over the attention cache",
+  "kv_layers": "Only 7 of 25 layers keep a KV cache (576 values per token), so 262k at q8_0 is 1.1 GB.",
+  "needles": "Needles 3/3 exact at 130.6k and 247.4k.",
+  "ttft": "A prompt near the top of the window takes about 18 minutes to the first token",
+  "busy": "Five more runs of the same default on a busier host (load 7–12) read 58.5–61.2",
+  "drift": "**Not measured.** No higher-precision reference fits",
+  "unmeasured": "Tool calls, Korean quality (the model's focus), concurrency (one slot only), the refusal profile.",
+  "code_low": "**7/8** (`topo` fails an assert)",
+  "readme_gated": "**The Hugging Face repos are gated:** access is granted on request (the licence is Apache-2.0).",
+  "readme_fork": "**It needs KRAFTON's fork**",
+  "readme_ubatch": "`--spec-draft-n-ubatch 128` is required: at the main ubatch of 1024 the drafter's LM-head logits buffer is 1,081 MiB and the server fails to start.",
+  "readme_window": "| Decode at 245k context | not measured | **24.5 tok/s** |"
+ }
+}

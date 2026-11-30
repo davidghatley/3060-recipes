@@ -1,0 +1,114 @@
+{
+ "status": "measured",
+ "problems": [],
+ "model": {
+  "name": "Raon-1-mini",
+  "by": "KRAFTON",
+  "size": "30B-A4B",
+  "kind": "MoE",
+  "_source": "RESULTS.md: 'KRAFTON/Raon-1-mini (30B-A4B MoE; 25 layers ... 262k window)'"
+ },
+ "engine": {
+  "name": "KRAFTON llama.cpp fork",
+  "branch": "raon-1-mini",
+  "commit": "b5547cce7"
+ },
+ "weights": {
+  "file": "Q4_K_M",
+  "gb": 19.7,
+  "draft": "DFlash2 Q8_0",
+  "draft_gb": 0.73
+ },
+ "card": {
+  "decode": 41.6,
+  "prefill_8k": 492.8
+ },
+ "stock": {
+  "decode": 44.0,
+  "prefill_8k": 497.0,
+  "decode_128k": 24.7
+ },
+ "tuned": {
+  "decode": 62.7,
+  "prefill_8k": 820.0,
+  "decode_128k": 34.6,
+  "decode_245k": 24.5,
+  "prefill_32k": 655.3,
+  "prefill_131k": 353.4,
+  "prefill_247k": 227.8,
+  "needles": [
+   [
+    "130.6k",
+    "3/3",
+    130566
+   ],
+   [
+    "247.4k",
+    "3/3",
+    247357
+   ]
+  ],
+  "codeeval_off": [
+   8,
+   8
+  ],
+  "codeeval_low": [
+   7,
+   8
+  ],
+  "ctx": 262144,
+  "cache_mib": 4900,
+  "draft_n": 3,
+  "busy_lo": 58.5,
+  "busy_hi": 61.2,
+  "ttft_247k": 1085.8516242317821
+ },
+ "cache": {
+  "c3000": 41.2,
+  "c5000": 51.1,
+  "c5000_pp": 917.0
+ },
+ "kv": {
+  "q8": 54.8,
+  "controls": 51.099999999999994
+ },
+ "draft": {
+  "n7": 31.8,
+  "n7_controls": 51.1,
+  "n3_controls": 54.95,
+  "nodraft_128k": 24.4
+ },
+ "derived": {
+  "speedup_decode": 1.425,
+  "speedup_128k": 1.4008097165991904,
+  "speedup_pp": 1.6498993963782695,
+  "cache_gain_pct": 16.136363636363637,
+  "cache3000_pct": -6.36363636363636,
+  "cache_pp_pct": 84.50704225352112,
+  "kv_gain_pct": 7.24070450097849,
+  "n7_pct": -37.769080234833666,
+  "n3_gain_pct": 14.10373066424022,
+  "deep_gain_pct": 41.8032786885246,
+  "ttft_247k_s": 1085.8516242317821,
+  "busy_lo": 58.5,
+  "busy_hi": 61.2
+ },
+ "f": {
+  "x_dec": "1.43×",
+  "x_128k": "1.40×",
+  "x_pp": "1.65×",
+  "cache_gain": "+16%",
+  "cache3000": "−6%",
+  "cache_pp": "+85%",
+  "kv_gain": "+7%",
+  "n7": "−38%",
+  "n3_gain": "+14%",
+  "deep_gain": "+42%",
+  "ttft_247k_min": "18",
+  "ttft_247k_s": "1086",
+  "busy": "58.5–61.2",
+  "n7_ctl": "51.1",
+  "n3_ctl": "55.0",
+  "kv_ctl": "51.1"
+ }
+}
