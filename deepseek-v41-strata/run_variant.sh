@@ -26,22 +26,17 @@ EOF
 
 # Another server already on the port would answer our readiness checks and take the benchmark.
 curl -sf -m 3 http://127.0.0.1:$PORT/v1/models >/dev/null && { echo "port $PORT is already in use; not starting $LABEL"; exit 1; }
-echo "[$(date +%T)] start $LABEL: $*" | tee "$LOG"
+echo "[$(date +%T)] start $LABEL: $*"
 cd "$STRATA"
-"$STRATA/python/bin/python3.12" "$STRATA/serve/server.py" --engine strata --config "$CFG" --port $PORT >>"$LOG" 2>&1 &
-SRV=$!
-# Stop the front end and any engine process it started, so nothing outlives the gpu_run session.
-stop() { local kids; kids=$(pgrep -P $SRV || true); kill $SRV $kids 2>/dev/null; wait $SRV 2>/dev/null || true
-  [ -z "$kids" ] && return 0
-  local k alive; for _ in $(seq 30); do alive=0; for k in $kids; do kill -0 "$k" 2>/dev/null && alive=1; done
-    [ $alive = 0 ] && return 0; sleep 1; done; kill -9 $kids 2>/dev/null || true; }
-trap stop EXIT
-
+source "$REPO/scripts/lib_server.sh"
+server_start "$LOG" "$STRATA/python/bin/python3.12" "$STRATA/serve/server.py" --engine strata --config "$CFG" --port "$PORT"
+SRV=$server_top
 t0=$(date +%s)
-until curl -sf -m 5 http://127.0.0.1:$PORT/v1/models >/dev/null; do
-  kill -0 $SRV 2>/dev/null || { echo "server died during load"; tail -30 "$LOG"; exit 1; }
-  sleep 5
-done
+if ! server_wait "${STRATA_READY_WAIT:-7200}" 5 server_healthy "$PORT" /v1/models; then
+  echo "server did not become ready (see $LOG)" >&2
+  tail -30 "$LOG"
+  exit 1
+fi
 # The HTTP side can be up before the engine: a 1-token request waits for the engine to be ready.
 curl -s -m 3600 http://127.0.0.1:$PORT/v1/chat/completions -H 'Content-Type: application/json' \
   -d '{"model":"x","messages":[{"role":"user","content":"Say OK."}],"max_tokens":8,"reasoning_effort":"low"}' >"$OUT/$LABEL.warmup.json"

@@ -29,11 +29,12 @@ Own a 3060? [Report your numbers for a recipe or submit your own](CONTRIBUTING.m
 | [nemotron-labs-image](nemotron-labs-image/) | NVIDIA Nemotron-Labs-Image-30B-A3B (text-to-image MoE, non-commercial licence), AtomicChat Q4_K_M | llama.cpp master (experts in RAM + 7000 MiB MoE cache, `-bs`) + NVIDIA decoder on GPU | 1024×1024 image in 61.5 s, 68.7 tok/s (stock 108.6 s, 38.7) | — |
 | [raon-1-mini](raon-1-mini/) | KRAFTON Raon-1-mini 30B-A4B MoE, Q4_K_M, 262k ctx | KRAFTON llama.cpp fork (experts in RAM + MoE cache, q8_0 KV, DFlash2 drafter n=3) | 62.7 tok/s (stock 44.0); 34.6 @ 128k (stock 24.7); needles 3/3 at 247k | 820 tok/s at 8k (stock 497) |
 
-## Shared tooling, and where it is duplicated
+## Shared tooling
 
-- `scripts/bench.py`: streaming prefill/decode client plus a 1 s sampler (VRAM, RAM, page cache, CPU busy, reads on the disk that holds the model). Used by deepseek-v41-strata.
-- `scripts/codeeval.py`: 8 Python tasks checked against asserts at temperature 0. It is a copy of `inkling-2-mini/tools/codeeval.py` with `--url` and `--out` required, so it can be pointed at any server. The two copies should become one.
-- "Start a server through `gpu_run`, wait until it is healthy, run tests, stop it" exists four times: `flint/experiments/tools/srv.sh`, `qwen35-3d-coder/tools/with_server.sh` (and `qualify.sh`, `evalrun.sh`), `deepseek-v41-strata/run_variant.sh`, `inkling-2-mini/tools/serverrun.sh`. On 2026-11-22 the flint and qwen copies had the same bug. While queued for the GPU lock they trusted whatever answered on their port, and gave up without ending the queued launcher, which later started a server with no owner. It was fixed in both by finding the server as the script's own child and ending the launcher tree on exit. `qualify.sh` still finds its server by port, so use it only when the lock is free. `evalrun.sh` takes the lock before it starts its server, so it is not exposed. `inkling-2-mini/tools/serverrun.sh` has the same structure as the old flint copy and should get the same check. A shared helper would stop the next bug being fixed in only one place.
+- `scripts/bench.py` streams prefill and decode timings and samples VRAM, RAM, CPU and disk reads. DeepSeek uses it.
+- `scripts/codeeval.py` runs 8 Python tasks against asserts at temperature 0. Inkling's `tools/codeeval.py` delegates to it with the original port and output defaults.
+- `scripts/lib_server.sh` owns readiness and cleanup for `scripts/with_server.sh` and the Flint, 3D Coder, DeepSeek and Inkling benchmark wrappers. It checks that a process in the launcher tree owns the listening socket before accepting HTTP readiness. On exit it stops the server or terminates the queued launcher tree.
+- The 3D Coder's `qualify.sh` still identifies its server by port and needs the lock to be free. `evalrun.sh` acquires the GPU lock before starting its server.
 
 ## Site
 

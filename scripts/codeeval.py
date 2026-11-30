@@ -1,4 +1,4 @@
-"""Small capped coding eval for any running llama-server (stdlib only). Shared copy of inkling-2-mini/tools/codeeval.py.
+"""Small capped coding eval for any running llama-server (stdlib only).
     python3 -I scripts/codeeval.py --label NAME --url http://127.0.0.1:8081 --out flint/experiments/runs [--max 2048] [--effort low]
 8 Python tasks. Each answer's last ```python block is run against fixed asserts in a subprocess (python -I, 10 s timeout,
 fresh temp dir). Temperature 0, so two quants can be compared answer by answer. Writes <out>/codeeval-<label>.json.
@@ -25,8 +25,10 @@ TASKS = [
 ]
 
 ap = argparse.ArgumentParser()
-ap.add_argument("--url", required=True)
-ap.add_argument("--out", required=True, help="directory for codeeval-<label>.json")
+default_url = globals().get("DEFAULT_URL")
+default_out = globals().get("DEFAULT_OUT")
+ap.add_argument("--url", required=default_url is None, default=default_url)
+ap.add_argument("--out", required=default_out is None, default=default_out, help="directory for codeeval-<label>.json")
 ap.add_argument("--label", required=True)
 ap.add_argument("--max", type=int, default=2048)
 ap.add_argument("--effort", default="low")
