@@ -1,0 +1,101 @@
+{
+  "id": "qwen35-9b-heretic",
+  "title": "Qwen3.5-9B The Defiant Fable Heretic",
+  "summary": "DavidAU and Nightmedia’s merge runs in VRAM with its own MTP head. The published file decodes at 64.32 tok/s with thinking off.",
+  "status": "measured",
+  "updated": "2026-11-23",
+  "model": {
+    "name": "Qwen3.5-9B The Defiant Fable Heretic",
+    "hf_repo": "DavidAU/Qwen3.5-9B-The-Defiant-Fable-Uncensored-Heretic-NEO-IMATRIX-MAX-MTP-GGUF",
+    "params": "9B",
+    "architecture": "Dense Gated DeltaNet hybrid with MTP",
+    "license": "Apache-2.0"
+  },
+  "weights": {
+    "format": "GGUF",
+    "quant": "MTP-Q6_K",
+    "size_gb": 8.76,
+    "source": "https://huggingface.co/DavidAU/Qwen3.5-9B-The-Defiant-Fable-Uncensored-Heretic-NEO-IMATRIX-MAX-MTP-GGUF",
+    "file": "Qwen3.5-9B-The-Defiant-Fable-Uncnr-Heretic-NEO-MAX-MTP-Q6_K.gguf",
+    "revision": "4d47954f2"
+  },
+  "engine": {
+    "name": "llama.cpp",
+    "repo": "https://github.com/ggml-org/llama.cpp",
+    "version": "master 225a5345b"
+  },
+  "hardware": {
+    "gpu": "RTX 3060",
+    "vram_gb": 12,
+    "ram_gb": 62,
+    "cpu": "i5-12500"
+  },
+  "serve": {
+    "command": "./serve.sh",
+    "script": "serve.sh",
+    "port": 8106,
+    "api": "OpenAI-compatible /v1",
+    "key_flags": [
+      "-ctk f16 -ctv f16 -ub 512",
+      "--spec-type draft-mtp --spec-draft-n-max 2"
+    ]
+  },
+  "context_tokens": 65536,
+  "placement": "Model, MTP head and KV cache in VRAM.",
+  "results": [
+    {
+      "metric": "decode",
+      "label": "Empty context, thinking off",
+      "value": 64.32,
+      "unit": "tok/s",
+      "baseline": 39.4,
+      "headline": true,
+      "source": "qwen35-9b-heretic/RESULTS.md:42"
+    },
+    {
+      "metric": "decode",
+      "label": "60k depth, default",
+      "value": 49.93,
+      "unit": "tok/s",
+      "source": "qwen35-9b-heretic/RESULTS.md:44"
+    },
+    {
+      "metric": "decode",
+      "label": "Empty context, thinking off, fast profile",
+      "value": 78.34,
+      "unit": "tok/s",
+      "source": "qwen35-9b-heretic/RESULTS.md:42"
+    },
+    {
+      "metric": "prefill",
+      "label": "8k prompt",
+      "value": 1681,
+      "unit": "tok/s",
+      "baseline": 1787,
+      "source": "qwen35-9b-heretic/RESULTS.md:45"
+    },
+    {
+      "metric": "needles",
+      "label": "Near half and near end of window",
+      "value": "3/3",
+      "unit": "found",
+      "source": "qwen35-9b-heretic/RESULTS.md:48"
+    }
+  ],
+  "caveats": [
+    "The fast profile requires a local copy with a requantized output head. The default uses the published file."
+  ],
+  "credits": [
+    "davidau",
+    "nightmedia",
+    "qwen",
+    "llama-cpp",
+    "ggml-org",
+    "0xsero"
+  ],
+  "findings": [],
+  "contributor": {
+    "name": "David Hatley",
+    "github": "davidghatley"
+  }
+}

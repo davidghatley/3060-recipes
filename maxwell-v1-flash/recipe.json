@@ -1,0 +1,97 @@
+{
+  "id": "maxwell-v1-flash",
+  "title": "Maxwell-V1-Flash",
+  "summary": "AtomicChat’s quant runs with every routed expert in RAM and hot experts cached on the card. The default decodes at 48.0 tok/s.",
+  "status": "measured",
+  "updated": "2026-11-23",
+  "model": {
+    "name": "Maxwell-V1-Flash",
+    "hf_repo": "maxwell-model/Maxwell-V1-Flash",
+    "params": "35B-A3B",
+    "architecture": "MoE with mHC",
+    "license": "Apache-2.0"
+  },
+  "weights": {
+    "format": "GGUF",
+    "quant": "AD-Q4_K-IQ4_XS",
+    "size_gb": 20.8,
+    "source": "https://huggingface.co/AtomicChat/Maxwell-V1-Flash-GGUF",
+    "file": "Maxwell-V1-Flash-AD-Q4_K-IQ4_XS.gguf",
+    "revision": "0e2d02c0"
+  },
+  "engine": {
+    "name": "llama.cpp",
+    "repo": "https://github.com/ggml-org/llama.cpp",
+    "version": "maxwell-4f969ad24 (d3c3e242c with AtomicChat port)",
+    "patches": [
+      "maxwell-moe-port.patch from AtomicChat’s GGUF repo"
+    ]
+  },
+  "hardware": {
+    "gpu": "RTX 3060",
+    "vram_gb": 12,
+    "ram_gb": 62,
+    "cpu": "i5-12500"
+  },
+  "serve": {
+    "command": "./serve.sh",
+    "script": "serve.sh",
+    "port": 8104,
+    "api": "OpenAI-compatible /v1",
+    "key_flags": [
+      "--cpu-moe --moe-cache-mib 1900 --moe-cache-cpu-share 0.95 --load-mode none",
+      "-ctk f16 -ctv f16 -ub 1024"
+    ]
+  },
+  "context_tokens": 65536,
+  "placement": "All routed experts in RAM with a VRAM expert cache.",
+  "results": [
+    {
+      "metric": "decode",
+      "label": "Empty context, coding answer",
+      "value": 48.0,
+      "unit": "tok/s",
+      "baseline": 35.9,
+      "headline": true,
+      "source": "maxwell-v1-flash/RESULTS.md:55"
+    },
+    {
+      "metric": "decode",
+      "label": "32k depth",
+      "value": 33.6,
+      "unit": "tok/s",
+      "baseline": 27.4,
+      "source": "maxwell-v1-flash/RESULTS.md:56"
+    },
+    {
+      "metric": "prefill",
+      "label": "8k prompt",
+      "value": 786.5,
+      "unit": "tok/s",
+      "baseline": 363.9,
+      "source": "maxwell-v1-flash/RESULTS.md:57"
+    },
+    {
+      "metric": "needles",
+      "label": "31.7k prompt",
+      "value": "3/3",
+      "unit": "found",
+      "source": "maxwell-v1-flash/RESULTS.md:60"
+    }
+  ],
+  "caveats": [
+    "Near-window needle answers contained extra text or loops. The published model-card launch line exceeds available VRAM."
+  ],
+  "credits": [
+    "maxwell-model",
+    "atomicchat",
+    "llama-cpp",
+    "ggml-org",
+    "0xsero"
+  ],
+  "findings": [],
+  "contributor": {
+    "name": "David Hatley",
+    "github": "davidghatley"
+  }
+}

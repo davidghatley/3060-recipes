@@ -1,0 +1,105 @@
+{
+  "id": "inkling-2-mini-uncensored",
+  "title": "Inkling-2-Mini Uncensored",
+  "summary": "AtomicChat’s baked edit uses the Inkling loop-core placement and decodes at 29.6 tok/s. The merged Unbound LoRA is an alternative.",
+  "status": "measured",
+  "updated": "2026-11-23",
+  "model": {
+    "name": "Inkling-2-Mini Uncensored",
+    "hf_repo": "thinkingmachines/Inkling-2-Mini",
+    "params": "26.4B",
+    "architecture": "Looped MoE"
+  },
+  "weights": {
+    "format": "GGUF",
+    "quant": "AD-Q4_K",
+    "size_gb": 16.5,
+    "source": "https://huggingface.co/AtomicChat/Inkling-2-Mini-Uncensored-GGUF",
+    "file": "Inkling-2-Mini-Uncensored-AD-Q4_K.gguf",
+    "revision": "40886ab6"
+  },
+  "engine": {
+    "name": "llama.cpp",
+    "repo": "https://github.com/ggml-org/llama.cpp",
+    "version": "r2inkfix-19c41d2ff (master 225a5345b with two F16-mask patches)",
+    "patches": [
+      "Two F16-mask patches in inkling-2-mini/patches/"
+    ]
+  },
+  "hardware": {
+    "gpu": "RTX 3060",
+    "vram_gb": 12,
+    "ram_gb": 62,
+    "cpu": "i5-12500"
+  },
+  "serve": {
+    "command": "./serve.sh",
+    "script": "serve.sh",
+    "port": 8102,
+    "api": "OpenAI-compatible /v1",
+    "key_flags": [
+      "VARIANT=atomicchat",
+      "-ub 96",
+      "-ctk q8_0 -ctv q8_0"
+    ]
+  },
+  "context_tokens": 65536,
+  "placement": "Loop-core experts on the GPU, remaining routed experts in RAM.",
+  "results": [
+    {
+      "metric": "decode",
+      "label": "Empty context, AtomicChat",
+      "value": 29.6,
+      "unit": "tok/s",
+      "baseline": 17.2,
+      "headline": true,
+      "source": "inkling-2-mini-uncensored/RESULTS.md:47"
+    },
+    {
+      "metric": "decode",
+      "label": "32k depth, ubatch 64",
+      "value": 24.1,
+      "unit": "tok/s",
+      "source": "inkling-2-mini-uncensored/RESULTS.md:74"
+    },
+    {
+      "metric": "prefill",
+      "label": "8k prompt, AtomicChat",
+      "value": 137,
+      "unit": "tok/s",
+      "baseline": 51.8,
+      "source": "inkling-2-mini-uncensored/RESULTS.md:49"
+    },
+    {
+      "metric": "needles",
+      "label": "32k and 62k prompts",
+      "value": "3/3",
+      "unit": "found",
+      "source": "inkling-2-mini-uncensored/RESULTS.md:51"
+    },
+    {
+      "metric": "quality",
+      "label": "Mean wiki KLD vs the Q8_0 reference",
+      "value": 0.0142,
+      "unit": "KLD",
+      "source": "inkling-2-mini-uncensored/RESULTS.md:115"
+    }
+  ],
+  "caveats": [
+    "The default needs the patched engine. Raising the ubatch caused CUDA out-of-memory errors."
+  ],
+  "credits": [
+    "thinking-machines",
+    "atomicchat",
+    "nokeepai",
+    "incoai",
+    "llama-cpp",
+    "ggml-org",
+    "0xsero"
+  ],
+  "findings": [],
+  "contributor": {
+    "name": "David Hatley",
+    "github": "davidghatley"
+  }
+}

@@ -1,0 +1,108 @@
+{
+  "id": "sensenova-loop-9b",
+  "title": "SenseNova-Loop-9B",
+  "summary": "The official Q5_K_M file uses its MTP head and a q8_0 KV cache for a 128k window. The long profile reaches 256k with q4_0 KV.",
+  "status": "measured",
+  "updated": "2026-11-23",
+  "model": {
+    "name": "SenseNova-Loop-9B",
+    "hf_repo": "sensenova/SenseNova-Loop-9B",
+    "params": "9B",
+    "architecture": "Looped dense Gated DeltaNet hybrid with mHC",
+    "license": "Apache-2.0"
+  },
+  "weights": {
+    "format": "GGUF",
+    "quant": "Q5_K_M",
+    "size_gb": 6.66,
+    "source": "https://huggingface.co/sensenova/SenseNova-Loop-9B-GGUF",
+    "file": "SenseNova-Loop-9B-Q5_K_M.gguf",
+    "revision": "b489b15c"
+  },
+  "engine": {
+    "name": "llama.cpp",
+    "repo": "https://github.com/ggml-org/llama.cpp",
+    "version": "29b52d398 + PR #32588 at 0ba8e4adf"
+  },
+  "hardware": {
+    "gpu": "RTX 3060",
+    "vram_gb": 12,
+    "ram_gb": 62,
+    "cpu": "i5-12500"
+  },
+  "serve": {
+    "command": "./serve.sh",
+    "script": "serve.sh",
+    "port": 8103,
+    "api": "OpenAI-compatible /v1",
+    "key_flags": [
+      "-ctk q8_0 -ctv q8_0 -ub 512",
+      "--spec-type draft-mtp --spec-draft-n-max 2"
+    ]
+  },
+  "context_tokens": 131072,
+  "placement": "All model layers and KV cache in VRAM.",
+  "results": [
+    {
+      "metric": "decode",
+      "label": "Empty context, thinking off",
+      "value": 31.69,
+      "unit": "tok/s",
+      "baseline": 24.38,
+      "headline": true,
+      "source": "sensenova-loop-9b/RESULTS.md:52"
+    },
+    {
+      "metric": "decode",
+      "label": "Empty context, thinking on",
+      "value": 33.53,
+      "unit": "tok/s",
+      "source": "sensenova-loop-9b/RESULTS.md:53"
+    },
+    {
+      "metric": "decode",
+      "label": "120.7k depth",
+      "value": 15.77,
+      "unit": "tok/s",
+      "source": "sensenova-loop-9b/RESULTS.md:55"
+    },
+    {
+      "metric": "decode",
+      "label": "242k depth, long profile",
+      "value": 10.21,
+      "unit": "tok/s",
+      "source": "sensenova-loop-9b/RESULTS.md:56"
+    },
+    {
+      "metric": "prefill",
+      "label": "8k prompt",
+      "value": 829.2,
+      "unit": "tok/s",
+      "baseline": 857.1,
+      "source": "sensenova-loop-9b/RESULTS.md:57"
+    },
+    {
+      "metric": "needles",
+      "label": "Near half and near end of window",
+      "value": "3/3",
+      "unit": "found",
+      "source": "sensenova-loop-9b/RESULTS.md:61"
+    }
+  ],
+  "caveats": [
+    "The architecture requires the pinned PR build. The abliterated file lacks the MTP head."
+  ],
+  "credits": [
+    "sensenova",
+    "satellitedown",
+    "sensenova-pr",
+    "llama-cpp",
+    "ggml-org",
+    "0xsero"
+  ],
+  "findings": [],
+  "contributor": {
+    "name": "David Hatley",
+    "github": "davidghatley"
+  }
+}

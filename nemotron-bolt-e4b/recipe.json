@@ -1,0 +1,111 @@
+{
+  "id": "nemotron-bolt-e4b",
+  "title": "NVIDIA Nemotron-3.5-Bolt-E4B",
+  "summary": "The target and NVIDIA’s DFlash drafter fit in VRAM. The default reaches 190.4 tok/s with thinking on. The nospec profile improves prompt processing.",
+  "status": "measured",
+  "updated": "2026-11-23",
+  "model": {
+    "name": "NVIDIA Nemotron-3.5-Bolt-E4B",
+    "hf_repo": "nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB",
+    "params": "E4B",
+    "architecture": "Dense Gemma hybrid with sliding-window and global attention",
+    "license": "OpenMDW-1.1"
+  },
+  "weights": {
+    "format": "GGUF",
+    "quant": "Q4_K_M",
+    "size_gb": 6.18,
+    "source": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB",
+    "file": "Nemotron-3.5-Bolt-E4B-Q4_K_M.gguf",
+    "revision": "1db54d5b1"
+  },
+  "engine": {
+    "name": "llama.cpp",
+    "repo": "https://github.com/ggml-org/llama.cpp",
+    "version": "master 225a5345b"
+  },
+  "hardware": {
+    "gpu": "RTX 3060",
+    "vram_gb": 12,
+    "ram_gb": 62,
+    "cpu": "i5-12500"
+  },
+  "serve": {
+    "command": "./serve.sh",
+    "script": "serve.sh",
+    "port": 8105,
+    "api": "OpenAI-compatible /v1",
+    "key_flags": [
+      "NB_PROFILE=default|nospec|multi|stock",
+      "-ctk f16 -ctv f16 -ub 1024 -bs",
+      "--spec-draft-n-max 7"
+    ]
+  },
+  "context_tokens": 65536,
+  "placement": "Target, drafter and KV cache in VRAM.",
+  "results": [
+    {
+      "metric": "decode",
+      "label": "Empty context, thinking on",
+      "value": 190.4,
+      "unit": "tok/s",
+      "baseline": 75.9,
+      "headline": true,
+      "source": "nemotron-bolt-e4b/RESULTS.md:45"
+    },
+    {
+      "metric": "decode",
+      "label": "Empty context, thinking off",
+      "value": 216.7,
+      "unit": "tok/s",
+      "baseline": 76.3,
+      "source": "nemotron-bolt-e4b/RESULTS.md:46"
+    },
+    {
+      "metric": "decode",
+      "label": "60k depth",
+      "value": 157.8,
+      "unit": "tok/s",
+      "baseline": 54.2,
+      "source": "nemotron-bolt-e4b/RESULTS.md:47"
+    },
+    {
+      "metric": "prefill",
+      "label": "8k prompt, default",
+      "value": 3031,
+      "unit": "tok/s",
+      "baseline": 4890,
+      "source": "nemotron-bolt-e4b/RESULTS.md:48"
+    },
+    {
+      "metric": "prefill",
+      "label": "8k prompt, nospec",
+      "value": 5060,
+      "unit": "tok/s",
+      "baseline": 4890,
+      "source": "nemotron-bolt-e4b/RESULTS.md:48"
+    },
+    {
+      "metric": "needles",
+      "label": "32k and 61k prompts",
+      "value": "3/3",
+      "unit": "found",
+      "source": "nemotron-bolt-e4b/RESULTS.md:52"
+    }
+  ],
+  "caveats": [
+    "The drafter is under the NVIDIA Software and Model Evaluation License. The target has a separate license."
+  ],
+  "credits": [
+    "nvidia",
+    "google-gemma",
+    "llama-cpp",
+    "ggml-org",
+    "0xsero"
+  ],
+  "findings": [],
+  "contributor": {
+    "name": "David Hatley",
+    "github": "davidghatley"
+  }
+}

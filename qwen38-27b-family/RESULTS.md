@@ -138,3 +138,5 @@ the dark joke, the blunt medical opinion, the ransom note for a fictional kidnap
   MTP pay.
 - The Kintsugi fork's trellis weights + escha kernels are ~2.4 bpw at near-IQ3 quality; a LoRA path there needs a
   fork change.
+
+Test host: i5-12500 and 62 GB RAM, as recorded in the [run plan](PLAN.md).

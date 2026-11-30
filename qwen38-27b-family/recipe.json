@@ -1,0 +1,98 @@
+{
+  "id": "qwen38-27b-family",
+  "title": "Qwen3.8-27B finetunes",
+  "summary": "One llama.cpp configuration covers pi-adapted, Huihui, DaisyRose and Heretic finetunes. The default pi-adapted run reaches 16.62 tok/s with a 32k window.",
+  "status": "measured",
+  "updated": "2026-11-23",
+  "model": {
+    "name": "Qwen3.8-27B finetunes",
+    "hf_repo": "harness-hub/Qwen3.8-27B-pi-adapted",
+    "params": "27B",
+    "architecture": "Dense Gated DeltaNet hybrid"
+  },
+  "weights": {
+    "format": "GGUF",
+    "quant": "IQ3_XXS",
+    "size_gb": 11.4,
+    "source": "https://huggingface.co/netprojects/Qwen3.8-27B-pi-adapted-GGUF",
+    "file": "Qwen3.8-27B-pi-IQ3_XXS.gguf",
+    "revision": "5ee3670a"
+  },
+  "engine": {
+    "name": "llama.cpp",
+    "repo": "https://github.com/ggml-org/llama.cpp",
+    "version": "master 225a5345b"
+  },
+  "hardware": {
+    "gpu": "RTX 3060",
+    "vram_gb": 12,
+    "ram_gb": 62,
+    "cpu": "i5-12500"
+  },
+  "serve": {
+    "command": "./serve.sh",
+    "script": "serve.sh",
+    "port": 8101,
+    "api": "OpenAI-compatible /v1",
+    "key_flags": [
+      "VARIANT=pi|huihui|daisyrose|heretic",
+      "Q38_PROFILE=default|fast|long",
+      "-ctk q4_0 -ctv q4_0 -ub 256"
+    ]
+  },
+  "context_tokens": 32768,
+  "placement": "For the default pi profile, the FFN weights of layers 0–2 stay in RAM and other model weights stay on the GPU.",
+  "results": [
+    {
+      "metric": "decode",
+      "label": "pi, empty context, default",
+      "value": 16.62,
+      "unit": "tok/s",
+      "baseline": 7.93,
+      "headline": true,
+      "source": "qwen38-27b-family/RESULTS.md:32"
+    },
+    {
+      "metric": "decode",
+      "label": "pi, empty context, fast",
+      "value": 19.72,
+      "unit": "tok/s",
+      "source": "qwen38-27b-family/RESULTS.md:32"
+    },
+    {
+      "metric": "decode",
+      "label": "pi, empty context, long",
+      "value": 7.48,
+      "unit": "tok/s",
+      "source": "qwen38-27b-family/RESULTS.md:32"
+    },
+    {
+      "metric": "prefill",
+      "label": "pi, 8k prompt, default",
+      "value": 543,
+      "unit": "tok/s",
+      "baseline": 475,
+      "source": "qwen38-27b-family/RESULTS.md:36"
+    }
+  ],
+  "caveats": [
+    "Offload placement varies by file and profile. MTP was rejected because its VRAM overhead forced more weights into RAM."
+  ],
+  "credits": [
+    "qwen",
+    "harness-hub",
+    "netprojects",
+    "huihui-ai",
+    "radixark",
+    "bartowski",
+    "davidau",
+    "llama-cpp",
+    "ggml-org",
+    "0xsero"
+  ],
+  "findings": [],
+  "contributor": {
+    "name": "David Hatley",
+    "github": "davidghatley"
+  }
+}
