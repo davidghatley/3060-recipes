@@ -1,0 +1,127 @@
+{
+ "status": "measured",
+ "problems": [],
+ "notes": [
+  "stock 3.0: 5 samples in the ledger, RESULTS.md says \"2 samples each\"",
+  "x_draft 1.826 (41.93 / 22.96: default vs long profile, both d0 q4_0) is not stated in RESULTS.md"
+ ],
+ "model": {
+  "name": "Qwen3.8-27B NariQ",
+  "short": "Qwen3.8-27B NariQ",
+  "size": "27B",
+  "kind": "dense",
+  "base": "Qwen3.8-27B",
+  "layers": 65,
+  "_source": "README.md: 'Every profile keeps all 65 layers on the GPU.'"
+ },
+ "engine": {
+  "name": "nari-labs llama.cpp fork",
+  "branch": "nariq/b12431",
+  "commit": "2644f7de4"
+ },
+ "weights": {
+  "file": "2.5bpw",
+  "gb": 8.44,
+  "bpw": 2.5,
+  "file_30_gb": 10.12,
+  "draft": "Qwen3.5-0.8B Q4_K_M",
+  "draft_gb": 0.54,
+  "by": "nari-labs"
+ },
+ "stock": {
+  "decode_30": [
+   1.71,
+   5
+  ],
+  "decode_25": [
+   2.77,
+   2
+  ],
+  "prefill_3k_30": 291.2,
+  "prefill_3k_25": 330.3,
+  "card_fail_mib": 8192
+ },
+ "tuned": {
+  "decode": 41.93,
+  "decode_think": 25.65,
+  "decode_60k": 25.05,
+  "prefill_8k": 359.5,
+  "prefill_32k": 329.8,
+  "prefill_60k": 298.6,
+  "needles": [
+   [
+    "32.8k",
+    "3/3"
+   ],
+   [
+    "61.8k",
+    "3/3"
+   ]
+  ],
+  "codeeval": [
+   8,
+   8
+  ],
+  "ttft_61k": 207.8,
+  "ctx": 65536,
+  "vram_mib": 11557,
+  "draft_n": 8
+ },
+ "edit": {
+  "both": 138.15,
+  "ngram": 140.51
+ },
+ "long": {
+  "decode": 22.96,
+  "decode_think": 23.79,
+  "decode_105k": 11.61,
+  "prefill_105k": 272.7,
+  "needles": [
+   [
+    "57.4k",
+    "3/3"
+   ],
+   [
+    "108.1k",
+    "3/3"
+   ]
+  ],
+  "ttft_108k": 400.4,
+  "ctx": 114688
+ },
+ "v30": {
+  "decode": 21.9,
+  "decode_think": 22.73,
+  "decode_37k": 16.38,
+  "needles": [
+   [
+    "20.4k",
+    "3/3"
+   ],
+   [
+    "38.2k",
+    "3/3"
+   ]
+  ],
+  "codeeval": [
+   7,
+   8
+  ],
+  "ctx": 40960
+ },
+ "kld": {
+  "f25_wiki": 0.165,
+  "f25_code": 0.316,
+  "q4_wiki": 0.002,
+  "q4_code": 0.005
+ },
+ "derived": {
+  "x_stock_25": 15.137184115523466,
+  "x_stock_30": 12.807017543859649,
+  "x_draft": 1.826219512195122,
+  "x_draft_think_pct": 7.81841109709962,
+  "ppl_wiki_pct": 7.570499999999991,
+  "ppl_code_pct": 16.172999999999995,
+  "x_edit": 3.2947770093012165
+ }
+}

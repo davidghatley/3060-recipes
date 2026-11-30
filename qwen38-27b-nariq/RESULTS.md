@@ -154,4 +154,4 @@ original model. It measures how far the 2.5 bpw file and each K/V type move away
 - Concurrency (every profile is `-np 1`).
 - The 2.0 bpw file (not downloaded; the card calls it weaker).
 - Answers longer than 8k tokens, and agent sessions of the card's kind (Claude Code at 262k): the window here is 112k at most.
-- Full stock decode sets: the two `run.sh` runs were stopped after 2 samples each at 1.7–2.8 tok/s (b16b).
+- Full stock decode sets: the two `run.sh` runs were stopped early (b16b): 5 samples on 3.0 bpw (1.71–1.74 tok/s), 2 on 2.5 bpw (2.76–2.77).
