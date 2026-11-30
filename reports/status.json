@@ -1,203 +1,153 @@
 {
- "spine": "3060-recipes · trending batch 1 · update 4",
- "headline": "Since the last image: two recipes committed with social packages, SenseNova MTP confirmed, Maxwell tuning",
- "subhead": "27B family and Inkling uncensored are qualified, committed, and their videos and stills are on your phone and in the launch kit. SenseNova runs +30-38% with MTP (31.7 tok/s); its quality gates are running. Maxwell is at 36.3 tok/s (stock 31.5).",
- "manifest": "notes/trending-batch-1-weights.tsv",
- "download_log": "download-batch1.log",
- "sizes_gb": {
-  "Qwen3.8-27B-pi-IQ3_XXS.gguf": 11.43,
-  "mmproj-Qwen3.8-27B-pi-F16.gguf": 0.93,
-  "adapter_model.safetensors": 0.64,
-  "adapter_config.json": 0.001,
-  "chat_template.jinja": 0.001,
-  "Inkling-2-Mini-Unbound-v2-LoRA-r64.gguf": 0.14,
-  "Inkling-2-Mini-Uncensored-LoRA.gguf": 0.04,
-  "Inkling-2-Mini-Uncensored-AD-Q4_K.gguf": 16.53,
-  "mmproj-Inkling-2-Mini-Uncensored-F16.gguf": 0.64,
-  "SenseNova-Loop-9B-Q5_K_M.gguf": 6.67,
-  "SenseNova-Loop-9B-abliterated-upstream-Q6_K.gguf": 7.38,
-  "Qwen3.8-27B-TurboFCFusion-735-882-Here-Uncen-NEO-CODER-MAX-MTP-IQ2_M.gguf": 12.12,
-  "RadixArk_DaisyRose-27B-IQ3_XXS.gguf": 12.17,
-  "Huihui-Qwen3.8-27B-abliterated-GSQ-RCO-IQ3_XXS-mtp.gguf": 10.44,
-  "maxwell-moe-port.patch": 0.001,
-  "Maxwell-V1-Flash-AD-Q4_K-IQ4_XS.gguf": 20.79,
-  "Maxwell-V1-Flash-Uncensored-LoRA.gguf": 0.11,
-  "Nemotron-3.5-Bolt-E4B-Q4_K_M.gguf": 6.18,
-  "Qwen3.5-9B-The-Defiant-Fable-Uncnr-Heretic-NEO-MAX-MTP-Q6_K.gguf": 8.76
- },
+ "spine": "3060-recipes · trending batch 2 · update 1",
+ "headline": "Batch 2 done: four new recipes and an Inkling drafter upgrade, all measured and committed",
+ "subhead": "Ternary Bonsai 27B 89.9 tok/s all in VRAM (stock 47.6). Raon-1-mini 62.7 (stock 44.0), needles 3/3 at 247k. NariQ 41.9 (fork launcher 2.8). Nemotron-Labs-Image: a 1024x1024 image in 61.5 s (stock 108.6). Inkling + DFlash2: code 33.0 to 40.8. Promo packages started.",
+ "manifest": "notes/batch2/downloads.tsv",
+ "download_log": "/mnt/scratch/batch2-downloads.log",
+ "sizes_gb": {},
  "tiles": [
   {
-   "name": "qwen38-27b-family",
-   "state": "done + promo",
+   "name": "nemotron-labs-image",
+   "state": "done, promo running",
    "stage": "promo",
-   "progress": 100,
-   "note": "pi 16.6 tok/s at 32k (stock 7.9), 19.7 at 16k; huihui 20.8, DaisyRose 14.4, Heretic 11.6. Needles 3/3 all four. Promo sent 06:55."
+   "progress": 90,
+   "note": "Text-to-image MoE. 61.5 s per 1024x1024 image, 68.7 tok/s (stock 38.7 / 108.6 s, 1.77x). MoE cache +70%, -bs +13%. GPU decoder 0.23 s. 8/8 valid. NVIDIA non-commercial licence."
   },
   {
-   "name": "inkling-2-mini-uncensored",
-   "state": "done + promo",
+   "name": "ternary-bonsai-27b",
+   "state": "done, promo running",
    "stage": "promo",
-   "progress": 100,
-   "note": "AtomicChat AD-Q4_K: 29.6 tok/s, 20/20 answered (base 8), KLD 0.014, needles 3/3 at 62k. Promo sent 07:13."
+   "progress": 90,
+   "note": "27B ternary 1.76 bpw all in VRAM. 89.9 tok/s MTP n=3 (stock 47.6); 55.7 at 90k; 262k full profile. Uncensored MTP graft 93.5, probe 20/20."
   },
   {
-   "name": "sensenova-loop-9b",
-   "state": "gates running",
-   "stage": "qualify",
-   "progress": 70,
-   "note": "MTP n=2 at 128k q8_0: 31.7 tok/s off / 33.5 thinking on (controls 24.3), prefill -3%. Nothing above 256k fits; 256k q4_0 loads without MTP."
+   "name": "qwen38-27b-nariq",
+   "state": "done",
+   "stage": "write-up",
+   "progress": 80,
+   "note": "2.5 bpw, 64k: 41.9 tok/s with ngram-mod + 0.8B draft, 25.1 at 60k; long 112k. Fork's run.sh 1.7-2.8. KLD 2.5 vs 3.0: 0.165. codeeval 8/8."
   },
   {
-   "name": "maxwell-v1-flash",
-   "state": "hill-climb",
-   "stage": "climb",
-   "progress": 35,
-   "note": "Card line does not load. Stock 31.5 tok/s, prefill 333; ncmoe 33 + q8_0 KV: 36.3, prefill 396 (62% of ceiling). Lever batch and expert sweep running."
+   "name": "raon-1-mini",
+   "state": "done",
+   "stage": "write-up",
+   "progress": 80,
+   "note": "30B-A4B, 262k. 62.7 tok/s with DFlash2 n=3 (stock 44.0); 34.6 at 128k (stock 24.7); needles 3/3 at 247k, 18 min to first token there. codeeval 8/8."
   },
   {
-   "name": "nemotron-bolt-e4b",
-   "state": "weights ready",
-   "stage": "weights",
-   "progress": 8,
-   "note": "Trending #28. 8B, all in VRAM, stock llama.cpp."
-  },
-  {
-   "name": "qwen35-9b-heretic",
-   "state": "weights ready",
-   "stage": "weights",
-   "progress": 8,
-   "note": "Trending #30. Uncensored 9B with an MTP head, all in VRAM."
+   "name": "inkling-2-mini",
+   "state": "upgrade done",
+   "stage": "write-up",
+   "progress": 80,
+   "note": "Opt-in INK_SPEC=dflash2 on master f6d944f6d: code 33.0 to 40.8, prose +6%, codeeval median +44%. Newer master alone +14%."
   }
  ],
  "streams": [
   {
    "name": "Downloads",
    "state": "done",
-   "note": "All 19 pinned files verified by sha256, finished 01:04."
+   "note": "13 pinned files, sha256 verified, 11-28 22:16."
   },
   {
    "name": "Move aside",
    "state": "done",
-   "note": "117 GB moved, nothing deleted: 56 G to archive, 61 G (Inkling NVFP4 and Unsloth quants) to scratch. Symlinks at the old paths."
+   "note": "Inkling Q8_0, 3D-coder spares to scratch; three 27B-family variants to the 2 TB drive. Symlinks at old paths, nothing deleted."
   },
   {
-   "name": "Duplicate check",
+   "name": "Commits",
    "state": "done",
-   "note": "Both 103 GB DeepSeek copies had the same sha256. David approved; scratch copy deleted, archive copy kept."
+   "note": "4d30ceb, 1f90dce, e6fe71e, 98eb25f, 8f7372c, c3586ea, 0ef5d76 on trending-batch-2. Not pushed."
   },
   {
-   "name": "Engine builds",
-   "state": "done",
-   "note": "pr32588-0ba8e4adf (SenseNova) and maxwell-4f969ad24 (d3c3e242c + AtomicChat port) built."
-  },
-  {
-   "name": "Recipe agents",
+   "name": "Promo",
    "state": "running",
-   "note": "SenseNova and Maxwell share the GPU lock. Agents get cut off while batches run; batches keep going and fresh agents pick up from PLAN STATUS."
+   "note": "Nemotron-Labs-Image and Ternary Bonsai packages rendering; NariQ and Raon next."
   },
   {
-   "name": "Thread mining",
-   "state": "done",
-   "note": "Two reports in: 8 recurring tasks in this repo's threads, 13 across the other projects."
-  },
-  {
-   "name": "Skills",
-   "state": "done",
-   "note": "14 written: 9 shareable (staged in ~/Projects/skills-shareable), 5 local-. Index at ~/.claude/skills/INDEX.md."
-  },
-  {
-   "name": "2 TB drive",
-   "state": "verified",
-   "note": "All 117,346 files match the archive copy. Reformat commands handed over; waiting on you."
-  },
-  {
-   "name": "Social packages",
-   "state": "2 done",
-   "note": "27B family and Inkling uncensored: 4 stills, 4 videos each, threads with verified handles. On the phone and in the launch kit artifact."
+   "name": "Rule slips",
+   "state": "noted",
+   "note": "Two agents deleted their own temp files (a __pycache__, a batch script) instead of moving them aside."
   }
  ],
  "engines": [
   {
-   "name": "master-225a5345b",
+   "name": "prism-b12232-f70247610",
    "state": "ready",
-   "for": "27B family, Nemotron, 9B Heretic"
+   "for": "Ternary Bonsai PTQ1_0"
   },
   {
-   "name": "r2inkfix-19c41d2ff",
+   "name": "nari-2644f7de4",
    "state": "ready",
-   "for": "Inkling uncensored"
+   "for": "NariQ"
   },
   {
-   "name": "pr32588-0ba8e4adf",
-   "state": "built 21:54",
-   "for": "SenseNova-Loop-9B"
+   "name": "master-b671865c7",
+   "state": "ready",
+   "for": "Nemotron-Labs-Image"
   },
   {
-   "name": "maxwell-4f969ad24",
-   "state": "built",
-   "for": "Maxwell-V1-Flash"
+   "name": "krafton-raon-b5547cce7",
+   "state": "ready",
+   "for": "Raon-1-mini"
+  },
+  {
+   "name": "master f6d944f6d (dflash2)",
+   "state": "ready",
+   "for": "Inkling drafter opt-in"
   }
  ],
- "storage_note": "All weights are in, so the 17 GB left on the fast drive is enough. Scratch has about 90 GB free after the duplicate was deleted.",
  "decisions": [
   {
-   "q": "SenseNova default",
-   "finding": "MTP n=2 +30-38% median, one slow outlier, 3/8 greedy match",
-   "decision": "Ship MTP at 128k q8_0 with the outliers published"
+   "q": "NariQ default",
+   "finding": "2.5 bpw faster, bigger window; 3.0 closer to source",
+   "decision": "2.5 bpw (my call, open to change)"
   },
   {
-   "q": "SenseNova ubatch",
-   "finding": "1024: +3.5% prefill for 0.38 GB",
-   "decision": "Keep 512; leaves room for image input"
+   "q": "Nemotron images",
+   "finding": "41 MB of PNGs",
+   "decision": "8 qualification images committed (9.7 MB)"
   },
   {
-   "q": "Maxwell KLD",
-   "finding": "Q8_0 38 GB, BF16 72 GB; 17 GB free",
-   "decision": "Not measured; said so in the recipe"
+   "q": "Raon sampling",
+   "finding": "presence 1.5 costs 8%",
+   "decision": "Default 0, RA_PRESENCE=1.5 documented"
   },
   {
-   "q": "Refusal probe",
-   "finding": "Missed curly apostrophes",
-   "decision": "Fixed in scripts/; counts still hand-read"
+   "q": "Inkling drafter",
+   "finding": "+24% code, 440 MiB left on card",
+   "decision": "Opt-in, not default"
   },
   {
-   "q": "Old agents",
-   "finding": "Kept waking after handing back",
-   "decision": "Stopped; their GPU batches kept running"
+   "q": "Quant drift refs",
+   "finding": "19 GB free on /mnt/models",
+   "decision": "Not measured; stated in each recipe"
   }
  ],
  "next": [
   {
    "gate": true,
    "title": "Waiting on David",
-   "text": "2 TB reformat (commands in chat). SenseNova Q8_0 reference, 9.8 GB: yes or no. Merge + push before posting."
+   "text": "Push (main 836f5f9 + batch 2, redeploys the site). Nemotron-Labs-Image licence vs showing images. Commit your AGENTS.md change so the Layout lines can go in."
   },
   {
-   "title": "SenseNova",
-   "text": "Read the gate batches, write README and RESULTS, commit, then its social package."
+   "title": "Promo",
+   "text": "Nemotron-Labs-Image and Bonsai now; NariQ and Raon after. Each lands in the launch kit and on your phone."
   },
   {
-   "title": "Maxwell",
-   "text": "Finish the climb, test the uncensored LoRA cost, gates, write-up."
-  },
-  {
-   "title": "Next recipes",
-   "text": "Nemotron Bolt E4B and the 9B Heretic once a slot frees."
-  },
-  {
-   "title": "Launch kit",
-   "text": "Each new package lands in the same artifact."
+   "title": "Inkling engine",
+   "text": "Move the default build to master f6d944f6d (+14%, no patches): needs a qualification run."
   },
   {
    "title": "Next batch",
-   "text": "notes/trending-2026-11-23.md: Surogate 35B-A3B, the NVIDIA 27B draft model, Olala."
+   "text": "notes/trending-2026-11-28.md: GigaChat4 (non-commercial), Hy-MT3, Cold Fusion 27B."
   }
  ],
  "footer": {
-  "branch": "trending-batch-1 · 9b39fe8",
-  "snapshot": "HF trendingScore, max 64B, 2026-11-22",
+  "branch": "trending-batch-2 · 0ef5d76",
+  "snapshot": "HF trendingScore, max 64B, 2026-11-28",
   "gpu": "RTX 3060 12 GB · 62 GB RAM",
-  "manifest": "notes/trending-batch-1-weights.tsv",
+  "manifest": "notes/batch2/downloads.tsv",
   "generator": "scripts/status_report.py"
- }
+ },
+ "storage_note": "/mnt/models 19 GB free, /mnt/scratch 15 GB. KLD logits in /mnt/scratch/tmp-* (about 7.6 GB) can be moved aside if needed."
 }
