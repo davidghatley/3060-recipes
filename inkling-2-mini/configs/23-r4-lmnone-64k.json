@@ -1,0 +1,13 @@
+{
+ "id": "23-r4-lmnone-64k",
+ "from": "22-r4-ub1024-64k",
+ "change": "--load-mode none (the server log's hint: tensor overrides to CPU are used with mmap enabled)",
+ "build": "master-f6d944f6d",
+ "env": {
+  "INK_BIN": "/mnt/scratch/llama.cpp/master-f6d944f6d/bin",
+  "INK_LOAD_MODE": "none",
+  "INK_UBATCH": "1024"
+ },
+ "extra_args": "",
+ "result": "r4-lmnone-ub1024-rep2-64k: pp 8k 651.6, decode 32.7 (32.6-32.8) vs r4-ub1024-ctl-7-64k 568.9 / 32.9 and r4-ub1024-ctl-8-64k-r2 567.6 / 32.9; startup 4.4-5.0 s vs ~1.4 s (PLAN #64). Opt-in (INK_LOAD_MODE=none), not the default"
+}

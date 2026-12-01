@@ -1,9 +1,9 @@
 {
   "id": "inkling-2-mini",
   "title": "Inkling-2-Mini 26.4B looped MoE at 64k on llama.cpp",
-  "summary": "A 17.6 GB looped MoE on a 12 GB card: the experts of the loop core (layers 6-17, read three times per token) on the GPU, the rest in RAM. 29.0 tok/s decode against 17.5 stock, 145 tok/s prefill at 8k.",
+  "summary": "A 17.6 GB looped MoE on a 12 GB card: the experts of the loop core (layers 6-17, read three times per token) on the GPU, the rest in RAM, on stock llama.cpp master at ub 1024. 32.9 tok/s decode and 568 tok/s prefill at 8k (17.5 and 39 with every expert in RAM).",
   "status": "measured",
-  "updated": "2026-11-29",
+  "updated": "2026-11-30",
   "use_cases": [
     "coding",
     "reasoning",
@@ -28,9 +28,9 @@
   "engine": {
     "name": "llama.cpp",
     "repo": "https://github.com/ggml-org/llama.cpp",
-    "version": "master 225a5345b (build 12627)",
+    "version": "master f6d944f6d (stock, no patches)",
     "patches": [
-      "inkling-2-mini/patches/0001 and 0002: F16 relative-bias mask, needed only for 64k with IQ4_NL"
+      "none for the default; INK_BUILD=r2inkfix runs the round-2 build, master 225a5345b + inkling-2-mini/patches/0001 and 0002 (F16 relative-bias mask), which the quant options and the 128k profile were measured on"
     ],
     "cuda": "12.9"
   },
@@ -53,7 +53,7 @@
       "-ngl 99 --fit off",
       "-ot 'blk\\.([0-5]|1[89]|2[0-3])\\.ffn_.*_exps=CPU'",
       "-c 65536 -np 1 -t 6",
-      "-b 2048 -ub 128",
+      "-b 2048 -ub 1024",
       "-fa on -ctk q8_0 -ctv q8_0",
       "--jinja --reasoning-format deepseek"
     ]
@@ -63,102 +63,82 @@
   "results": [
     {
       "metric": "decode",
-      "label": "coding answer, empty context",
+      "label": "coding answer, empty context (round-2 build: 29.0)",
+      "value": 32.9,
+      "unit": "tok/s",
+      "baseline": 29.0,
+      "headline": true,
+      "source": "inkling-2-mini/RESULTS.md:392"
+    },
+    {
+      "metric": "decode",
+      "label": "after 32k of context (round-2 build: 23.6)",
       "value": 29.0,
       "unit": "tok/s",
-      "baseline": 17.5,
+      "baseline": 23.6,
+      "source": "inkling-2-mini/RESULTS.md:393"
+    },
+    {
+      "metric": "prefill",
+      "label": "8k prompt (round-2 build: 144.1)",
+      "value": 568,
+      "unit": "tok/s",
+      "baseline": 144.1,
       "headline": true,
-      "source": "inkling-2-mini/RESULTS.md:11"
-    },
-    {
-      "metric": "decode",
-      "label": "at 32k context",
-      "value": 23.6,
-      "unit": "tok/s",
-      "source": "inkling-2-mini/RESULTS.md:48"
-    },
-    {
-      "metric": "decode",
-      "label": "at 62k context",
-      "value": 20.2,
-      "unit": "tok/s",
-      "source": "inkling-2-mini/RESULTS.md:48"
+      "source": "inkling-2-mini/RESULTS.md:395"
     },
     {
       "metric": "prefill",
-      "label": "8k prompt",
-      "value": 145,
+      "label": "32k prompt, measured on a busy host (round-2 build: 122.9)",
+      "value": "470-481",
       "unit": "tok/s",
-      "baseline": 39,
-      "headline": true,
-      "source": "inkling-2-mini/RESULTS.md:11"
-    },
-    {
-      "metric": "prefill",
-      "label": "32k prompt",
-      "value": 122.9,
-      "unit": "tok/s",
-      "source": "inkling-2-mini/RESULTS.md:49"
-    },
-    {
-      "metric": "prefill",
-      "label": "62k prompt",
-      "value": 102.9,
-      "unit": "tok/s",
-      "source": "inkling-2-mini/RESULTS.md:49"
+      "source": "inkling-2-mini/RESULTS.md:396"
     },
     {
       "metric": "needles",
       "label": "at 32k and at 62k",
       "value": "3/3, 3/3",
       "unit": "found",
-      "source": "inkling-2-mini/RESULTS.md:50"
+      "source": "inkling-2-mini/RESULTS.md:397"
     },
     {
       "metric": "vram_peak",
-      "label": "while serving at 64k",
-      "value": 10.6,
-      "unit": "GB",
-      "source": "inkling-2-mini/RESULTS.md:11"
+      "label": "after a 62k prompt, whole card",
+      "value": 11587,
+      "unit": "MiB",
+      "source": "inkling-2-mini/RESULTS.md:401"
     },
     {
       "metric": "quality",
       "label": "KL divergence vs Q8_0, wikitext-2 (NVFP4 repack: 0.0029)",
-      "value": 0.0085,
+      "value": 0.0087,
       "unit": "KLD",
-      "source": "inkling-2-mini/RESULTS.md:306"
+      "source": "inkling-2-mini/RESULTS.md:399"
     },
     {
       "metric": "decode",
-      "label": "option: UD-IQ2_XXS, whole model on the GPU (KLD 10.7x IQ4_NL)",
+      "label": "option: UD-IQ2_XXS, whole model on the GPU (KLD 10.7x IQ4_NL) [round-2 build]",
       "value": 41.4,
       "unit": "tok/s",
       "source": "inkling-2-mini/RESULTS.md:25"
     },
     {
       "metric": "prefill",
-      "label": "option: UD-IQ2_XXS, 8k prompt",
+      "label": "option: UD-IQ2_XXS, 8k prompt [round-2 build]",
       "value": 295,
       "unit": "tok/s",
       "source": "inkling-2-mini/RESULTS.md:25"
     },
     {
       "metric": "decode",
-      "label": "option: 128k profile, empty / after 124k",
+      "label": "option: 128k profile, empty / after 124k [round-2 build]",
       "value": "26.4 / 14.6",
       "unit": "tok/s",
       "source": "inkling-2-mini/README.md:42"
     },
     {
-      "metric": "prefill",
-      "label": "option: master + PR #32740 at ub 512, 8k / 62k prompt",
-      "value": "362.5 / 297.1",
-      "unit": "tok/s",
-      "source": "inkling-2-mini/RESULTS.md:63"
-    },
-    {
       "metric": "decode",
-      "label": "option: DFlash2 drafter (INK_SPEC=dflash2, master f6d944f6d), coding answer; same build without it",
+      "label": "option: DFlash2 drafter (INK_SPEC=dflash2, ub 128), coding answer; same build without it",
       "value": 40.8,
       "unit": "tok/s",
       "baseline": 33.0,
@@ -201,15 +181,24 @@
       "value": 11.8,
       "unit": "GB",
       "source": "inkling-2-mini/RESULTS.md:357"
+    },
+    {
+      "metric": "prefill",
+      "label": "option: INK_LOAD_MODE=none, 8k prompt (decode 32.7)",
+      "value": 651.6,
+      "unit": "tok/s",
+      "baseline": 568.9,
+      "source": "inkling-2-mini/RESULTS.md:410"
     }
   ],
   "caveats": [
-    "Stock master gives NaN prompts for any batch of 32 or more tokens through a loop-core layer whose experts are in RAM with op offload on, including -ot exps=CPU and image prompts. This layout is not affected.",
-    "Stock master loads 64k with IQ4_NL and runs out of memory on the first request; use the two patches, or -c 32768.",
-    "128k needs the 6-15 layout at ub 64 without op offload.",
+    "Older master (up to 225a5345b) gives NaN prompts when a loop-core layer's experts are in RAM with op offload on, and cannot run 64k with IQ4_NL without the two patches. Both are fixed in f6d944f6d.",
+    "Image input at 64k needs ub 512 (serve.sh sets it with INK_MMPROJ); ub 1024 with the projector runs out of memory on the first image.",
+    "128k needs the 6-15 layout at ub 64 without op offload; measured on the round-2 build, which INK_PROFILE=128k selects.",
     "A layout that loads within about 0.4 GB of the card's limit fails on its first request.",
     "The 2-bit files pass needles and the coding eval; only KLD shows how far they are from the full model.",
-    "The DFlash2 drafter option needs llama.cpp master from 55d482814 (#33073) on, takes 0.65 GB more VRAM and fits at 64k only with --spec-draft-n-ubatch 16."
+    "The DFlash2 drafter option takes 0.65 GB more VRAM and fits at 64k only with --spec-draft-n-ubatch 16 and ub 128.",
+    "Decode after 32k on the default was measured at ub 128 on the same build; the ub 1024 runs of it fell on a busy host and are void."
   ],
   "credits": [
     "thinking-machines",

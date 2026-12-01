@@ -1,0 +1,72 @@
+{
+ "chat": {
+  "content": "ok",
+  "reasoning_chars": 267,
+  "reasoning_head": "The user asks to reply with exactly: \"ok\". Need answer exactly ok, no extra. Ensure final only 'ok'. No need to mention tool. Final should be exactly ok. Need be careful no punctuation? They said exactly: ok. So final message content must be ok. Lowercase. No quotes.",
+  "finish": "stop",
+  "timings": {
+   "cache_n": 0,
+   "prompt_n": 18,
+   "prompt_ms": 495.4,
+   "prompt_per_token_ms": 27.52,
+   "prompt_per_second": 36.33,
+   "predicted_n": 74,
+   "predicted_ms": 2478.54,
+   "predicted_per_token_ms": 33.95,
+   "predicted_per_second": 29.45
+  },
+  "wall_s": 3.02
+ },
+ "math": {
+  "content": "391",
+  "reasoning_chars": 90,
+  "reasoning_head": "The user wants 17*23. Compute: 17*20=340, 17*3=51, total 391. Need answer just the number.",
+  "finish": "stop",
+  "timings": {
+   "cache_n": 0,
+   "prompt_n": 29,
+   "prompt_ms": 483.16,
+   "prompt_per_token_ms": 16.66,
+   "prompt_per_second": 60.02,
+   "predicted_n": 42,
+   "predicted_ms": 1375.91,
+   "predicted_per_token_ms": 33.56,
+   "predicted_per_second": 29.8
+  },
+  "wall_s": 1.87
+ },
+ "code": {
+  "content": "```python\ndef is_palindrome(s):\n    cleaned = [c.lower() for c in s if c.isalnum()]\n    return cleaned == cleaned[::-1]\n```",
+  "reasoning_chars": 606,
+  "reasoning_head": "The user wants a Python function is_palindrome(s) that ignores case and non-alphanumerics. Output only one code block. Need final with only one code block, no extra text. Need ensure code correct. Use str.isalnum? Ignores non-alphanumerics. Case: lower. Filter chars where ch.isalnum(). Then compare ",
+  "finish": "stop",
+  "timings": {
+   "cache_n": 12,
+   "prompt_n": 33,
+   "prompt_ms": 530.97,
+   "prompt_per_token_ms": 16.09,
+   "prompt_per_second": 62.15,
+   "predicted_n": 210,
+   "predicted_ms": 6956.34,
+   "predicted_per_token_ms": 33.28,
+   "predicted_per_second": 30.04
+  },
+  "wall_s": 7.49
+ },
+ "image": {
+  "content": "A vertical split background has a red left half and blue right half, with a white square centered over the boundary.",
+  "finish": "stop",
+  "timings": {
+   "cache_n": 12,
+   "prompt_n": 68,
+   "prompt_ms": 1465.71,
+   "prompt_per_token_ms": 21.55,
+   "prompt_per_second": 46.39,
+   "predicted_n": 91,
+   "predicted_ms": 3061.53,
+   "predicted_per_token_ms": 34.02,
+   "predicted_per_second": 29.4
+  },
+  "wall_s": 4.57
+ }
+}

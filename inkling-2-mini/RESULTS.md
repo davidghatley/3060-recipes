@@ -372,3 +372,47 @@ Draft length, all with Q8_0, draft ubatch 16 and `-bs`, controls on both sides (
 - Three or more draft tokens lose on prose. Each verified token makes the target read the experts of 12 RAM layers for one more position, and on prose at temperature 1.0 most of the block is rejected (THEORY.md, "DFlash2 drafter").
 - Rejection-sampled drafting (`--spec-draft-sampling probabilistic`) and dropping `-bs` both land inside n = 2's spread (42.5 / 35.4 and 42.2 / 34.3); probabilistic helps n = 3 (41.2 / 33.1) but not past n = 2.
 - At 64k the drafter's default compute buffer (203 MiB) does not fit: the server fails at load. `--spec-draft-n-ubatch 16` fixes that at no measured cost. The Q4_K_M drafter also fits (40 MiB less) and accepted less on prose (38% against 41% at n = 3).
+
+## Round 4 (2026-11-30): stock master f6d944f6d is the default build
+
+Verdict:
+
+- **The default build is now stock llama.cpp master f6d944f6d, with no patches, at ubatch 1024.** On a coding answer at 64k it decodes at 32.9 tok/s against 29.0 on the round-2 build (`r2inkfix-19c41d2ff`, ub 128), and at 29.0 against 23.6 after 32k of context. Prefill is 568 tok/s at 8k against 144.1 (3.9×), and 470–481 at 32k (measured on a busy host) against 122.9.
+- **Same output:** needles 3/3 at 32k and 3/3 at 62k, the coding eval 8/8, KLD against Q8_0 0.0087 on wikitext and 0.0086 on code (the old build: 0.0085 / 0.0088), and the image test passes.
+- **The op-offload NaN is fixed upstream.** A loop-core layer with its experts in RAM no longer gives NaN prompts with op offload on (every `tools/nanprobe.sh` row is finite).
+- **Both old patches are no longer needed:** #32740 (compact bias) is merged, so the attention mask no longer grows with ubatch. That is what lets ub 1024 fit at 64k.
+- The round-2 build stays available as `INK_BUILD=r2inkfix`. The quant options (`INK_QUANT=nvfp4`, `iq3xxs`, `q2kxl`, `iq2xxs`) and `INK_PROFILE=128k` were measured on it, so they keep using it.
+
+PLAN.md rows 58–65; ledger labels `r4-*`; configs `19-` to `26-`; logs and batch scripts in `runs/r4/`. Speed runs waited for a ≥ 90% idle CPU before taking the GPU lock. Each run sampled the CPU every 3 s, and a run during which idle fell below 40% was voided and repeated (`runs/r4/void.txt`).
+
+The old-vs-new speed rows come from quiet-host runs. A same-evening A/B of the two builds (`r4-gateA-old-64k`, `r4-gateA-new-64k`, three tries each, PLAN #65) was void every time: another session's browser held up to six cores. Sources: old build round 2 (PLAN #21); new build `r4-ub1024-64k`, `r4-ub1024-ctl-7-64k`, `r4-ub1024-ctl-8-64k-r2` (PLAN #59, #64); decode after 32k and prose on the same build at ub 128 (`d2-gateA-ctl-64k`, `d2-ctl-*`, round 3; ubatch does not move decode, PLAN #59); gate B `r4-gateB-new-64k`.
+
+| 64k, IQ4_NL | Round-2 build, ub 128 | **master f6d944f6d, ub 1024** |
+|---|---:|---:|
+| Decode, coding answer, empty context (median of 6) | 29.0 tok/s | **32.9 tok/s** (+13%) |
+| Decode, coding answer after 32k (median of 6) | 23.6 | **29.0** (+23%; measured at ub 128) |
+| Decode, prose answer (median of 6) | | 33.1 (ub 128) |
+| Prefill, 8k prompt | 144.1 tok/s | **568 tok/s** (3.9×) |
+| Prefill, 32k prompt | 122.9 | **470–481** in the three void tries (prefill is GPU-bound; their 8k figures were 3–6% under the quiet 568) |
+| Needles at 32k / 62k | 3/3, 3/3 | **3/3, 3/3** |
+| Coding eval (8 tasks) | 8/8 | **8/8** |
+| KLD vs Q8_0, wikitext / code (same top token) | 0.0085 / 0.0088 | **0.0087 (95.5%) / 0.0086 (97.3%)** |
+| VRAM with an 8k–32k prompt, same evening (whole card, desktop included) | 11696 MiB | **11584–11632 MiB** |
+| VRAM at load / after a 62k prompt | | 11509 / 11587 MiB |
+| Start to listening (warm page cache) | 1.5–2.0 s | 1.4–1.9 s |
+
+Levers re-checked on the new build (PLAN #58–65):
+
+| Lever | Result on f6d944f6d | Status |
+|---|---|---|
+| ubatch (control ub 128: pp 8k 150.8 / 151.4, decode 33.0 / 32.9) | ub 512: pp 408.3, decode 32.9. ub 1024: pp 568.3, decode 32.9. ub 2048: out of memory at load (compute buffer 1945 MiB) | **ub 1024 is the default** |
+| A core layer's experts in RAM with op offload on | finite at every row of the #18 matrix (PPL 5.98–6.04), ub 31 and 32 alike | fixed upstream |
+| `--load-mode none` (ub 1024, between two controls at 568.9 and 567.6 / 32.9) | pp 8k **651.6** (+15%), decode 32.7 (32.6–32.8; −0.6%), 4.4–5.0 s to start against 1.4 s | opt-in, `INK_LOAD_MODE=none` |
+| MoE cache 768 MiB at 64k (ub 128) | loads, then out of memory on the first request | still no room at 64k |
+| Image input (Q8_0 projector) | ub 1024: loads at 11853 MiB, out of memory on the first image. **ub 512: image described correctly, 62k needles 3/3, 11789 MiB** | `INK_MMPROJ` sets ub 512 |
+| DFlash2 drafter at ub 512 | loads at 11907 MiB, fails on the first request (`cublasCreate`) | the drafter keeps ub 128 (round 3's gated config) |
+
+- The image test, with the projector at ub 512: "A vertical split background has a red left half and blue right half, with a white square centered over the boundary."
+- KLD is the served placement (core experts on the GPU, op offload on) against the cached Q8_0 logits, 24 × 512 tokens each; the Q8_0 GGUF was not read again. `tools/kld.sh`'s experts-on-CPU pass was stopped after 4 of 24 chunks (it would have held the GPU lock for ~3 h on a busy host); `runs/kld/r4/`.
+- The gate-B row (needles, coding eval) and the image rows ran while another session compiled CUDA. They count as pass/fail, not as speed numbers.
+- Not re-run on the new build: 62k decode and prefill, 128k, the other quants, and the 32k MoE-cache option. `INK_BUILD=r2inkfix` reproduces their published numbers.
