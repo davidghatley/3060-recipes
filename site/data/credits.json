@@ -92,7 +92,8 @@
       "recipes": [
         "qwen35-3d-coder",
         "kintsugi-27b",
-        "qwen38-27b-nariq"
+        "qwen38-27b-nariq",
+        "qwen4-35b-a3b"
       ],
       "links": [
         {
@@ -172,7 +173,8 @@
       "used_for": "The Mainline_Support files are the max-speed options of the Inkling recipe (41.4 tok/s whole-on-GPU); UD-Q3_K_XL was the smaller-expert test on Flint.",
       "recipes": [
         "inkling-2-mini",
-        "flint"
+        "flint",
+        "qwen4-35b-a3b"
       ],
       "links": [
         {
@@ -247,7 +249,8 @@
         "kintsugi-27b",
         "qwen38-27b-nariq",
         "raon-1-mini",
-        "nemotron-labs-image"
+        "nemotron-labs-image",
+        "qwen4-35b-a3b"
       ],
       "links": [
         {
@@ -385,7 +388,8 @@
       "recipes": [
         "flint",
         "inkling-2-mini",
-        "nemotron-labs-image"
+        "nemotron-labs-image",
+        "qwen4-35b-a3b"
       ],
       "links": [
         {
@@ -864,6 +868,26 @@
         {
           "label": "PrismML llama.cpp fork",
           "url": "https://github.com/PrismML-Eng/llama.cpp"
+        }
+      ]
+    },
+    {
+      "id": "rcarmo",
+      "name": "Rui Carmo",
+      "group": "method",
+      "made": "Ran the Qwen4-35B-A3B recipe on his own RTX 3060, profiled it and reported that reducing OpenMP spinning cuts CPU time (64% less on his box, with a 5300 MiB cache and one MTP draft token).",
+      "used_for": "The lead for the QW_OMP_PASSIVE switch: measured here as about half the server CPU time for 4–9% less decode.",
+      "recipes": [
+        "qwen4-35b-a3b"
+      ],
+      "links": [
+        {
+          "label": "github.com/rcarmo",
+          "url": "https://github.com/rcarmo"
+        },
+        {
+          "label": "@rcarmo on X",
+          "url": "https://x.com/rcarmo"
         }
       ]
     }

@@ -5,7 +5,6 @@ import PAL from './palette.json';
 
 // Qwen4-35B-A3B promo kit, copied from the Raon-1-mini kit (raon-1-mini/promo/src/kit.tsx), which descends from the
 // Flint v3 kit (flint/promo/src/v3/kit.tsx) through the Ternary Bonsai, Maxwell, Inkling and Qwen3.8 family kits.
-// This package is stills only; the motion helpers are kept so a video can be added from the same kit.
 // Every number comes from data.json (tools/prep.py, from ../promo-data.json). A null prints as a dash.
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
@@ -159,7 +158,7 @@ export const Tick: React.FC<{color?: string; style?: React.CSSProperties; childr
   <div style={{fontFamily: TICK, fontSize: 32, lineHeight: '32px', color, whiteSpace: 'pre', WebkitFontSmoothing: 'none', ...style} as React.CSSProperties}>{children}</div>
 );
 
-// ---------- labels shared by the stills ----------
+// ---------- labels shared by the video and the stills ----------
 export const ST = D.stock as any;
 export const TU = D.tuned as any;
 export const NS = D.nospec as any;
@@ -175,6 +174,15 @@ export const SIZE = `${D.model.size} MOE, ${D.model.active} ACTIVE`.toUpperCase(
 export const ENGINE = `STOCK LLAMA.CPP ${String(D.engine.commit).toUpperCase()}`;
 export const HW_SHORT = `RTX 3060 12 GB · 62 GB RAM · ${ENGINE}`;
 export const STATUS = DRAFT ? 'DRAFT' : 'MEASURED';
+export const FA = (D.facts ?? {}) as Record<string, number>;
+export const HW1 = 'RTX 3060 12 GB · I5-12500 · 62 GB RAM';
+export const HW2 = ENGINE;
+export const CREDITS: [string, string][] = [
+  ['MODEL', `${D.model.name} · Qwen, Alibaba`],
+  ['GGUF · RUN GUIDE', 'Unsloth'],
+  ['ENGINE', 'llama.cpp, ggml-org'],
+  ['METHOD', 'inference-optimisation, 0xSero'],
+];
 export const URL = 'github.com/davidghatley/3060-recipes';
 /** window in thousands, as the recipe states it (131,072 -> 131K) */
 export const kctx = (n: number | null | undefined) => (has(n) ? `${Math.round((n as number) / 1000)}K` : TBD);

@@ -65,6 +65,8 @@ See PLAN.md for the full log with timestamps and controls.
 | 11 | MTP, 2 draft tokens, cache 3800 | 63.3 / 463.0 | **accepted: +27% decode, −25% prefill** |
 | 12 | 1 draft token | 62.3 / 460.8 | noise against 2 |
 | 13 | 3 draft tokens | 56.3 / 460.7 | rejected (−5%) |
+| 14 | `OMP_WAIT_POLICY=passive` (lead: Rui Carmo) | 58.3 / 460.9 | not the default: about half the CPU time, 4–9% less decode |
+| 15 | `GOMP_SPINCOUNT=0` | 58.9 / 460.2 | same trade |
 
 ## Quality
 

@@ -54,6 +54,11 @@
   "n1": [62.3, "m12-mtp-n1", "code-0k-med"],
   "n3": [56.3, "m13-mtp-n3", "code-0k-med"]
  },
+ "facts": {
+  "_what": "numbers the video plates print that are not speed rows; prep checks each inside the RESULTS.md sentence named in tools/prep.py (FACTS)",
+  "guide_alloc_gb": 21.7, "fit_ctx": 4096, "share_cache_mib": 4300, "selected_tokens": 2048,
+  "kv_kb_per_token": 13.6, "full_window_gb": 13.6, "desktop_gb": 1.9
+ },
  "results_md": {
   "_what": "figures RESULTS.md / README.md state as rounded; prep checks its own derivations against these. Gains are over the better control, as PLAN.md computes them; the prefill cost of the drafter is against the mean of its two controls",
   "decode_median": 61.4, "prefill_median": 458.8, "decode_lo": 59.4, "decode_hi": 63.3,
@@ -80,6 +85,9 @@
   "needles": "**3/3 exact at 64,367 and 124,539 prompt tokens**",
   "code_on": "**8/8** with thinking on",
   "code_off": "**7/8** (`matrix_spiral` fails with an IndexError)",
+  "share_never": "with no uploads the cache never follows the prompt",
+  "sparse": "The sparse attention reads 2048 selected tokens however long the prompt is.",
+  "readme_mmproj": "QW_MMPROJ=1 ./serve.sh # with the vision projector (not measured)",
   "drift": "Quant drift: **Not measured.**",
   "unmeasured": "Vision (the mmproj file is downloaded and `QW_MMPROJ=1` passes it, but no image request was run), tool calls",
   "nospec_pp": "| Prefill 8k (TTFT) | 376.3 (21.4 s) | 617.0 (13.0 s), 1.64× |",

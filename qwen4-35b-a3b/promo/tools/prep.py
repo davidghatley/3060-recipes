@@ -130,6 +130,25 @@ for want in (P['engine']['commit'], P['weights']['file'], f"{P['weights']['gb']}
         problems.append(f'"{want}" is not in RESULTS.md / README.md')
     checked.append(f'fact/{want}')
 
+# numbers the plates print that are not speed rows: each must sit inside its RESULTS.md sentence
+FA = P['facts']
+FACTS = {
+    'guide_alloc_gb': 'so every layer goes to the card and the {} GB allocation fails',
+    'fit_ctx': 'but it picks a {}-token window',
+    'share_cache_mib': '| 5 | cache {} (headroom) |',
+    'selected_tokens': 'The sparse attention reads {} selected tokens',
+    'kv_kb_per_token': 'KV is {} KB per token at q8_0',
+    'full_window_gb': 'so 1,048,576 tokens need {} GB',
+    'desktop_gb': '{} GB of it held by the desktop during these runs',
+}
+for k, tpl in FACTS.items():
+    if tpl.format(FA.get(k)) not in results_md:
+        problems.append(f'fact {k}: "{tpl.format(FA.get(k))}" is not in RESULTS.md')
+    checked.append(f'fact/{k}')
+for k in FA:
+    if not k.startswith('_') and k not in FACTS:
+        problems.append(f'fact {k}: no check for it')
+
 pc = lambda a, b: (a / b - 1) * 100 if a is not None and b else None
 div = lambda a, b: a / b if a is not None and b else None
 derived = {
@@ -178,7 +197,7 @@ out = {
     'problems': problems,
     'model': P['model'], 'engine': P['engine'], 'weights': P['weights'],
     'stock': stock, 'tuned': tuned, 'nospec': nospec, 'cache': cache, 'share': share, 'mtp': mtp,
-    'flags': flags, 'derived': derived, 'f': F,
+    'facts': {k: v for k, v in FA.items() if not k.startswith('_')}, 'flags': flags, 'derived': derived, 'f': F,
 }
 os.makedirs(os.path.dirname(DST), exist_ok=True)
 json.dump(out, open(DST, 'w'), indent=1, ensure_ascii=False)

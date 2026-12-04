@@ -3,7 +3,7 @@
   "title": "Qwen4-35B-A3B with experts in RAM, CPU-side cache misses and the built-in MTP drafter",
   "summary": "Qwen's 35B-A3B hybrid MoE (Unsloth UD-Q4_K_M, 23.7 GB plus an 11.5 GB n-gram table) on stock llama.cpp at 131k: experts in RAM, a 3800 MiB MoE cache with misses computed on the CPU, q8_0 KV and the built-in MTP drafter. 61.4 tok/s decode (stock 37.2), 54.9 at 32k, needles exact at 124.5k.",
   "status": "measured",
-  "updated": "2026-12-03",
+  "updated": "2026-12-04",
   "use_cases": [
     "coding",
     "agents",
@@ -52,7 +52,8 @@
       "--spec-type draft-mtp --spec-draft-n-max 2 --spec-draft-n-ubatch 64",
       "-ot per_layer_token_embd=CPU --load-mode mmap --lazy-mode on",
       "-ctk q8_0 -ctv q8_0 -ub 1024 -c 131072",
-      "chat_template_kwargs enable_thinking false per request"
+      "chat_template_kwargs enable_thinking false per request",
+      "QW_OMP_PASSIVE=1 (OpenMP threads sleep: about half the CPU time, 4-9% less decode)"
     ]
   },
   "context_tokens": 131072,
@@ -142,14 +143,14 @@
       "label": "codeeval, thinking on (effort low)",
       "value": "8/8",
       "unit": "tasks",
-      "source": "qwen4-35b-a3b/RESULTS.md:72"
+      "source": "qwen4-35b-a3b/RESULTS.md:74"
     },
     {
       "metric": "quality",
       "label": "codeeval, thinking off",
       "value": "7/8",
       "unit": "tasks",
-      "source": "qwen4-35b-a3b/RESULTS.md:73"
+      "source": "qwen4-35b-a3b/RESULTS.md:75"
     },
     {
       "metric": "vram_peak",
@@ -187,7 +188,8 @@
     "llama-cpp",
     "ggml-org",
     "huggingface",
-    "0xsero"
+    "0xsero",
+    "rcarmo"
   ],
   "findings": [],
   "contributor": {

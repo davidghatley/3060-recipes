@@ -19,6 +19,8 @@
 #   QW_CONTEXT QW_KV QW_UBATCH QW_BATCH QW_THREADS QW_LOAD_MODE QW_LAZY QW_OP_OFFLOAD(0|1)
 #   QW_THINK=0   thinking off by default (requests can still send chat_template_kwargs); QW_EFFORT default effort level
 #   QW_MMPROJ=1  load the vision projector (mmproj-F16)
+#   QW_OMP_PASSIVE=1  OpenMP worker threads sleep instead of spinning (OMP_WAIT_POLICY=passive): about half the server
+#                CPU time for 4-9% less decode (PLAN rows 14, 15; lead from Rui Carmo). Off by default
 #   QW_MODEL QW_PLE (another n-gram table file) QW_BIN QW_PORT QW_NEED QW_WAIT QW_NO_GPU_RUN=1 (already inside gpu_run)
 set -euo pipefail
 BIN=${QW_BIN:-/mnt/scratch/llama.cpp/master-59b716523/bin}   # ggml-org/llama.cpp master @ 59b716523, no patches
@@ -27,6 +29,7 @@ MODEL=${QW_MODEL:-$D/Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf}   # the table 
 export LD_LIBRARY_PATH="/mnt/scratch/envs/llama-build-cuda/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
 # experts are read from RAM (page cache): gpu_run's memcap counts page cache, 20 GB would bind
 export GPU_RUN_MEM=${GPU_RUN_MEM:-44G}
+[ "${QW_OMP_PASSIVE:-0}" = 1 ] && export OMP_WAIT_POLICY=passive
 
 # p_place p_cache p_kv p_ub p_spec p_n p_ctx
 case "${QW_PROFILE:-default}" in

@@ -1,10 +1,14 @@
 import React from 'react';
-import {Still} from 'remotion';
+import {Composition, Still} from 'remotion';
+import {FPS, FRAMES, QwDark, QwLight} from './Plates';
 import {FlagsDark, FlagsLight, PosterDark, PosterLight, ResultsDark, ResultsLight} from './Stills';
 
-// Stills only: this package has no video compositions.
 export const Root: React.FC = () => (
   <>
+    <Composition id="QwLight" component={QwLight} durationInFrames={FRAMES} fps={FPS} width={1920} height={1080} />
+    <Composition id="QwDark" component={QwDark} durationInFrames={FRAMES} fps={FPS} width={1920} height={1080} />
+    <Composition id="QwLightV" component={QwLight} durationInFrames={FRAMES} fps={FPS} width={1080} height={1920} />
+    <Composition id="QwDarkV" component={QwDark} durationInFrames={FRAMES} fps={FPS} width={1080} height={1920} />
     <Still id="ResultsLight" component={ResultsLight} width={1600} height={900} />
     <Still id="ResultsDark" component={ResultsDark} width={1600} height={900} />
     <Still id="FlagsLight" component={FlagsLight} width={1600} height={900} />

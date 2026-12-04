@@ -37,6 +37,7 @@ if [ -n "$pid" ]; then
   cg=$(cut -d: -f3 "/proc/$pid/cgroup"); f=/sys/fs/cgroup$cg/memory.peak
   peak=$(cat "$f" 2>/dev/null || echo 0); rss=$(awk '/VmHWM/{print $2}' "/proc/$pid/status")
   vram=$(nvidia-smi --query-gpu=memory.used --format=csv,noheader,nounits)
-  printf '{"label": "%s", "case": "mem-%s", "t": %s, "cgroup_peak_mib": %d, "rss_hwm_mib": %d, "vram_mib": %s}\n' \
-    "$LABEL" "$mode" "$(date +%s)" $((peak/1048576)) $((rss/1024)) "$vram" | tee -a "$R/runs/ledger.jsonl"
+  cpu=$(awk -v hz="$(getconf CLK_TCK)" '{print int(($14+$15)/hz)}' "/proc/$pid/stat")   # server CPU seconds (user+system) since launch
+  printf '{"label": "%s", "case": "mem-%s", "t": %s, "cgroup_peak_mib": %d, "rss_hwm_mib": %d, "vram_mib": %s, "cpu_s": %s}\n' \
+    "$LABEL" "$mode" "$(date +%s)" $((peak/1048576)) $((rss/1024)) "$vram" "$cpu" | tee -a "$R/runs/ledger.jsonl"
 fi

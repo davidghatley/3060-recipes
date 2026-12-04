@@ -55,6 +55,7 @@ scripts/hf_get.sh notes/qwen4-35b-a3b-weights.tsv   # from the repo root: both U
 ./serve.sh                                          # OpenAI-compatible API on 127.0.0.1:8112
 QW_PROFILE=nospec ./serve.sh                        # no drafter: faster prefill
 QW_MMPROJ=1 ./serve.sh                              # with the vision projector (not measured)
+QW_OMP_PASSIVE=1 ./serve.sh                         # OpenMP threads sleep: about half the CPU time, 4–9% less decode
 ```
 
 The flags the default passes to `llama-server`:
@@ -87,4 +88,5 @@ The flags the default passes to `llama-server`:
 - Model: [Qwen team, Alibaba](https://huggingface.co/Qwen) (Apache-2.0).
 - Weights: [Unsloth](https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF) Dynamic GGUFs, the split n-gram table files and the [run guide](https://unsloth.ai/docs/models/qwen4).
 - Engine: [llama.cpp](https://github.com/ggml-org/llama.cpp) (Qwen4 support #33626, external table loading #31185, the MoE cache and `--moe-cache-cpu-share`).
+- [Rui Carmo](https://github.com/rcarmo) ran the recipe on his own 3060 and found the OpenMP spinning cost; `QW_OMP_PASSIVE=1` is the result (58.3 tok/s against 61.2–64.4, server CPU time 120 s against 208–261 s over a test run).
 - Method: [inference-optimisation-skill](https://github.com/sybil-solutions/inference-optimisation-skill).
