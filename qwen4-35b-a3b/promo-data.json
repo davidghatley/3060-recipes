@@ -1,0 +1,97 @@
+{
+ "_about": "Headline numbers for the promo, copied from RESULTS.md / README.md. Speed values are [value, ledger label, ledger case] and are checked against the -med rows of runs/ledger.jsonl (decode_tps, or prefill_tps for pp-* and needle-* cases); needles [ctx, label, case] read 'found' from the same file; codeeval against runs/codeeval-<label>.json; statements in 'text' are matched word for word in RESULTS.md (keys starting readme_ in README.md). promo/tools/prep.py refuses to mark the set measured if any differ. Derived numbers (the medians of the three default runs, speed-ups, gains over controls, first-token time at 124.5k) are computed in prep and compared with the rounded figures RESULTS.md / README.md state.",
+ "model": {"name": "Qwen4-35B-A3B", "by": "Qwen", "size": "35B", "active": "3B", "kind": "MoE", "licence": "Apache-2.0", "_source": "RESULTS.md: 'Qwen/Qwen4-35B-A3B (35B MoE with 3B active ... Apache-2.0)'; reported by the publisher, not measured here"},
+ "engine": {"name": "llama.cpp master", "commit": "59b716523", "_source": "RESULTS.md: 'stock ggml-org/llama.cpp master at **59b716523** (2026-12-03), no patches' (text.engine)"},
+ "weights": {"file": "UD-Q4_K_M", "by": "Unsloth", "gb": 23.7, "table_gb": 11.5, "_source": "README.md: 'Unsloth's UD-Q4_K_M GGUF: 23.7 GB of model plus an 11.5 GB table file' (text.readme_weights)"},
+ "stock": {
+  "_what": "PLAN row 2: Unsloth's guide line without the -ot and with -c 131072; llama.cpp's own --fit split, f16 KV, ub 512 (b01), and the same at 32k (d02)",
+  "decode": [37.2, "m02-stock-fit-131k", "code-0k-med"],
+  "prefill_8k": [376.3, "m02-stock-fit-131k", "pp-8k-med"],
+  "decode_32k": [35.7, "d02-stock-32k", "code-32k-med"],
+  "prefill_32k": [375.8, "d02-stock-pp32k", "pp-32k-med"]
+ },
+ "tuned": {
+  "_what": "./serve.sh default (config 11): every routed expert in RAM, 3800 MiB MoE cache, cpu-share 0.95, q8_0 KV, MTP drafter with 2 draft tokens, ub 1024, 131k. Empty-context decode and 8k prefill are the medians of the three runs in 'runs' (b04, b05); depth, needles and code eval from qualification (q11-*)",
+  "runs": [
+   {"decode": [63.3, "m11-mtp-n2", "code-0k-med"], "prefill_8k": [463.0, "m11-mtp-n2", "pp-8k-med"]},
+   {"decode": [59.4, "m11-ctl-b", "code-0k-med"], "prefill_8k": [458.8, "m11-ctl-b", "pp-8k-med"]},
+   {"decode": [61.4, "m11-ctl-c", "code-0k-med"], "prefill_8k": [446.6, "m11-ctl-c", "pp-8k-med"]}
+  ],
+  "decode_32k": [54.9, "q11-deep32k-needles", "code-32k-med"],
+  "decode_120k": [42.5, "q11-deep120k", "code-120k-med"],
+  "prefill_32k": [430.2, "q11-pp32k", "pp-32k-med"],
+  "prefill_64k": [440.9, "q11-deep32k-needles", "needle-64k"],
+  "prefill_124k": [431.7, "q11-deep32k-needles", "needle-124k"],
+  "needles": [["64.4k", "q11-deep32k-needles", "needle-64k"], ["124.5k", "q11-deep32k-needles", "needle-124k"]],
+  "codeeval_on": "q11-code-think",
+  "codeeval_off": "q11-code-nothink",
+  "ctx": 131072, "cache_mib": 3800, "cpu_share": "0.95", "draft_n": 2
+ },
+ "nospec": {
+  "_what": "QW_PROFILE=nospec (config 06): the same without the drafter, 4300 MiB cache",
+  "decode": [49.9, "m06-cpushare95", "code-0k-med"],
+  "prefill_8k": [617.0, "m06-cpushare95", "pp-8k-med"],
+  "prefill_32k": [591.7, "q06-pp32k", "pp-32k-med"]
+ },
+ "cache": {
+  "_what": "PLAN row 4: every routed expert in RAM + MoE cache 4600 MiB with q8_0 KV, ub 1024, against the stock controls either side (m02-ctl-b, m02-ctl-c)",
+  "q8": [40.3, "m04-q8kv-cache4600", "code-0k-med"],
+  "controls": [[37.2, "m02-ctl-b", "code-0k-med"], [37.4, "m02-ctl-c", "code-0k-med"]]
+ },
+ "share": {
+  "_what": "PLAN rows 6-8: --moe-cache-cpu-share on the 4300 MiB cache config. 0.95 against the two runs with every miss uploaded (config 05 and its repeat m05-ctl-b)",
+  "s95": [49.9, "m06-cpushare95", "code-0k-med"],
+  "controls": [[40.4, "m05-q8kv-cache4300", "code-0k-med"], [38.5, "m05-ctl-b", "code-0k-med"]],
+  "s50": [44.3, "m07-cpushare50", "code-0k-med"],
+  "s100": [39.8, "m08-cpushare100", "code-0k-med"]
+ },
+ "mtp": {
+  "_what": "PLAN rows 11-13: the file's MTP head as drafter (cache 3800). 2 draft tokens against the no-drafter controls either side (m06-ctl-e, m06-ctl-f); 1 and 3 tokens",
+  "n2": [63.3, "m11-mtp-n2", "code-0k-med"],
+  "n2_pp": [463.0, "m11-mtp-n2", "pp-8k-med"],
+  "controls": [[49.7, "m06-ctl-e", "code-0k-med"], [49.1, "m06-ctl-f", "code-0k-med"]],
+  "controls_pp": [[618.4, "m06-ctl-e", "pp-8k-med"], [619.8, "m06-ctl-f", "pp-8k-med"]],
+  "n1": [62.3, "m12-mtp-n1", "code-0k-med"],
+  "n3": [56.3, "m13-mtp-n3", "code-0k-med"]
+ },
+ "results_md": {
+  "_what": "figures RESULTS.md / README.md state as rounded; prep checks its own derivations against these. Gains are over the better control, as PLAN.md computes them; the prefill cost of the drafter is against the mean of its two controls",
+  "decode_median": 61.4, "prefill_median": 458.8, "decode_lo": 59.4, "decode_hi": 63.3,
+  "speedup_decode": 1.65, "speedup_32k": 1.54, "speedup_pp": 1.22, "speedup_pp_nospec": 1.64,
+  "cache_gain_pct": 8, "share_gain_pct": 24, "mtp_gain_pct": 27, "mtp_pp_pct": -25,
+  "ttft_124k_s": 288, "ttft_124k_min": 4.8
+ },
+ "text": {
+  "_what": "statements the copy and stills make that are not in the ledger; each must appear word for word in RESULTS.md (or README.md where the key starts readme_). The four readme_flags_ lines are the flags the stills print",
+  "ships": "Every routed expert in RAM, a 3800 MiB MoE cache of hot experts on the card with 95% of the cache misses computed on the CPU, q8_0 KV, the file's own MTP head as drafter with 2 draft tokens, ubatch 1024, the n-gram table read from the NVMe on demand, a 131k window.",
+  "engine": "stock ggml-org/llama.cpp master at **59b716523** (2026-12-03), no patches",
+  "model": "Qwen/Qwen4-35B-A3B (35B MoE with 3B active;",
+  "apache": "1,048,576-token native window; Apache-2.0)",
+  "desktop": "1.9 GB of it held by the desktop during these runs",
+  "guide": "**Unsloth's guide line does not load on 12 GB.** Its `-ot per_layer_token_embd=CPU` switches llama.cpp's `--fit` off, so every layer goes to the card and the 21.7 GB allocation fails.",
+  "cache": "| 4 | q8_0 KV, cache 4600 | 40.3 / 624.2 | accepted: +8% / +62% |",
+  "share": "with `--moe-cache-cpu-share 0.95` it reads 49.9 (+24%)",
+  "share_other": "At 0.50 it is 44.3, and at 1.0 it is 39.8",
+  "mtp": "**The MTP drafter adds 27% decode and costs 25% of prefill.**",
+  "mtp_n": "One draft token reads 62.3 (acceptance 0.92), three read 56.3 (acceptance 0.56).",
+  "medians": "the 8k prefill is the median of the same three runs (463.0 / 458.8 / 446.6)",
+  "depth": "prefill is 430–441 tok/s from 32k to 124.5k",
+  "window": "**The 1M window does not fit on this card.** KV is 13.6 KB per token at q8_0, so 1,048,576 tokens need 13.6 GB.",
+  "needles": "**3/3 exact at 64,367 and 124,539 prompt tokens**",
+  "code_on": "**8/8** with thinking on",
+  "code_off": "**7/8** (`matrix_spiral` fails with an IndexError)",
+  "drift": "Quant drift: **Not measured.**",
+  "unmeasured": "Vision (the mmproj file is downloaded and `QW_MMPROJ=1` passes it, but no image request was run), tool calls",
+  "nospec_pp": "| Prefill 8k (TTFT) | 376.3 (21.4 s) | 617.0 (13.0 s), 1.64× |",
+  "readme_weights": "The weights are Unsloth's UD-Q4_K_M GGUF: 23.7 GB of model plus an 11.5 GB table file.",
+  "readme_median": "61.4 tok/s is the median of three runs of the default (59.4, 61.4, 63.3).",
+  "readme_ttft": "**430 / 432 tok/s** (75 s / 4.8 min)",
+  "readme_unmeasured": "Quant drift against a higher-precision file, vision and tool calls are not measured.",
+  "readme_ubatch": "`--spec-draft-n-ubatch 64` is required here: at the main ubatch of 1024 the MTP context asks for a 571 MiB compute buffer and the server fails to start.",
+  "readme_nospec": "QW_PROFILE=nospec ./serve.sh",
+  "readme_flags_1": "-ngl 99 --cpu-moe --fit off -ot per_layer_token_embd=CPU --load-mode mmap --lazy-mode on",
+  "readme_flags_2": "--moe-cache-mib 3800 --moe-cache-cpu-share 0.95 -ctk q8_0 -ctv q8_0 -ub 1024 -c 131072 -fa on",
+  "readme_flags_3": "--spec-type draft-mtp --spec-draft-n-max 2 --spec-draft-n-ubatch 64",
+  "readme_flags_4": "--jinja --temp 1.0 --top-p 0.95 --top-k 20 --min-p 0.0"
+ }
+}

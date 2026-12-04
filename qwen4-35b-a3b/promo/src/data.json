@@ -1,0 +1,173 @@
+{
+ "status": "measured",
+ "problems": [],
+ "model": {
+  "name": "Qwen4-35B-A3B",
+  "by": "Qwen",
+  "size": "35B",
+  "active": "3B",
+  "kind": "MoE",
+  "licence": "Apache-2.0",
+  "_source": "RESULTS.md: 'Qwen/Qwen4-35B-A3B (35B MoE with 3B active ... Apache-2.0)'; reported by the publisher, not measured here"
+ },
+ "engine": {
+  "name": "llama.cpp master",
+  "commit": "59b716523",
+  "_source": "RESULTS.md: 'stock ggml-org/llama.cpp master at **59b716523** (2026-12-03), no patches' (text.engine)"
+ },
+ "weights": {
+  "file": "UD-Q4_K_M",
+  "by": "Unsloth",
+  "gb": 23.7,
+  "table_gb": 11.5,
+  "_source": "README.md: 'Unsloth's UD-Q4_K_M GGUF: 23.7 GB of model plus an 11.5 GB table file' (text.readme_weights)"
+ },
+ "stock": {
+  "decode": 37.2,
+  "prefill_8k": 376.3,
+  "decode_32k": 35.7,
+  "prefill_32k": 375.8
+ },
+ "tuned": {
+  "decode": 61.4,
+  "prefill_8k": 458.8,
+  "runs": [
+   59.4,
+   61.4,
+   63.3
+  ],
+  "runs_pp": [
+   463.0,
+   458.8,
+   446.6
+  ],
+  "decode_32k": 54.9,
+  "decode_120k": 42.5,
+  "prefill_32k": 430.2,
+  "prefill_64k": 440.9,
+  "prefill_124k": 431.7,
+  "needles": [
+   [
+    "64.4k",
+    "3/3",
+    64367
+   ],
+   [
+    "124.5k",
+    "3/3",
+    124539
+   ]
+  ],
+  "codeeval_on": [
+   8,
+   8
+  ],
+  "codeeval_off": [
+   7,
+   8
+  ],
+  "ctx": 131072,
+  "cache_mib": 3800,
+  "cpu_share": "0.95",
+  "draft_n": 2,
+  "ttft_124k": 288.4850590687978
+ },
+ "nospec": {
+  "decode": 49.9,
+  "prefill_8k": 617.0,
+  "prefill_32k": 591.7
+ },
+ "cache": {
+  "q8": 40.3,
+  "control": 37.4
+ },
+ "share": {
+  "s95": 49.9,
+  "control": 40.4,
+  "s50": 44.3,
+  "s100": 39.8
+ },
+ "mtp": {
+  "n2": 63.3,
+  "n2_pp": 463.0,
+  "control": 49.7,
+  "control_pp": 619.0999999999999,
+  "n1": 62.3,
+  "n3": 56.3
+ },
+ "flags": [
+  "-ngl",
+  "99",
+  "--cpu-moe",
+  "--fit",
+  "off",
+  "-ot",
+  "per_layer_token_embd=CPU",
+  "--load-mode",
+  "mmap",
+  "--lazy-mode",
+  "on",
+  "--moe-cache-mib",
+  "3800",
+  "--moe-cache-cpu-share",
+  "0.95",
+  "-ctk",
+  "q8_0",
+  "-ctv",
+  "q8_0",
+  "-ub",
+  "1024",
+  "-c",
+  "131072",
+  "-fa",
+  "on",
+  "--spec-type",
+  "draft-mtp",
+  "--spec-draft-n-max",
+  "2",
+  "--spec-draft-n-ubatch",
+  "64",
+  "--jinja",
+  "--temp",
+  "1.0",
+  "--top-p",
+  "0.95",
+  "--top-k",
+  "20",
+  "--min-p",
+  "0.0"
+ ],
+ "derived": {
+  "decode_median": 61.4,
+  "prefill_median": 458.8,
+  "decode_lo": 59.4,
+  "decode_hi": 63.3,
+  "speedup_decode": 1.650537634408602,
+  "speedup_32k": 1.53781512605042,
+  "speedup_pp": 1.2192399681105501,
+  "speedup_pp_nospec": 1.639649216051023,
+  "cache_gain_pct": 7.754010695187152,
+  "share_gain_pct": 23.51485148514851,
+  "mtp_gain_pct": 27.364185110663964,
+  "mtp_pp_pct": -25.214020352124045,
+  "ttft_124k_s": 288.4850590687978,
+  "ttft_124k_min": 4.808084317813297
+ },
+ "f": {
+  "x_dec": "1.65×",
+  "x_32k": "1.54×",
+  "x_pp": "1.22×",
+  "x_pp_nospec": "1.64×",
+  "cache_gain": "+8%",
+  "share_gain": "+24%",
+  "mtp_gain": "+27%",
+  "mtp_pp": "−25%",
+  "ttft_124k_min": "4.8",
+  "ttft_124k_s": "288",
+  "runs": "59.4 / 61.4 / 63.3",
+  "range": "59.4–63.3",
+  "cache_ctl": "37.4",
+  "share_ctl": "40.4",
+  "mtp_ctl": "49.7"
+ }
+}

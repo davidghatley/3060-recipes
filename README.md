@@ -28,6 +28,7 @@ Own a 3060? [Report your numbers for a recipe or submit your own](CONTRIBUTING.m
 | [qwen38-27b-nariq](qwen38-27b-nariq/) | Qwen3.8-27B NariQ trellis 2.5 / 3.0 bpw, 64k ctx (112k long) | nari-labs llama.cpp fork, all in VRAM, ngram-mod + Qwen3.5-0.8B draft | 41.9 tok/s (fork's run.sh 2.8); 25.1 @ 60k; 3.0 bpw 21.9 plain | 360 tok/s at 8k |
 | [nemotron-labs-image](nemotron-labs-image/) | NVIDIA Nemotron-Labs-Image-30B-A3B (text-to-image MoE, non-commercial licence), AtomicChat Q4_K_M | llama.cpp master (experts in RAM + 7000 MiB MoE cache, `-bs`) + NVIDIA decoder on GPU | 1024×1024 image in 61.5 s, 68.7 tok/s (stock 108.6 s, 38.7) | — |
 | [raon-1-mini](raon-1-mini/) | KRAFTON Raon-1-mini 30B-A4B MoE, Q4_K_M, 262k ctx | KRAFTON llama.cpp fork (experts in RAM + MoE cache, q8_0 KV, DFlash2 drafter n=3) | 62.7 tok/s (stock 44.0); 34.6 @ 128k (stock 24.7); needles 3/3 at 247k | 820 tok/s at 8k (stock 497) |
+| [qwen4-35b-a3b](qwen4-35b-a3b/) | Qwen4-35B-A3B MoE, Unsloth UD-Q4_K_M, 131k ctx | stock llama.cpp master (experts in RAM + MoE cache with CPU-side misses, q8_0 KV, built-in MTP drafter n=2, n-gram table on NVMe) | 61.4 tok/s (stock 37.2); 54.9 @ 32k (stock 35.7); needles 3/3 at 124.5k | 459 tok/s at 8k (stock 376); 617 without the drafter |
 
 ## Shared tooling
 

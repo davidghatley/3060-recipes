@@ -1,0 +1,54 @@
+{
+  "recipe": "qwen4-35b-a3b",
+  "launch": "./serve.sh",
+  "profile": "default",
+  "config": "configs/11-mtp-n2-cache3800.json",
+  "weights": {
+    "model": "/mnt/models/llm/qwen4-35b-a3b/unsloth/Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf",
+    "table": "/mnt/models/llm/qwen4-35b-a3b/unsloth/Qwen4-35B-A3B-UD-Q4_K_M-00002-of-00002.gguf",
+    "source": "unsloth/Qwen4-35B-A3B-GGUF@3ef64303abd0e81681d257437fc35d1ab0d49519",
+    "sha256_model": "e726deb276e49404c7f4c9f9b095755f658504fc7a2debd81c23f50be45f7d76",
+    "sha256_table": "419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4"
+  },
+  "engine": "/mnt/scratch/llama.cpp/master-59b716523 (ggml-org/llama.cpp master @ 59b716523f1ba73be12a9f0f51eb4c072b7fa523, no patches)",
+  "flags": "-ngl 99 --cpu-moe --fit off -ot per_layer_token_embd=CPU --load-mode mmap --lazy-mode on --moe-cache-mib 3800 --moe-cache-cpu-share 0.95 -ctk q8_0 -ctv q8_0 -ub 1024 -c 131072 -fa on --spec-type draft-mtp --spec-draft-n-max 2 --spec-draft-n-ubatch 64 -np 1 --jinja --temp 1.0 --top-p 0.95 --top-k 20 --min-p 0.0",
+  "env": {"GPU_RUN_MEM": "44G", "QW_PORT": "8112"},
+  "measured": {
+    "decode_tps_empty": 61.4,
+    "decode_tps_empty_runs": [63.3, 59.4, 61.4],
+    "decode_tps_32k": 54.9,
+    "decode_tps_120k": 42.5,
+    "draft_acceptance": "0.69-0.73",
+    "prefill_tps_8k": 458.8,
+    "prefill_tps_32k": 430.2,
+    "prefill_tps_64k": 440.9,
+    "prefill_tps_124k": 431.7,
+    "ttft_s_8k": 17.5,
+    "ttft_s_32k": 75,
+    "ttft_s_124k": 288,
+    "needles_64k": "3/3 exact",
+    "needles_124k": "3/3 exact",
+    "codeeval_thinking_low": "8/8",
+    "codeeval_thinking_off": "7/8",
+    "vram_peak_mib": 11774,
+    "rss_peak_mib": 29374,
+    "startup_s_warm_page_cache": "2-3"
+  },
+  "baseline": {
+    "launch": "QW_PROFILE=stock QW_TABLE_OT=0 QW_CONTEXT=131072 ./serve.sh",
+    "decode_tps_empty": 37.2,
+    "decode_tps_32k": 35.7,
+    "prefill_tps_8k": 376.3,
+    "prefill_tps_32k": 375.8
+  },
+  "evidence": [
+    "runs/batches/b01-cache.log",
+    "runs/batches/b02-cpushare.log",
+    "runs/batches/b03-share-mtp.log",
+    "runs/batches/b04-mtp.log",
+    "runs/batches/b05-n3-deep.log",
+    "runs/batches/b06-qual.log",
+    "runs/codeeval-q11-code-think.json",
+    "runs/codeeval-q11-code-nothink.json"
+  ]
+}
