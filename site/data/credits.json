@@ -113,7 +113,8 @@
       "made": "Inkling-2-Mini, a 26.4B looped MoE with image input and NVFP4 experts.",
       "used_for": "The model behind the loop-core placement recipe; our NVFP4 repack copies the checkpoint's own 4-bit experts.",
       "recipes": [
-        "inkling-2-mini"
+        "inkling-2-mini",
+        "caveling-2-mini"
       ],
       "links": [
         {
@@ -250,7 +251,8 @@
         "qwen38-27b-nariq",
         "raon-1-mini",
         "nemotron-labs-image",
-        "qwen4-35b-a3b"
+        "qwen4-35b-a3b",
+        "caveling-2-mini"
       ],
       "links": [
         {
@@ -888,6 +890,26 @@
         {
           "label": "@rcarmo on X",
           "url": "https://x.com/rcarmo"
+        }
+      ]
+    },
+    {
+      "id": "caveman-so",
+      "name": "caveman-so",
+      "group": "models",
+      "made": "Caveling-2-Mini, a finetune of Inkling-2-Mini's attention tensors that reasons in fewer tokens, with NVFP4 GGUF files, a DSpark drafter and an attention-in-Q8_0 file.",
+      "used_for": "The model and the attnQ8 file the Caveling recipe serves.",
+      "recipes": [
+        "caveling-2-mini"
+      ],
+      "links": [
+        {
+          "label": "caveman-so/caveling-2-mini",
+          "url": "https://huggingface.co/caveman-so/caveling-2-mini"
+        },
+        {
+          "label": "GGUF files",
+          "url": "https://huggingface.co/caveman-so/caveling-2-mini-GGUF"
         }
       ]
     }

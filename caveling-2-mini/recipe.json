@@ -1,0 +1,108 @@
+{
+  "id": "caveling-2-mini",
+  "title": "Caveling-2-Mini",
+  "summary": "caveman-so's concise-reasoning finetune of Inkling-2-Mini on the Inkling layout: the same 20/20 answers in 44% fewer output tokens at effort high, at the base model's 28.4 tok/s. 48k window with a desktop on the card.",
+  "status": "measured",
+  "updated": "2026-12-04",
+  "model": {
+    "name": "Caveling-2-Mini",
+    "hf_repo": "caveman-so/caveling-2-mini",
+    "params": "26.4B",
+    "architecture": "Looped MoE"
+  },
+  "weights": {
+    "format": "GGUF",
+    "quant": "NVFP4-attnQ8",
+    "size_gb": 17.63,
+    "source": "https://huggingface.co/caveman-so/caveling-2-mini-GGUF",
+    "file": "Caveling-2-Mini-NVFP4-attnQ8.gguf",
+    "revision": "b95e0fd6"
+  },
+  "engine": {
+    "name": "llama.cpp",
+    "repo": "https://github.com/ggml-org/llama.cpp",
+    "version": "master f6d944f6d"
+  },
+  "hardware": {
+    "gpu": "RTX 3060",
+    "vram_gb": 12,
+    "ram_gb": 62,
+    "cpu": "i5-12500",
+    "notes": "The desktop held 1.81-1.83 GB of the card during these runs."
+  },
+  "serve": {
+    "command": "./serve.sh",
+    "script": "serve.sh",
+    "port": 8111,
+    "api": "OpenAI-compatible /v1",
+    "key_flags": [
+      "CAV_PROFILE=default|roomy",
+      "-c 49152 -ub 512",
+      "-ctk q8_0 -ctv q8_0",
+      "chat_template_kwargs reasoning_effort per request"
+    ]
+  },
+  "context_tokens": 49152,
+  "placement": "Loop-core experts (layers 6-17) on the GPU, remaining routed experts in RAM.",
+  "results": [
+    {
+      "metric": "decode",
+      "label": "Empty context, 48k window, ubatch 512",
+      "value": 28.4,
+      "unit": "tok/s",
+      "headline": true,
+      "source": "caveling-2-mini/RESULTS.md:42"
+    },
+    {
+      "metric": "decode",
+      "label": "After 32k of context",
+      "value": 25.1,
+      "unit": "tok/s",
+      "source": "caveling-2-mini/RESULTS.md:50"
+    },
+    {
+      "metric": "prefill",
+      "label": "8k prompt, ubatch 512",
+      "value": 355.2,
+      "unit": "tok/s",
+      "headline": true,
+      "source": "caveling-2-mini/RESULTS.md:42"
+    },
+    {
+      "metric": "needles",
+      "label": "23.7k and 45.9k prompts",
+      "value": "3/3",
+      "unit": "found",
+      "source": "caveling-2-mini/RESULTS.md:51"
+    },
+    {
+      "metric": "quality",
+      "label": "Output tokens for 20 questions at effort high (base Inkling: 14941)",
+      "value": 8349,
+      "unit": "tokens",
+      "source": "caveling-2-mini/RESULTS.md:22"
+    },
+    {
+      "metric": "quality",
+      "label": "codeeval at temperature 0, effort low (8 tasks)",
+      "value": 8,
+      "unit": "passed",
+      "source": "caveling-2-mini/RESULTS.md:29"
+    }
+  ],
+  "caveats": [
+    "64k, the DSpark drafter and image input did not load with 1.8 GB of the card held by a desktop.",
+    "KLD not measured: no higher-precision Caveling file on disk.",
+    "The 20 questions are too easy to test the card's reported accuracy loss at low effort."
+  ],
+  "credits": [
+    "caveman-so",
+    "thinking-machines",
+    "llama-cpp"
+  ],
+  "contributor": {
+    "name": "David Hatley",
+    "github": "davidghatley"
+  },
+  "findings": []
+}

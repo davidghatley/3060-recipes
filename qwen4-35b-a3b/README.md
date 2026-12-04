@@ -19,6 +19,13 @@ The 23.7 GB file does not fit in 12 GB, so experts live in RAM. This recipe is a
 Numbers and quality are in [RESULTS.md](RESULTS.md). The experiment log is [PLAN.md](PLAN.md), the ceilings are in
 [THEORY.md](THEORY.md), and the raw data is in `runs/`.
 
+## What you need
+
+- A 12 GB card with about 9.9 GB free for the server (it loaded here with 1.9 GB of desktop on the same card).
+- **System RAM: 26 GB free for the server gives full speed** on short prompts; the longest prompt used 29.4 GB. All the
+  experts and the n-gram table live in RAM or page cache.
+- 35.2 GB of disk on a fast drive, and llama.cpp at `59b716523` or later (Qwen4 support).
+
 ## Result
 
 | Single user, 131k window | Stock llama.cpp `--fit` | **This recipe** |
@@ -75,6 +82,23 @@ The flags the default passes to `llama-server`:
   field fails with a template error on this build; `low`, `high` and `xhigh` work.
 - The server holds the shared GPU lock for its whole life and needs `GPU_RUN_MEM=44G` (set by `serve.sh`): the
   experts are read from page cache, which the memory cap counts.
+
+## If it does not fit
+
+Measured with a memory cap on this machine, not on smaller hardware ([RESULTS.md](RESULTS.md), "Less system RAM"):
+
+| RAM left for the server | What happens |
+|---|---|
+| 26 GB (a 32 GB machine with little else open) | full speed: 63.1 tok/s decode, 433 prefill |
+| 22 GB | 46.5 tok/s decode, 304 prefill |
+| 18 GB | 19.2 tok/s decode, 224 prefill |
+| 14 GB (a 16 GB machine) | 20.9 tok/s decode, 67 prefill |
+
+It slows down instead of crashing because the weights are memory-mapped, so keep `--load-mode mmap --lazy-mode on` and
+do not add `--mlock` or `--no-mmap`. If the server is killed or the machine freezes, close the browser first, then try
+`./serve.sh --cache-ram 0` (the prompt cache can take up to 8 GB; not tested under a cap) or a smaller quant (not tested).
+If the card runs out instead (`cudaMalloc failed: out of memory`), lower `QW_MOE_CACHE_MIB` by the amount in the error line.
+`../skills/fit-check/scripts/classify_log.py <server log>` tells the two apart.
 
 ## Tools
 

@@ -79,3 +79,27 @@ See PLAN.md for the full log with timestamps and controls.
 ## Not measured yet
 
 Vision (the mmproj file is downloaded and `QW_MMPROJ=1` passes it, but no image request was run), tool calls, concurrency (one slot only), windows other than 131k, ubatch other than 1024, `-bs`, probabilistic draft sampling, the Q8_0 and BF16 n-gram tables, cold-start time from an empty page cache, a quiet-host rerun of the bandwidth figures.
+
+## Less system RAM (simulated, 2026-12-04)
+
+The default profile inside a memory cap that counts page cache, with swap off and the weight files evicted from the page
+cache before each run (`../skills/fit-check/scripts/ram_cap.sh`, `tools/batches/b09.sh`, `runs/batches/b09-ramcap-evict.log`).
+The cap stands for the RAM a smaller machine has left for the server. Test: two 8k prompts and seven capped coding answers.
+
+| RAM for the server | Decode, tok/s | Prefill 8k, tok/s | Peak inside the cap | Result |
+|---|---:|---:|---:|---|
+| 44 GB (control) | 62.3 | 434.6 | 26.6 GB | full speed; this is what the test uses when nothing limits it |
+| 26 GB | 63.1 | 432.9 | 26.0 GB (at the cap) | full speed |
+| 22 GB | 46.5 | 304.3 | 22.0 GB (at the cap) | runs, 25% less decode, 30% less prefill |
+| 18 GB | 19.2 | 224.1 | 18.0 GB (at the cap) | runs, decode down to under a third |
+| 14 GB | 20.9 | 67.4 | 14.0 GB (at the cap) | runs, prefill down to 15% |
+
+- No run was killed and none failed a request: with the weights memory-mapped, too little RAM shows up as re-reading
+  experts from the drive, not as a crash. The drive here is an NVMe reading about 1.3 GB/s; a slower drive loses more.
+- The server process alone holds 9,884 MiB of the card (per-process figure, `m11` controls); the 11.7–11.8 GB card totals
+  in this file include about 1.9 GB of desktop.
+- Not tested: a real 32 GB or 16 GB machine, swap, long prompts under a cap (the uncapped 124.5k run peaked at 29.4 GB, so
+  a 26 GB budget will slow down there), `--cache-ram 0` under a cap, smaller quants.
+- An earlier batch (`b08`, labels `r26-`…`r14-default`) is void: the weights were already in page cache charged to another
+  cgroup, the caps never bound (peak 3–9 GB) and every run read full speed.
+

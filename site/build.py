@@ -114,7 +114,7 @@ def load():
     D["credit_by_id"] = {c["id"]: c for c in D["credits"]}
     D["resources"] = load_json(ROOT / "site/data/resources.json")["resources"]
 
-    roles = {"find-3060-recipe": "use", "gpu-queue": "use", "submit-3060-recipe": "make", "model-recipe": "make",
+    roles = {"find-3060-recipe": "use", "gpu-queue": "use", "fit-check": "use", "submit-3060-recipe": "make", "model-recipe": "make",
              "research-licence-gate": "make", "upstream-contribution": "share", "promo-package": "share", "dense-status-image": "share"}
     order = list(roles)
     skills = []
