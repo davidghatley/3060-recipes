@@ -25,7 +25,7 @@
   | Compiles with the tests | 27 of 32 | 32 of 32 |
   | Matches the binary under fuzzing | 23 of 32 (71.9%) | 23 of 32 (71.9%) |
   | Output tokens, all 32 | 158,739 | 70,282 (−55.7%) |
-  | Output tokens per function, mean / median | 4,961 / 2,951 | 2,196 / 994 |
+  | Output tokens per function, mean / median | 4,961 / 2,799 | 2,196 / 934 |
   | Ran into the thinking limit | 9 | 3 |
   | Seconds per function, the 23 run on an idle host | 179.2 | 87.3 |
 

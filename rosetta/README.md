@@ -12,7 +12,7 @@ Measured (details and what is still open: [RESULTS.md](RESULTS.md)):
 |---|---|---|
 | Passes the benchmark's tests | 24 of 32 | 26 of 32 |
 | Matches the binary under fuzzing | 23 of 32 | 23 of 32 |
-| Output tokens per function, mean / median | 4,961 / 2,951 | 2,196 / 994 |
+| Output tokens per function, mean / median | 4,961 / 2,799 | 2,196 / 934 |
 | Ran into the 10,240-token thinking limit | 9 times | 3 times |
 | Seconds per function (the 23 timed on an idle host) | 179 | 87 |
 

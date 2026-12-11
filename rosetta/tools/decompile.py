@@ -18,6 +18,7 @@ What is Rosetta's and what is this file's:
   hit before the answer starts, the thinking is closed with Rosetta's sentence and the model gets 1,600 more tokens.
 The flags match the README's Track B command: no signature, parameter registers and disassembly in the prompt.
 """
+import statistics
 import argparse, json, os, sys, time, types, urllib.request
 from pathlib import Path
 
@@ -133,7 +134,7 @@ def score(a, es, rows):
     recs = [json.loads(l) for l in open(a.out) if l.strip()]
     s = summary(es, recs, Path(a.dataset).stem)
     tk = sorted(r["tokens"] for r in recs)
-    s.update(mean_tokens=round(sum(tk) / len(tk), 1), median_tokens=tk[len(tk) // 2], budget_forced=sum(r["budget_forced"] for r in recs),
+    s.update(mean_tokens=round(sum(tk) / len(tk), 1), median_tokens=statistics.median(tk), budget_forced=sum(r["budget_forced"] for r in recs),
              total_wall_s=round(sum(r["wall_s"] for r in recs), 1), effort=recs[0]["effort"],
              tests_passed=sum(r["greedy"]["ship_passed"] for r in recs), fuzz_matched=sum(r["greedy"]["fuzz_all_match"] for r in recs))
     Path(a.out).with_suffix(".summary.json").write_text(json.dumps(s, indent=1) + "\n")

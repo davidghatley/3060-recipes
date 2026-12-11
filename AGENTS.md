@@ -15,6 +15,7 @@ Each recipe lives in its own folder with a README, its scripts and a RESULTS.md 
   The DeepSeek runs peaked at 31–35 GB, so 20 GB would bind. The effect of a low cap was not measured.
 - `/mnt/models` is on the fast Micron NVMe. `/mnt/scratch` is a slower SK hynix BC501, so don't stream weights from it.
 - Since 2026-11-19 `/mnt/models/llm/deepseek-v41-flash` is a symlink to `/mnt/archive` (a Seagate 7200 rpm HDD). DeepSeek on Strata decodes at ~0.46 tok/s from there, not ~5. Check `readlink -f` before benchmarking anything under `/mnt/models`.
+- Since 2026-12-10 the files under `/mnt/models/llm/rosetta` are symlinks to `/mnt/big2t/models/llm/rosetta/` (the 2 TB 5400 rpm HDD, long-term storage). Copy `Rosetta-IQ4_NL.gguf` back to `/mnt/models` before serving or benchmarking it. The 46.9 GB build intermediate is in `build/` there.
 - Run Python that reads downloaded files with `python -I`, from scripts kept outside the download dir.
 
 ## Site rules
