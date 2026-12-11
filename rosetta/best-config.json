@@ -1,0 +1,48 @@
+{
+ "recipe": "rosetta",
+ "date": "2026-12-10",
+ "file": "Rosetta-IQ4_NL.gguf (tools/build.sh)",
+ "engine": "llama.cpp master f6d944f6d",
+ "launch": "./serve.sh",
+ "profile": "default",
+ "context": 49152,
+ "ubatch": 512,
+ "kv": "q8_0",
+ "placement": "experts of layers 6-17 on the GPU, the rest in RAM",
+ "threads": 6,
+ "request": {
+  "chat_template_kwargs": {
+   "reasoning_effort": 0.35
+  },
+  "temperature": 0
+ },
+ "measured": {
+  "decode_tps": 30.3,
+  "prefill_8k_tps": 375.8,
+  "decode_after_32k_tps": 26.6,
+  "needles": "3/3 at 23.7k and 45.9k",
+  "server_vram_mib": 10014,
+  "server_ram_peak_mib": 19611,
+  "decompile_32": {
+   "tests_passed": 26,
+   "fuzz_matched": 23,
+   "mean_tokens": 2196.3,
+   "seconds_per_function": 83.1
+  }
+ },
+ "controls": {
+  "base_decode_tps": [
+   30.3,
+   30.2
+  ],
+  "base_prefill_8k_tps": [
+   377.5,
+   373.7
+  ],
+  "base_decompile_32": {
+   "tests_passed": 24,
+   "fuzz_matched": 23,
+   "mean_tokens": 4960.6
+  }
+ }
+}

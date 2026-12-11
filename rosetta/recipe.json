@@ -1,0 +1,144 @@
+{
+  "id": "rosetta",
+  "title": "Rosetta",
+  "summary": "rexion-ai's decompilation adapter for Inkling-2-Mini, merged into a 4-bit GGUF and run on the Inkling layout: on 32 benchmark functions it passes 26 (base 24) with 56% fewer output tokens, at the base model's 30.3 tok/s. 48k window.",
+  "status": "measured",
+  "updated": "2026-12-10",
+  "use_cases": [
+    "decompilation",
+    "reverse-engineering",
+    "coding"
+  ],
+  "model": {
+    "name": "Rosetta (Inkling-2-Mini + LoRA)",
+    "hf_repo": "rexion-ai/rosetta",
+    "params": "26.4B",
+    "architecture": "Looped MoE"
+  },
+  "weights": {
+    "format": "GGUF",
+    "quant": "IQ4_NL",
+    "size_gb": 17.63,
+    "source": "https://huggingface.co/rexion-ai/rosetta",
+    "file": "Rosetta-IQ4_NL.gguf (built by tools/build.sh)",
+    "revision": "098669ea"
+  },
+  "engine": {
+    "name": "llama.cpp",
+    "repo": "https://github.com/ggml-org/llama.cpp",
+    "version": "master f6d944f6d"
+  },
+  "hardware": {
+    "gpu": "RTX 3060",
+    "vram_gb": 12,
+    "ram_gb": 62,
+    "cpu": "i5-12500",
+    "notes": "The desktop held 1.79 GB of the card during these runs."
+  },
+  "serve": {
+    "command": "./serve.sh",
+    "script": "serve.sh",
+    "port": 8113,
+    "api": "OpenAI-compatible /v1",
+    "key_flags": [
+      "ROS_PROFILE=default|roomy|tight",
+      "-c 49152 -ub 512",
+      "-ctk q8_0 -ctv q8_0",
+      "chat_template_kwargs reasoning_effort 0.35 per request"
+    ]
+  },
+  "context_tokens": 49152,
+  "placement": "Loop-core experts (layers 6-17) on the GPU, remaining routed experts in RAM.",
+  "results": [
+    {
+      "metric": "decode",
+      "label": "Empty context, 48k window, ubatch 512 (base control 30.3 / 30.2)",
+      "value": 30.3,
+      "unit": "tok/s",
+      "headline": true,
+      "source": "rosetta/RESULTS.md:51"
+    },
+    {
+      "metric": "decode",
+      "label": "After 32k of context",
+      "value": 26.6,
+      "unit": "tok/s",
+      "source": "rosetta/RESULTS.md:62"
+    },
+    {
+      "metric": "prefill",
+      "label": "8k prompt, ubatch 512",
+      "value": 375.8,
+      "unit": "tok/s",
+      "headline": true,
+      "source": "rosetta/RESULTS.md:51"
+    },
+    {
+      "metric": "prefill",
+      "label": "45.9k prompt",
+      "value": 323.5,
+      "unit": "tok/s",
+      "source": "rosetta/RESULTS.md:64"
+    },
+    {
+      "metric": "needles",
+      "label": "23.7k and 45.9k prompts",
+      "value": "3/3",
+      "unit": "found",
+      "source": "rosetta/RESULTS.md:64"
+    },
+    {
+      "metric": "quality",
+      "label": "HumanEval-Decompile Track B functions passing the benchmark's tests, of 32 (base Inkling: 24)",
+      "value": 26,
+      "unit": "passed",
+      "source": "rosetta/RESULTS.md:24"
+    },
+    {
+      "metric": "quality",
+      "label": "Output tokens per decompiled function, mean of 32 (base Inkling: 4,961)",
+      "value": 2196,
+      "unit": "tokens",
+      "source": "rosetta/RESULTS.md:28"
+    },
+    {
+      "metric": "quality",
+      "label": "codeeval at temperature 0 (8 tasks)",
+      "value": 8,
+      "unit": "passed",
+      "source": "rosetta/RESULTS.md:147"
+    },
+    {
+      "metric": "vram_peak",
+      "label": "Server VRAM after a 45.9k prompt",
+      "value": 10014,
+      "unit": "MiB",
+      "source": "rosetta/RESULTS.md:65"
+    },
+    {
+      "metric": "ram_peak",
+      "label": "Server RAM peak, page cache included (full speed with 12 GB allowed)",
+      "value": 19611,
+      "unit": "MiB",
+      "source": "rosetta/RESULTS.md:66"
+    }
+  ],
+  "caveats": [
+    "No merged file is published: tools/build.sh makes it from the adapter, the base checkpoint and ggml-org's files (about 40 minutes, 52 GB of scratch).",
+    "32 functions: the token saving is clear, the pass-rate gap (26 vs 24) is not resolved at that size.",
+    "The 4-bit experts keep 0.72-0.83 of the adapter's edit; attention keeps 1.00.",
+    "The base recipe's 64k / ubatch 1024 did not load with 1.79 GB of the card held by a desktop; nothing tested serves with 2.5 GB taken."
+  ],
+  "credits": [
+    "rexion-ai",
+    "thinking-machines",
+    "ggml-org",
+    "llama-cpp",
+    "0xsero"
+  ],
+  "findings": [],
+  "contributor": {
+    "name": "David Hatley",
+    "github": "davidghatley"
+  }
+}

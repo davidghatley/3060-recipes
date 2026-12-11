@@ -114,7 +114,8 @@
       "used_for": "The model behind the loop-core placement recipe; our NVFP4 repack copies the checkpoint's own 4-bit experts.",
       "recipes": [
         "inkling-2-mini",
-        "caveling-2-mini"
+        "caveling-2-mini",
+        "rosetta"
       ],
       "links": [
         {
@@ -153,7 +154,8 @@
         "flint",
         "inkling-2-mini",
         "qwen35-3d-coder",
-        "qwen38-27b-nariq"
+        "qwen38-27b-nariq",
+        "rosetta"
       ],
       "links": [
         {
@@ -252,7 +254,8 @@
         "raon-1-mini",
         "nemotron-labs-image",
         "qwen4-35b-a3b",
-        "caveling-2-mini"
+        "caveling-2-mini",
+        "rosetta"
       ],
       "links": [
         {
@@ -391,7 +394,8 @@
         "flint",
         "inkling-2-mini",
         "nemotron-labs-image",
-        "qwen4-35b-a3b"
+        "qwen4-35b-a3b",
+        "rosetta"
       ],
       "links": [
         {
@@ -910,6 +914,30 @@
         {
           "label": "GGUF files",
           "url": "https://huggingface.co/caveman-so/caveling-2-mini-GGUF"
+        }
+      ]
+    },
+    {
+      "id": "rexion-ai",
+      "name": "rexion-ai (Rahul Chandelkar)",
+      "group": "models",
+      "made": "Rosetta, a LoRA adapter for Inkling-2-Mini that turns Ghidra decompiler output into compilable C, with its verifier, prompts and benchmark data.",
+      "used_for": "The adapter merged into the 4-bit file the Rosetta recipe serves, and the verifier and benchmark rows behind its decompile test.",
+      "recipes": [
+        "rosetta"
+      ],
+      "links": [
+        {
+          "label": "rexion-ai/rosetta",
+          "url": "https://huggingface.co/rexion-ai/rosetta"
+        },
+        {
+          "label": "HACKE-RC/rosetta",
+          "url": "https://github.com/HACKE-RC/rosetta"
+        },
+        {
+          "label": "rexion-ai/rosetta-datasets",
+          "url": "https://huggingface.co/datasets/rexion-ai/rosetta-datasets"
         }
       ]
     }

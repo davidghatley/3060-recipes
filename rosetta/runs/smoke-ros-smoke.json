@@ -1,0 +1,56 @@
+{
+ "chat": {
+  "content": "ok",
+  "reasoning_chars": 101,
+  "reasoning_head": "The user asks reply with exactly: ok. Need final exactly ok. Ensure no extra punctuation/explanation.",
+  "finish": "stop",
+  "timings": {
+   "cache_n": 0,
+   "prompt_n": 18,
+   "prompt_ms": 486.6,
+   "prompt_per_token_ms": 27.03,
+   "prompt_per_second": 36.99,
+   "predicted_n": 30,
+   "predicted_ms": 1038.16,
+   "predicted_per_token_ms": 35.8,
+   "predicted_per_second": 27.93
+  },
+  "wall_s": 1.55
+ },
+ "math": {
+  "content": "391",
+  "reasoning_chars": 123,
+  "reasoning_head": "The user wants just the number. Compute 17*23: 17*20=340, 17*3=51, total 391. Need final only number. Ensure no extra text.",
+  "finish": "stop",
+  "timings": {
+   "cache_n": 0,
+   "prompt_n": 29,
+   "prompt_ms": 455.6,
+   "prompt_per_token_ms": 15.71,
+   "prompt_per_second": 63.65,
+   "predicted_n": 49,
+   "predicted_ms": 1624.38,
+   "predicted_per_token_ms": 33.84,
+   "predicted_per_second": 29.55
+  },
+  "wall_s": 2.09
+ },
+ "code": {
+  "content": "```python\ndef is_palindrome(s):\n    cleaned = ''.join(c.lower() for c in s if c.isalnum())\n    return cleaned == cleaned[::-1]\n```",
+  "reasoning_chars": 398,
+  "reasoning_head": "The user wants a Python function is_palindrome(s) ignoring case and non-alphanumerics. Need output only one code block. Need ensure final only code block, no extra text. Implement using str.isalnum and lower. Need consider digits alphanumeric included. Function returns bool. Code block can contain f",
+  "finish": "stop",
+  "timings": {
+   "cache_n": 12,
+   "prompt_n": 33,
+   "prompt_ms": 468.17,
+   "prompt_per_token_ms": 14.19,
+   "prompt_per_second": 70.49,
+   "predicted_n": 143,
+   "predicted_ms": 4687.91,
+   "predicted_per_token_ms": 33.01,
+   "predicted_per_second": 30.29
+  },
+  "wall_s": 5.16
+ }
+}
